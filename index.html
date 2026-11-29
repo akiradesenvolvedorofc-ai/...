@@ -337,6 +337,23 @@ a.ib,a.btn,.cc,.pcard a{text-decoration:none}#bDc{color:#8ea1ff}
 .chips2{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .chl{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.chsrc{font-size:12px;color:var(--mut);margin-top:8px}
 .chars div{width:96px}
+
+/* ===== v3: reels, minecraft, redes sociais ===== */
+.reels{height:calc(100dvh - 128px);min-height:420px;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;max-width:460px;margin:0 auto;border-radius:22px;background:#000}
+.reels::-webkit-scrollbar{display:none}
+.rls{height:100%;scroll-snap-align:start;scroll-snap-stop:always;position:relative;overflow:hidden}
+.rlbg{position:absolute;inset:0;background-size:cover;background-position:center;filter:blur(2px) brightness(.6)}
+.rlv{position:absolute;inset:0;z-index:1}.rlv iframe{width:100%;height:100%;border:0;pointer-events:none;transform:scale(1.9)}
+.notr{position:absolute;top:45%;left:0;right:0;text-align:center;color:#fff;opacity:.8;display:flex;gap:8px;justify-content:center;align-items:center}
+.rli{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:70px 16px 18px;background:linear-gradient(#0000,#000d);color:#fff}
+.rli b{font-family:Outfit,sans-serif;font-size:20px;display:block;margin-bottom:4px}.rli p{font-size:13px;opacity:.85;margin-bottom:10px}
+.rli .btn.liked{background:var(--a);color:#fff}.rli .btn.liked i{fill:#fff}
+.mcb{display:flex;gap:12px;align-items:center;margin:0 max(16px,3vw) 14px;padding:16px;border-radius:18px;background:linear-gradient(135deg,#3b7d2a,#7bb661);color:#fff;font-weight:600}
+.mcb i{width:28px!important;height:28px!important;flex:none}
+.soc{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.soc a{position:relative;display:flex;gap:10px;align-items:center;padding:14px;border-radius:16px;background:var(--bg2);border:1px solid var(--line);color:var(--tx);font-weight:600;font-size:14px;transition:.25s}
+.soc a:hover{transform:translateY(-3px);border-color:var(--a)}
+.soc a button{margin-left:auto;color:var(--mut)}
 </style>
 </head>
 
@@ -347,6 +364,7 @@ a.ib,a.btn,.cc,.pcard a{text-decoration:none}#bDc{color:#8ea1ff}
     <span class="chip mt2" id="mchip" style="display:none"></span>
     <div class="sp"></div>
     <a class="ib" id="bDc" href="https://discord.gg/gfzZGsTppA" target="_blank" rel="noopener noreferrer" aria-label="Discord"><i data-lucide="message-circle"></i></a>
+    <button class="ib" onclick="surprise()" aria-label="Surpreenda-me"><i data-lucide="dices"></i></button>
     <button class="ib" onclick="openSearch()" aria-label="Buscar"><i data-lucide="search"></i></button>
     <button class="ib" id="bLang" onclick="popLang(this)" aria-label="Idioma"><i data-lucide="languages"></i></button>
     <button class="ib" id="bTheme" onclick="popTheme(this)" aria-label="Tema"><i data-lucide="palette"></i></button>
@@ -442,8 +460,10 @@ const t = k => (T[S.L] && T[S.L][k]) ?? T.en[k] ?? T.pt[k] ?? k;
 Object.assign(T.pt, { google: 'Continuar com Google', discord: 'Continuar com Discord', or: 'ou', ptype: 'Tipo de perfil', pNormal: 'Normal', pKids: 'Infantil', pAnime: 'Anime', pDocs: 'Documentários', pRating: 'Classificação', maxAge: 'Classificação máxima', maintT: 'Estamos em manutenção', maintM: 'Estamos melhorando o KiraFlix. Voltamos em breve!', staff: 'Acesso da equipe', maint: 'Manutenção', maintOn: 'Modo manutenção', maintH: 'Bloqueia o site para os visitantes. Só o e-mail do Admin consegue entrar.', maintMsg: 'Mensagem exibida', maintAct: 'MANUTENÇÃO ATIVA', catalog: 'Catálogo', hide: 'Excluir', restore: 'Restaurar', hiddenL: 'Excluídos', delAsk: 'Excluir este título do KiraFlix?', setupT: 'Configure o Supabase', blocked: 'Classificação acima do permitido neste perfil' });
 Object.assign(T.en, { google: 'Continue with Google', discord: 'Continue with Discord', or: 'or', ptype: 'Profile type', pNormal: 'Standard', pKids: 'Kids', pAnime: 'Anime', pDocs: 'Documentaries', pRating: 'Rating', maxAge: 'Maximum rating', maintT: 'Under maintenance', maintM: "We're improving KiraFlix. Back soon!", staff: 'Staff access', maint: 'Maintenance', maintOn: 'Maintenance mode', maintH: 'Blocks the site for visitors. Only the Admin email can get in.', maintMsg: 'Message shown', maintAct: 'MAINTENANCE ON', catalog: 'Catalog', hide: 'Delete', restore: 'Restore', hiddenL: 'Deleted', delAsk: 'Delete this title from KiraFlix?', setupT: 'Set up Supabase', blocked: 'Rating above what this profile allows' });
 S.maint = { on: false, msg: '' }; S.hidden = new Set(); S.alt = { M: null, T: null };
-S.edits = {}; S.pools = {}; S.poolP = {}; S.tok = 0; S.baseP = null; S.baseDone = false; S.baseL = null; S.fresh = new Set(); S.partners = null; S.community = {}; S.chars = {}; S.srcP = null; S.mcx = [];
+S.dorama = []; S.servers = []; S.edits = {}; S.pools = {}; S.poolP = {}; S.tok = 0; S.baseP = null; S.baseDone = false; S.baseL = null; S.fresh = new Set(); S.partners = null; S.community = {}; S.chars = {}; S.srcP = null; S.mcx = [];
 Object.assign(T.pt, { community: 'Comunidade', partners: 'Parcerias', joinDc: 'Entrar no Discord', joinTg: 'Entrar no Telegram', dcDesc: 'Converse, tire dúvidas, peça títulos e fique por dentro das novidades.', tgDesc: 'Avisos de lançamentos e novidades direto no seu Telegram.', visit: 'Visitar', addPartner: 'Adicionar parceria', pName: 'Nome', pUrl: 'Link (https://...)', pDesc: 'Descrição curta', pLogo: 'Logo (link da imagem, opcional)', editT: 'Editar', editH: 'Renomeie títulos e coloque selos. Quem pesquisar pelo novo nome encontra o título.', newName: 'Nome no KiraFlix', badges: 'Selos', customBadge: 'Selo personalizado', badgeTxt: 'Texto do selo', add: 'Adicionar', mcTag: 'Mostrar no perfil Minecraft', clearEdit: 'Limpar edições', edited: 'Editados', filterAll: 'Tudo', genre: 'Gênero', allGenres: 'Todos os gêneros', clearF: 'Limpar filtro', pTeen: 'Adolescente', pAdult: 'Adulto', pMc: 'Minecraft', chars: 'Personagens', dataBy: 'Dados', onlyAdmin: 'Somente o Admin edita esta área.', soonTg: 'Telegram: o Admin ainda não configurou o link.', saved: 'Salvo', teamOff: 'Sem resultados para este filtro.', hostBadge: 'Só o anfitrião controla', cdIn: 'Começando em' });
+Object.assign(T.pt, { dorama: 'Doramas', reels: 'Reels', mcArea: 'Minecraft', apisT: 'APIs', socials: 'Redes sociais', surprise: 'Surpreenda-me', srvName: 'Nome do servidor', srvMovie: 'URL do filme (use {id})', srvTv: 'URL da série (use {id} {s} {e})', srvHint: 'Cada API vira um servidor no player de todos os títulos. Exemplo: https://site.com/embed/{id} e https://site.com/embed/{id}/{s}/{e}', mcBan: 'Tudo de Minecraft em um lugar: filmes, séries e documentários.', noTrailer: 'Sem trailer' });
+Object.assign(T.en, { dorama: 'K-Dramas', reels: 'Reels', mcArea: 'Minecraft', apisT: 'APIs', socials: 'Social networks', surprise: 'Surprise me', srvName: 'Server name', srvMovie: 'Movie URL (use {id})', srvTv: 'Series URL (use {id} {s} {e})', srvHint: 'Each API becomes a server in the player of every title. Example: https://site.com/embed/{id} and https://site.com/embed/{id}/{s}/{e}', mcBan: 'All Minecraft in one place: movies, series and documentaries.', noTrailer: 'No trailer' });
 Object.assign(T.en, { community: 'Community', partners: 'Partners', joinDc: 'Join Discord', joinTg: 'Join Telegram', dcDesc: 'Chat, ask questions, request titles and get the latest news.', tgDesc: 'Release alerts and news straight to your Telegram.', visit: 'Visit', addPartner: 'Add partner', pName: 'Name', pUrl: 'Link (https://...)', pDesc: 'Short description', pLogo: 'Logo (image link, optional)', editT: 'Edit', editH: 'Rename titles and add badges. Searching the new name finds the title.', newName: 'Name on KiraFlix', badges: 'Badges', customBadge: 'Custom badge', badgeTxt: 'Badge text', add: 'Add', mcTag: 'Show on Minecraft profile', clearEdit: 'Clear edits', edited: 'Edited', filterAll: 'All', genre: 'Genre', allGenres: 'All genres', clearF: 'Clear filter', pTeen: 'Teen', pAdult: 'Adult', pMc: 'Minecraft', chars: 'Characters', dataBy: 'Data', onlyAdmin: 'Only the Admin can edit this area.', soonTg: 'Telegram: the Admin has not set the link yet.', saved: 'Saved', teamOff: 'No results for this filter.', hostBadge: 'Only the host controls', cdIn: 'Starting in' });
 
 /* ---- tema / toast / modal / popover ---- */
@@ -527,7 +547,7 @@ function merge(arr, items, front) {
   if (front) arr.unshift(...uniq); else arr.push(...uniq);
   return uniq;
 }
-const byKey = k => [...S.movie, ...S.tv, ...S.anime, ...S.kidsM, ...S.kidsT, ...S.news, ...S.soon, ...S.top, ...S.hero, ...S.extra, ...[...S.cat.values()].map(c => c.meta).filter(Boolean)].find(i => keyOf(i) === k);
+const byKey = k => [...S.movie, ...S.tv, ...S.anime, ...S.kidsM, ...S.kidsT, ...S.news, ...S.soon, ...S.top, ...S.hero, ...S.extra, ...(S.dorama || []), ...[...S.cat.values()].map(c => c.meta).filter(Boolean)].find(i => keyOf(i) === k);
 
 /* ---- selos ---- */
 const BICONS = { alta: 'flame', novo: 'sparkles', breve: 'clock', lanc: 'rocket' };
@@ -768,7 +788,7 @@ const ANI = { with_genres: 16, with_original_language: 'ja', sort_by: 'popularit
 const idle = f => (window.requestIdleCallback ? requestIdleCallback(f, { timeout: 2500 }) : setTimeout(f, 400));
 function applySettings(v) {
   S.hidden = new Set((v.hidden && v.hidden.keys) || []); S.edits = v.edits && typeof v.edits === 'object' ? v.edits : {};
-  S.partners = Array.isArray(v.partners) ? v.partners : null; S.community = v.community || {};
+  S.partners = Array.isArray(v.partners) ? v.partners : null; S.servers = Array.isArray(v.servers) ? v.servers : []; S.community = v.community || {};
 }
 function purgeHidden() { S.hidden.forEach(k => removeFromPools(k)); }
 function repaint() { if (!S.user || !S.prof || !S.baseDone) return; if (S.tab === 'home') renderRows(true); else if (S.tab === 'news') go('news'); }
@@ -779,9 +799,10 @@ function loadBase() {
   return S.baseP = (async () => {
     const today = new Date().toISOString().slice(0, 10), cached = LS.get('kf_set', null); if (cached) applySettings(cached);
     const setP = DB.settingsAll().then(v => { const old = JSON.stringify(LS.get('kf_set', null)); LS.set('kf_set', v); if (old !== JSON.stringify(v)) { applySettings(v); if (S.baseDone) { purgeHidden(); buildNews(); repaint(); } } return v; }).catch(() => ({}));
-    const [tr, mv, tv, an, an2, np, up, otr] = await Promise.all([
+    const [tr, mv, tv, an, an2, np, up, otr, dr] = await Promise.all([
       api('/trending/all/day'), api('/movie/popular'), api('/tv/popular'), api('/discover/tv', ANI), api('/discover/movie', ANI),
-      api('/movie/now_playing'), api('/discover/movie', { 'primary_release_date.gte': today, sort_by: 'popularity.desc', include_adult: false }), api('/tv/on_the_air')
+      api('/movie/now_playing'), api('/discover/movie', { 'primary_release_date.gte': today, sort_by: 'popularity.desc', include_adult: false }), api('/tv/on_the_air'),
+      api('/discover/tv', { with_origin_country: 'KR', with_genres: 18, sort_by: 'popularity.desc' }).catch(() => ({ results: [] }))
     ]);
     if (!cached) await Promise.race([setP, new Promise(r => setTimeout(r, 1200))]);
     const t0 = tr.results.filter(x => x.media_type !== 'person').map(x => norm(x));
@@ -790,6 +811,7 @@ function loadBase() {
     S.movie = []; merge(S.movie, [...np.results, ...mv.results].map(x => norm(x, 'movie')));
     S.tv = []; merge(S.tv, [...otr.results, ...tv.results].map(x => norm(x, 'tv')));
     S.anime = []; merge(S.anime, [...an.results.map(x => norm(x, 'tv')), ...an2.results.map(x => norm(x, 'movie'))].sort((a, b) => b.pop - a.pop));
+    S.dorama = []; merge(S.dorama, dr.results.map(x => norm(x, 'tv')));
     S.soon = []; merge(S.soon, up.results.map(x => norm(x, 'movie')).filter(i => i.date > today));
     S.baseDone = true;
     syncCatalog();                                   // sem await: o site aparece antes do catálogo terminar
@@ -932,7 +954,7 @@ function renderRows(keep) {
   else if (ty === 'minecraft') html = rowHTML(t('cont'), cont, { cont: true }) + rowHTML(t('mylist'), list) + rowHTML(t('movies'), S.kidsM, { more: 'movie' }) + rowHTML(t('series'), S.kidsT, { more: 'tv' }) + rowHTML(t('news'), S.news.filter(mcMatch));
   else if (kids()) html = rowHTML(t('cont'), cont, { cont: true }) + rowHTML(t('mylist'), list) + rowHTML(t('movies'), S.kidsM, { more: 'movie' }) + rowHTML(t('series'), S.kidsT, { more: 'tv' }) + rowHTML(t('news'), S.news.filter(i => S.kidsM.concat(S.kidsT).some(k => keyOf(k) === keyOf(i))));
   else html = rowHTML(t('cont'), cont, { cont: true }) + rowHTML(t('top10'), F(S.top), { cls: 't10', top: true }) + rowHTML(t('news'), F(S.news), { more: 'news' }) + rowHTML(t('mylist'), F(list)) +
-    rowHTML(t('movies'), F(S.movie), { more: 'movie' }) + rowHTML(t('series'), F(S.tv), { more: 'tv' }) + rowHTML(t('animes'), F(S.anime), { more: 'anime' }) + rowHTML(t('soon'), F(S.soon));
+    rowHTML(t('movies'), F(S.movie), { more: 'movie' }) + rowHTML(t('series'), F(S.tv), { more: 'tv' }) + rowHTML(t('animes'), F(S.anime), { more: 'anime' }) + rowHTML(t('dorama'), F(S.dorama), { more: 'dorama' }) + rowHTML(t('soon'), F(S.soon));
   el.innerHTML = filterBar() + (html || `<div class="empty">${ic('film')}${t('teamOff')}</div>`);
   if (keep) el.querySelectorAll('.row').forEach((r, n) => { if (sc[n]) r.scrollLeft = sc[n]; });
 }
@@ -951,7 +973,8 @@ const getList = () => LS.get(pkey('list'), []), getCont = () => LS.get(pkey('con
 function buildNav() {
   const ty = ptype(), tabs = [['home', 'home', t('home')]];
   if (ty === 'anime') tabs.push(['anime', 'sparkles', t('animes')]);
-  else { tabs.push(['movie', 'clapperboard', t('movies')], ['tv', 'tv', t('series')]); if (ty === 'normal' || ty === 'adult') tabs.push(['anime', 'sparkles', t('animes')]); }
+  else { tabs.push(['movie', 'clapperboard', t('movies')], ['tv', 'tv', t('series')]); if (ty === 'normal' || ty === 'adult') tabs.push(['anime', 'sparkles', t('animes')], ['dorama', 'heart', t('dorama')]); if (['normal', 'adult', 'teen'].includes(ty)) tabs.push(['mcarea', 'box', t('mcArea')]); }
+  if (ty !== 'kids') tabs.push(['reels', 'smartphone', t('reels')]);
   tabs.push(['news', 'flame', t('news')], ['community', 'message-circle', t('community')], ['partners', 'handshake', t('partners')]);
   if (!isKid()) tabs.push(['req', 'inbox', t('requests')]);
   if (S.admin && !isKid()) tabs.push(['admin', 'shield-check', t('admin')]);
@@ -1021,20 +1044,23 @@ let _sx = 0; $('#hero').addEventListener('touchstart', e => _sx = e.touches[0].c
 $('#hero').addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - _sx; if (Math.abs(dx) > 55) heroGo(dx < 0 ? 1 : -1, 1); }, { passive: true });
 
 /* ---- navegação ---- */
-const pageN = { movie: 2, tv: 2, anime: 2 };
+const pageN = { movie: 2, tv: 2, anime: 2, dorama: 2 };
 async function go(tab) {
   S.tab = tab; $$('#nv button').forEach(b => b.classList.toggle('on', b.dataset.t === tab)); scrollTo(0, 0);
   const home = $('#home'), view = $('#view');
   if (tab === 'home') { view.style.display = 'none'; home.style.display = ''; if (S.hp) setHero(S.hi); return; }
   home.style.display = 'none'; view.style.display = ''; clearTimeout(S.tvTimer); clearTimeout(S.heroTimer);
   const head = (icon, title) => `<h2>${ic(icon)}${esc(title)}</h2>`;
+  if (S.rlo) { S.rlo.disconnect(); S.rlo = null; }
+  if (tab === 'reels') return renderReels(view);
+  if (tab === 'mcarea') return renderMcArea(view);
   if (tab === 'community') return renderCommunity(view);
   if (tab === 'partners') return renderPartners(view);
   if (tab === 'req') return renderRequests(view);
   if (tab === 'admin') return renderAdmin(view);
   if (tab === 'list') { const l = getList().map(k => byKey(k.type + '-' + k.id) || k.snap).filter(Boolean); view.innerHTML = head('bookmark', t('mylist')) + (l.length ? `<div class="grid">${l.map(i => card(i)).join('')}</div>` : `<div class="empty">${ic('bookmark')}${t('nomore')}</div>`); return; }
   if (tab === 'news') { const arr = ptype() === 'anime' ? S.news.filter(i => i.anime) : isMc() ? S.news.filter(mcMatch) : kids() ? S.news.filter(i => S.kidsM.concat(S.kidsT).some(k => keyOf(k) === keyOf(i))) : S.news; view.innerHTML = head('flame', t('news')) + (arr.length ? `<div class="grid">${arr.map(i => card(i)).join('')}</div>` : `<div class="empty">${ic('sparkles')}${t('nomore')}</div>`); return; }
-  const names = { movie: ['clapperboard', t('movies')], tv: ['tv', t('series')], anime: ['sparkles', t('animes')] };
+  const names = { movie: ['clapperboard', t('movies')], tv: ['tv', t('series')], anime: ['sparkles', t('animes')], dorama: ['heart', t('dorama')] };
   const arr = kids() || isMc() ? (tab === 'movie' ? S.kidsM : S.kidsT) : S[tab];
   view.innerHTML = head(...names[tab]) + `<div class="grid" id="gg">${arr.map(i => card(i)).join('')}</div><div style="text-align:center;padding:24px"><button class="btn s" onclick="more('${tab}')">${ic('plus')}${t('loadMore')}</button></div>`;
 }
@@ -1043,6 +1069,7 @@ async function more(tab) {
   try {
     if (kids()) r = (await api(tab === 'movie' ? '/discover/movie' : '/discover/tv', { ...S.alt[tab === 'movie' ? 'M' : 'T'], page: p })).results.map(x => norm(x, tab));
     else if (tab === 'movie') r = (await api('/movie/popular', { page: p })).results.map(x => norm(x, 'movie'));
+    else if (tab === 'dorama') r = (await api('/discover/tv', { with_origin_country: 'KR', with_genres: 18, sort_by: 'popularity.desc', page: p })).results.map(x => norm(x, 'tv'));
     else if (tab === 'tv') r = (await api('/tv/popular', { page: p })).results.map(x => norm(x, 'tv'));
     else r = (await api('/discover/tv', { ...ANI, page: p })).results.map(x => norm(x, 'tv'));
   } catch { return; }
@@ -1204,6 +1231,8 @@ function watchChoice(o) {
 const isFile = u => /\.(mp4|webm|m3u8|mov)(\?|$)/i.test(u);
 function sourcesFor(o) {
   const list = PLAYERS.map(p => ({ name: p.name, url: o.type === 'movie' ? p.movie(o.id) : p.tv(o.id, o.s, o.e) }));
+  const fill = tpl => String(tpl || '').replace(/\{(id|tmdb_id)\}/g, o.id).replace(/\{(s|season|season_number)\}/g, o.s).replace(/\{(e|episode|episode_number)\}/g, o.e);
+  (S.servers || []).forEach(sv => { const u = fill(o.type === 'movie' ? sv.movie : sv.tv); if (/^https:\/\//i.test(u)) list.push({ name: sv.name || `${t('server')} ${list.length + 1}`, url: u }); });
   (S.srcs[srcKey(o.type, o.id, o.s, o.e)] || []).forEach((u, i) => list.push({ name: `${t('server')} ${list.length + 1}`, url: u }));
   return list;
 }
@@ -1539,16 +1568,19 @@ const dcUrl = () => safeUrl(S.community.discord) || CONFIG.DISCORD_URL;
 const safeUrl = u => /^https:\/\/[^\s"'<>]+$/i.test(u || '') ? u : '';
 const DEF_PARTNERS = [{ name: 'JvEmbed', url: 'https://jvembed1.digitalweb.host/desenvolvedores', desc: 'Embeds de filmes e séries para desenvolvedores.' }];
 async function saveSocial(key, val) { await DB.setSetting(key, val); LS.set('kf_set', { ...(LS.get('kf_set', {}) || {}), [key]: val }); }
+const SOC = [['Instagram', 'instagram'], ['TikTok', 'music-2'], ['YouTube', 'youtube'], ['X / Twitter', 'twitter'], ['Facebook', 'facebook'], ['WhatsApp', 'message-circle'], ['Twitch', 'twitch'], ['GitHub', 'github'], ['Site', 'globe']];
 function renderCommunity(view) {
-  const tg = safeUrl(S.community.telegram);
+  const tg = safeUrl(S.community.telegram), soc = (S.community.socials || []).filter(x => safeUrl(x.u));
   view.innerHTML = `<h2>${ic('message-circle')}${t('community')}</h2><div class="wrap"><div class="comm">
     <a class="cc dc" href="${esc(dcUrl())}" target="_blank" rel="noopener noreferrer">${ic('gamepad-2')}<div><b>Discord</b><span>${t('dcDesc')}</span></div><em>${t('joinDc')}${ic('arrow-up-right')}</em></a>
-    ${tg ? `<a class="cc tg" href="${esc(tg)}" target="_blank" rel="noopener noreferrer">${ic('send')}<div><b>Telegram</b><span>${t('tgDesc')}</span></div><em>${t('joinTg')}${ic('arrow-up-right')}</em></a>` : (S.admin ? '' : '')}</div>
-    ${S.admin ? `<div class="box" style="margin-top:16px"><h3 style="font-family:Outfit;margin-bottom:10px">${ic('shield-check')} Admin</h3><div class="f"><label>Discord</label><input class="inp" id="cdc" value="${esc(S.community.discord || CONFIG.DISCORD_URL)}"></div><div class="f"><label>Telegram</label><input class="inp" id="ctg" placeholder="https://t.me/..." value="${esc(S.community.telegram || '')}"></div><p class="sub" style="color:var(--mut);font-size:12px;margin-bottom:10px">${tg ? '' : esc(t('soonTg'))}</p><button class="btn p" id="csv" style="width:100%">${ic('save')}${t('save')}</button></div>` : ''}</div>`;
-  const b = $('#csv'); if (b) b.onclick = async () => {
-    const v = { discord: safeUrl($('#cdc').value.trim()), telegram: safeUrl($('#ctg').value.trim()) };
-    try { await saveSocial('community', v); S.community = v; buildNav(); toast(t('saved'), 'check'); renderCommunity(view); } catch (e) { toast(e.message || 'Erro', 'alert-triangle'); }
-  };
+    ${tg ? `<a class="cc tg" href="${esc(tg)}" target="_blank" rel="noopener noreferrer">${ic('send')}<div><b>Telegram</b><span>${t('tgDesc')}</span></div><em>${t('joinTg')}${ic('arrow-up-right')}</em></a>` : ''}</div>
+    ${soc.length ? `<h3 style="font-family:Outfit;margin:20px 0 10px">${t('socials')}</h3><div class="soc">${soc.map((x, n) => `<a href="${esc(x.u)}" target="_blank" rel="noopener noreferrer nofollow">${ic(x.i || 'globe')}<span>${esc(x.n)}</span>${S.admin ? `<button data-sd="${n}" aria-label="remove">${ic('x')}</button>` : ''}</a>`).join('')}</div>` : ''}
+    ${S.admin ? `<div class="box" style="margin-top:16px"><h3 style="font-family:Outfit;margin-bottom:10px">${ic('shield-check')} Admin</h3><div class="f"><label>Discord</label><input class="inp" id="cdc" value="${esc(S.community.discord || CONFIG.DISCORD_URL)}"></div><div class="f"><label>Telegram</label><input class="inp" id="ctg" placeholder="https://t.me/..." value="${esc(S.community.telegram || '')}"></div><p class="sub" style="color:var(--mut);font-size:12px;margin-bottom:10px">${tg ? '' : esc(t('soonTg'))}</p><button class="btn p" id="csv" style="width:100%">${ic('save')}${t('save')}</button>
+      <h3 style="font-family:Outfit;margin:18px 0 10px">${ic('plus-circle')}${t('socials')}</h3><div class="row2"><select class="sel" id="csn">${SOC.map(([n, i]) => `<option value="${i}">${n}</option>`).join('')}</select><input class="inp" id="csu" placeholder="https://"><button class="btn s" id="csa" style="flex:none">${ic('plus')}${t('add')}</button></div></div>` : ''}</div>`;
+  const put = async v => { try { await saveSocial('community', v); S.community = v; buildNav(); toast(t('saved'), 'check'); renderCommunity(view); } catch (e) { toast(e.message || 'Erro', 'alert-triangle'); } };
+  const b = $('#csv'); if (b) b.onclick = () => put({ ...S.community, discord: safeUrl($('#cdc').value.trim()), telegram: safeUrl($('#ctg').value.trim()) });
+  const a = $('#csa'); if (a) a.onclick = () => { const u = safeUrl($('#csu').value.trim()), s = $('#csn'); if (!u) return; const l = S.community.socials || []; if (l.length < 12) put({ ...S.community, socials: [...l, { n: s.options[s.selectedIndex].text, i: s.value, u }] }); };
+  view.querySelectorAll('[data-sd]').forEach(x => x.onclick = e => { e.preventDefault(); e.stopPropagation(); put({ ...S.community, socials: (S.community.socials || []).filter((_, n) => n !== +x.dataset.sd) }); });
 }
 function renderPartners(view) {
   const list = S.partners || DEF_PARTNERS;
@@ -1561,15 +1593,69 @@ function renderPartners(view) {
     if (!p.name || !p.url) return toast(t('pName') + ' / ' + t('pUrl'), 'alert-triangle'); if (list.length >= 30) return; save([...list, p]);
   };
 }
+/* ---------- Minecraft (área dedicada), Reels, Surpreenda-me ---------- */
+async function renderMcArea(view) {
+  view.innerHTML = `<h2>${ic('box')}${t('mcArea')}</h2><div class="mcb">${ic('box')}<span>${esc(t('mcBan'))}</span></div><div class="grid"><div class="sk skc"></div><div class="sk skc"></div><div class="sk skc"></div></div>`;
+  try {
+    const pl = await fetchPool({ type: 'minecraft' }); if (S.tab !== 'mcarea') return;
+    const all = [...pl.M, ...pl.T]; S.extra.push(...all);
+    view.innerHTML = `<h2>${ic('box')}${t('mcArea')}</h2><div class="mcb">${ic('box')}<span>${esc(t('mcBan'))}</span></div>` + (all.length ? `<div class="grid">${all.map(i => card(i)).join('')}</div>` : `<div class="empty">${ic('box')}${t('nomore')}</div>`);
+  } catch { view.innerHTML = `<div class="empty">${ic('box')}${t('nomore')}</div>`; }
+}
+function surprise() {
+  const l = (isMc() ? S.kidsM.concat(S.kidsT) : pool('movie').concat(pool('tv'))).filter(i => i && i.poster && !S.hidden.has(keyOf(i)));
+  if (!l.length) return; openDetail(keyOf(l[Math.floor(Math.random() * l.length)]));
+}
+/* Reels: trailers em tela cheia, role para o próximo (só o slide visível toca) */
+function renderReels(view) {
+  const seen = new Set(), src = isMc() ? S.kidsM.concat(S.kidsT) : kids() ? [] : [...S.top, ...S.hero, ...S.movie.slice(0, 12), ...S.tv.slice(0, 8), ...S.anime.slice(0, 8), ...S.dorama.slice(0, 6)];
+  const items = src.filter(i => i.poster && !S.hidden.has(keyOf(i)) && !seen.has(keyOf(i)) && seen.add(keyOf(i))).slice(0, 24);
+  const likes = new Set(LS.get(pkey('likes'), []));
+  view.innerHTML = `<div class="reels" id="rl">${items.map((it, n) => `<section class="rls" data-k="${keyOf(it)}"><div class="rlbg" style="background-image:url(${IMG}w780${it.back || it.poster})"></div><div class="rlv"></div>
+    <div class="rli"><b>${esc(titleOf(it))}</b><p>${esc((it.ov || '').slice(0, 120))}${(it.ov || '').length > 120 ? '…' : ''}</p><div class="row2"><button class="btn p sm" data-w>${ic('play')}${t('watchNow')}</button><button class="btn g sm ${likes.has(keyOf(it)) ? 'liked' : ''}" data-l>${ic('heart')}</button><button class="btn g sm" data-m>${ic(S.rmute === false ? 'volume-2' : 'volume-x')}</button></div></div></section>`).join('') || `<div class="empty">${ic('smartphone')}${t('nomore')}</div>`}</div>`;
+  const rl = $('#rl'); if (!rl) return;
+  const play = async sec => {
+    $$('#rl .rlv').forEach(v => { if (v.parentElement !== sec) v.innerHTML = ''; });
+    const v = sec.querySelector('.rlv'), k = sec.dataset.k, [ty, id] = k.split('-'); let key = sec._tk;
+    if (key === undefined) { try { key = sec._tk = trailerOf(await details(ty, id)) || ''; } catch { key = ''; } }
+    if (!sec.classList.contains('act')) return;
+    v.innerHTML = key ? `<iframe allow="autoplay;encrypted-media;picture-in-picture" src="https://www.youtube.com/embed/${key}?autoplay=1&mute=${S.rmute === false ? 0 : 1}&loop=1&playlist=${key}&controls=0&playsinline=1&rel=0&modestbranding=1"></iframe>` : `<span class="notr">${ic('video-off')}${t('noTrailer')}</span>`;
+  };
+  S.rlo = new IntersectionObserver(es => es.forEach(e => { e.target.classList.toggle('act', e.isIntersecting); if (e.isIntersecting) { play(e.target); const nx = e.target.nextElementSibling; if (nx) { const [ty, id] = nx.dataset.k.split('-'); details(ty, id).catch(() => {}); } } }), { root: rl, threshold: 0.65 });
+  rl.querySelectorAll('.rls').forEach(s => S.rlo.observe(s));
+  rl.onclick = e => {
+    const sec = e.target.closest('.rls'); if (!sec) return; const k = sec.dataset.k;
+    if (e.target.closest('[data-w]')) return openDetail(k, true, true);
+    if (e.target.closest('[data-l]')) { const l = new Set(LS.get(pkey('likes'), [])); l.has(k) ? l.delete(k) : l.add(k); LS.set(pkey('likes'), [...l]); e.target.closest('[data-l]').classList.toggle('liked', l.has(k)); return; }
+    if (e.target.closest('[data-m]')) { S.rmute = S.rmute === false ? true : false; rl.querySelectorAll('[data-m]').forEach(b => b.innerHTML = ic(S.rmute === false ? 'volume-2' : 'volume-x')); sec._tk !== undefined && play(sec); }
+  };
+}
 /* ---------- painel admin ---------- */
 async function renderAdmin(view) {
   if (!S.admin) { view.innerHTML = ''; return; }
-  view.innerHTML = `<h2>${ic('shield-check')}${t('admin')}</h2><div class="wrap"><div class="tabs2" style="overflow-x:auto"><button class="on" id="at1">${ic('inbox')}${t('queue')}</button><button id="at5">${ic('pencil')}${t('editT')}</button><button id="at2">${ic('link-2')}${t('addById')}</button><button id="at3">${ic('film')}${t('catalog')}</button><button id="at4">${ic('construction')}${t('maint')}</button></div><div id="abody2"></div></div>`;
-  const fns = { 1: adminQueue, 2: adminSrc, 3: adminCat, 4: adminMaint, 5: adminEdit };
-  const tab = n => { [1, 2, 3, 4, 5].forEach(i => $('#at' + i).classList.toggle('on', i === n)); fns[n](); };
-  [1, 2, 3, 4, 5].forEach(i => $('#at' + i).onclick = () => tab(i)); tab(S.editKey ? 5 : 1);
+  view.innerHTML = `<h2>${ic('shield-check')}${t('admin')}</h2><div class="wrap"><div class="tabs2" style="overflow-x:auto"><button class="on" id="at1">${ic('inbox')}${t('queue')}</button><button id="at5">${ic('pencil')}${t('editT')}</button><button id="at6">${ic('server')}${t('apisT')}</button><button id="at2">${ic('link-2')}${t('addById')}</button><button id="at3">${ic('film')}${t('catalog')}</button><button id="at4">${ic('construction')}${t('maint')}</button></div><div id="abody2"></div></div>`;
+  const fns = { 1: adminQueue, 2: adminSrc, 3: adminCat, 4: adminMaint, 5: adminEdit, 6: adminApis };
+  const tab = n => { [1, 2, 3, 4, 5, 6].forEach(i => $('#at' + i).classList.toggle('on', i === n)); fns[n](); };
+  [1, 2, 3, 4, 5, 6].forEach(i => $('#at' + i).onclick = () => tab(i)); tab(S.editKey ? 5 : 1);
 }
 /* ---------- admin: editar título (nome + selos + Minecraft) ---------- */
+function adminApis() {
+  const el = $('#abody2'), list = S.servers || [];
+  el.innerHTML = `<div class="box"><p class="sub" style="color:var(--mut);font-size:13px;margin-bottom:10px">${esc(t('srvHint'))}</p>
+    <div class="f"><label>${t('srvName')}</label><input class="inp" id="sn" maxlength="24"></div><div class="f"><label>${t('srvMovie')}</label><input class="inp" id="sm" placeholder="https://site.com/embed/{id}"></div><div class="f"><label>${t('srvTv')}</label><input class="inp" id="st" placeholder="https://site.com/embed/{id}/{s}/{e}"></div>
+    <button class="btn p" id="sa" style="width:100%">${ic('plus')}${t('add')}</button></div>
+    <h3 style="font-family:Outfit;margin:14px 0 10px">${t('apisT')}</h3>
+    <div class="rq"><div class="t"><b>${esc(PLAYERS[0].name)}</b><span>kiraflix.qd.je (padrão)</span></div></div><div class="rq"><div class="t"><b>${esc(PLAYERS[1].name)}</b><span>mgeb.lat</span></div></div>
+    ${list.map((s, n) => `<div class="rq"><div class="t"><b>${esc(s.name)}</b><span style="word-break:break-all">${esc(s.movie || '')}<br>${esc(s.tv || '')}</span></div><button class="btn d sm" data-sd="${n}">${ic('trash-2')}</button></div>`).join('')}`;
+  const save = async arr => { try { await saveSocial('servers', arr); S.servers = arr; toast(t('saved'), 'check'); adminApis(); } catch (e) { toast(e.message || 'Erro', 'alert-triangle'); } };
+  $('#sa').onclick = () => {
+    const v = { name: $('#sn').value.trim().slice(0, 24), movie: $('#sm').value.trim(), tv: $('#st').value.trim() };
+    if (!v.name || !/^https:\/\/\S+$/i.test(v.movie) || !/\{(id|tmdb_id)\}/.test(v.movie)) return toast(t('srvMovie'), 'alert-triangle');
+    if (v.tv && !(/^https:\/\/\S+$/i.test(v.tv) && /\{(id|tmdb_id)\}/.test(v.tv))) return toast(t('srvTv'), 'alert-triangle');
+    if (list.length < 15) save([...list, v]);
+  };
+  el.querySelectorAll('[data-sd]').forEach(b => b.onclick = () => save(list.filter((_, n) => n !== +b.dataset.sd)));
+}
 function adminEdit() {
   const el = $('#abody2'); let found = [], cur = null;
   el.innerHTML = `<div class="box"><p class="sub" style="color:var(--mut);font-size:13px;margin-bottom:10px">${esc(t('editH'))}</p><div class="row2"><input class="inp" id="eq" placeholder="${esc(t('name'))} / ID"><button class="btn p" id="eb" style="flex:none">${ic('search')}${t('find')}</button></div><div id="eres"></div></div><div id="eform"></div><h3 style="font-family:Outfit;margin:14px 0 10px">${t('edited')}</h3><div id="elist"></div>`;
@@ -1662,7 +1748,7 @@ function adminSrc() {
 
 /* ---------- admin: catálogo (excluir títulos) ---------- */
 function removeFromPools(key) {
-  [S.movie, S.tv, S.anime, S.kidsM, S.kidsT, S.news, S.soon, S.top, S.hero].forEach(a => { for (let i = a.length - 1; i >= 0; i--) if (keyOf(a[i]) === key) a.splice(i, 1); });
+  [S.movie, S.tv, S.anime, S.dorama || [], S.kidsM, S.kidsT, S.news, S.soon, S.top, S.hero].forEach(a => { for (let i = a.length - 1; i >= 0; i--) if (keyOf(a[i]) === key) a.splice(i, 1); });
   S.cat.delete(key);
 }
 async function saveHidden() { await DB.setSetting('hidden', { keys: [...S.hidden] }); }
