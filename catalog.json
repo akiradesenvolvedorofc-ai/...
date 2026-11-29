@@ -86769,7 +86769,10 @@
               "label": "Episódio 1",
               "title": "How to Destroy the Unstable SMP (Spoke)",
               "source": "https://wandering-lake-8698.desantosinouea.workers.dev/?action=mp4&proxy=1&x=.m3u8&url=https://uqload.vc/7sip500ml8h7.html",
-              "subtitles": {}
+              "subtitles": {
+                "pt": "https://raw.githubusercontent.com/akiradesenvolvedorofc-ai/.../main/legendas/series-341822-t1e1-pt.srt",
+                "en": "https://raw.githubusercontent.com/akiradesenvolvedorofc-ai/.../main/legendas/series-341822-t1e1-en.srt"
+              }
             },
             {
               "number": 2,
