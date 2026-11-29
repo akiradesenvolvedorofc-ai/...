@@ -86552,6 +86552,115 @@
       "addedAt": 1794963957236,
       "isAnime": true
     },
+    "326247": {
+      "title": "Fool Night",
+      "overview": "Em um futuro sem sol no qual os humanos viram plantas para produzir oxigênio, um jovem desesperado passa pela transformação e descobre uma conspiração.",
+      "poster": "https://image.tmdb.org/t/p/w500/vTTr4YG3qIUq6E5uahU0fWSWch7.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/original/rumSTVTcuZj0khFXxXgwXouIMgg.jpg",
+      "year": "2026",
+      "rating": 9,
+      "genres": [
+        "Animação",
+        "Drama",
+        "Sci-Fi & Fantasy",
+        "Mistério"
+      ],
+      "ageRating": "18",
+      "seasons": [
+        {
+          "number": 1,
+          "label": "Temporada 1",
+          "episodes": [
+            {
+              "number": 1,
+              "label": "Episódio 1",
+              "title": "Lírio-da-aranha-vermelha",
+              "source": "",
+              "subtitles": {}
+            },
+            {
+              "number": 2,
+              "label": "Episódio 2",
+              "title": "Symplocos paniculata",
+              "source": "",
+              "subtitles": {}
+            },
+            {
+              "number": 3,
+              "label": "Episódio 3",
+              "title": "Liriope",
+              "source": "",
+              "subtitles": {}
+            },
+            {
+              "number": 4,
+              "label": "Episódio 4",
+              "title": "Lótus",
+              "source": "",
+              "subtitles": {}
+            },
+            {
+              "number": 5,
+              "label": "Episódio 5",
+              "title": "Uncaria rhynchophylla",
+              "source": "",
+              "subtitles": {}
+            },
+            {
+              "number": 6,
+              "label": "Episódio 6",
+              "title": "Anêmona",
+              "source": "",
+              "subtitles": {}
+            },
+            {
+              "number": 7,
+              "label": "Episódio 7",
+              "title": "Bem-me-quer",
+              "source": "",
+              "subtitles": {}
+            },
+            {
+              "number": 8,
+              "label": "Episódio 8",
+              "title": "Tanaceto",
+              "source": "",
+              "subtitles": {}
+            },
+            {
+              "number": 9,
+              "label": "Episódio 9",
+              "title": "Planta-camaleão",
+              "source": "",
+              "subtitles": {}
+            },
+            {
+              "number": 10,
+              "label": "Episódio 10",
+              "title": "Genciana",
+              "source": "",
+              "subtitles": {}
+            },
+            {
+              "number": 11,
+              "label": "Episódio 11",
+              "title": "Hera",
+              "source": "",
+              "subtitles": {}
+            },
+            {
+              "number": 12,
+              "label": "Episódio 12",
+              "title": "Passiflora",
+              "source": "",
+              "subtitles": {}
+            }
+          ]
+        }
+      ],
+      "addedAt": 1795963742887,
+      "isAnime": true
+    },
     "328010": {
       "title": "Devils' Crest",
       "overview": "Enquanto \"Sword Art Online\" traz a realidade virtual e \"Sword Art Online the Movie: Ordinal Scale\" explora a realidade aumentada, \"Devils' Crest\" mergulha na realidade mista. Quando Actual Magic, o primeiro VRMMO-RPG de imersão total, se funde com o mundo real, um jogo mortal se inicia. Um jogo que também é real.",
