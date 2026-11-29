@@ -465,9 +465,11 @@ const t = k => (T[S.L] && T[S.L][k]) ?? T.en[k] ?? T.pt[k] ?? k;
 Object.assign(T.pt, { google: 'Continuar com Google', discord: 'Continuar com Discord', or: 'ou', ptype: 'Tipo de perfil', pNormal: 'Normal', pKids: 'Infantil', pAnime: 'Anime', pDocs: 'Documentários', pRating: 'Classificação', maxAge: 'Classificação máxima', maintT: 'Estamos em manutenção', maintM: 'Estamos melhorando o KiraFlix. Voltamos em breve!', staff: 'Acesso da equipe', maint: 'Manutenção', maintOn: 'Modo manutenção', maintH: 'Bloqueia o site para os visitantes. Só o e-mail do Admin consegue entrar.', maintMsg: 'Mensagem exibida', maintAct: 'MANUTENÇÃO ATIVA', catalog: 'Catálogo', hide: 'Excluir', restore: 'Restaurar', hiddenL: 'Excluídos', delAsk: 'Excluir este título do KiraFlix?', setupT: 'Configure o Supabase', blocked: 'Classificação acima do permitido neste perfil' });
 Object.assign(T.en, { google: 'Continue with Google', discord: 'Continue with Discord', or: 'or', ptype: 'Profile type', pNormal: 'Standard', pKids: 'Kids', pAnime: 'Anime', pDocs: 'Documentaries', pRating: 'Rating', maxAge: 'Maximum rating', maintT: 'Under maintenance', maintM: "We're improving KiraFlix. Back soon!", staff: 'Staff access', maint: 'Maintenance', maintOn: 'Maintenance mode', maintH: 'Blocks the site for visitors. Only the Admin email can get in.', maintMsg: 'Message shown', maintAct: 'MAINTENANCE ON', catalog: 'Catalog', hide: 'Delete', restore: 'Restore', hiddenL: 'Deleted', delAsk: 'Delete this title from KiraFlix?', setupT: 'Set up Supabase', blocked: 'Rating above what this profile allows' });
 S.maint = { on: false, msg: '' }; S.hidden = new Set(); S.alt = { M: null, T: null };
-S.dorama = []; S.servers = []; S.apis = null; S.reels = { mode: 'trailers' }; S.edits = {}; S.pools = {}; S.poolP = {}; S.tok = 0; S.baseP = null; S.baseDone = false; S.baseL = null; S.fresh = new Set(); S.partners = null; S.community = {}; S.chars = {}; S.srcP = null; S.mcx = [];
+S.dorama = []; S.safe = { home: true }; S.servers = []; S.apis = null; S.reels = { mode: 'trailers' }; S.edits = {}; S.pools = {}; S.poolP = {}; S.tok = 0; S.baseP = null; S.baseDone = false; S.baseL = null; S.fresh = new Set(); S.partners = null; S.community = {}; S.chars = {}; S.srcP = null; S.mcx = [];
 Object.assign(T.pt, { community: 'Comunidade', partners: 'Parcerias', joinDc: 'Entrar no Discord', joinTg: 'Entrar no Telegram', dcDesc: 'Converse, tire dúvidas, peça títulos e fique por dentro das novidades.', tgDesc: 'Avisos de lançamentos e novidades direto no seu Telegram.', visit: 'Visitar', addPartner: 'Adicionar parceria', pName: 'Nome', pUrl: 'Link (https://...)', pDesc: 'Descrição curta', pLogo: 'Logo (link da imagem, opcional)', editT: 'Editar', editH: 'Renomeie títulos e coloque selos. Quem pesquisar pelo novo nome encontra o título.', newName: 'Nome no KiraFlix', badges: 'Selos', customBadge: 'Selo personalizado', badgeTxt: 'Texto do selo', add: 'Adicionar', mcTag: 'Mostrar no perfil Minecraft', clearEdit: 'Limpar edições', edited: 'Editados', filterAll: 'Tudo', genre: 'Gênero', allGenres: 'Todos os gêneros', clearF: 'Limpar filtro', pTeen: 'Adolescente', pAdult: 'Adulto', pMc: 'Minecraft', chars: 'Personagens', dataBy: 'Dados', onlyAdmin: 'Somente o Admin edita esta área.', soonTg: 'Telegram: o Admin ainda não configurou o link.', saved: 'Salvo', teamOff: 'Sem resultados para este filtro.', hostBadge: 'Só o anfitrião controla', cdIn: 'Começando em' });
 Object.assign(T.pt, { dorama: 'Doramas', reels: 'Reels', mcArea: 'Minecraft', apisT: 'APIs', socials: 'Redes sociais', surprise: 'Surpreenda-me', srvName: 'Nome do servidor', srvMovie: 'URL do filme (use {id})', srvTv: 'URL da série (use {id} {s} {e})', srvHint: 'Cada API vira um servidor no player de todos os títulos. Exemplo: https://site.com/embed/{id} e https://site.com/embed/{id}/{s}/{e}', mcBan: 'Tudo de Minecraft em um lugar: filmes, séries e documentários.', noTrailer: 'Sem trailer' });
+Object.assign(T.pt, { adultTab: '+18', adultWarn: 'Conteúdo para maiores de 18 anos', adultAsk: 'Esta área contém títulos classificados como 18+. Continue só se você tem 18 anos ou mais.', adultYes: 'Tenho 18 anos ou mais', safeT: 'Ocultar conteúdo +18 da tela inicial', safeH: 'Títulos 18+ não aparecem na tela inicial nem nas abas de filmes/séries. Só na busca e na aba +18 (perfil Adulto).' });
+Object.assign(T.en, { adultTab: '18+', adultWarn: 'Content for ages 18 and over', adultAsk: 'This area has titles rated 18+. Continue only if you are 18 or older.', adultYes: 'I am 18 or older', safeT: 'Hide 18+ content on the home screen', safeH: '18+ titles do not appear on the home screen or the movie/series tabs. Only in search and in the 18+ tab (Adult profile).' });
 Object.assign(T.en, { dorama: 'K-Dramas', reels: 'Reels', mcArea: 'Minecraft', apisT: 'APIs', socials: 'Social networks', surprise: 'Surprise me', srvName: 'Server name', srvMovie: 'Movie URL (use {id})', srvTv: 'Series URL (use {id} {s} {e})', srvHint: 'Each API becomes a server in the player of every title. Example: https://site.com/embed/{id} and https://site.com/embed/{id}/{s}/{e}', mcBan: 'All Minecraft in one place: movies, series and documentaries.', noTrailer: 'No trailer' });
 Object.assign(T.en, { community: 'Community', partners: 'Partners', joinDc: 'Join Discord', joinTg: 'Join Telegram', dcDesc: 'Chat, ask questions, request titles and get the latest news.', tgDesc: 'Release alerts and news straight to your Telegram.', visit: 'Visit', addPartner: 'Add partner', pName: 'Name', pUrl: 'Link (https://...)', pDesc: 'Short description', pLogo: 'Logo (image link, optional)', editT: 'Edit', editH: 'Rename titles and add badges. Searching the new name finds the title.', newName: 'Name on KiraFlix', badges: 'Badges', customBadge: 'Custom badge', badgeTxt: 'Badge text', add: 'Add', mcTag: 'Show on Minecraft profile', clearEdit: 'Clear edits', edited: 'Edited', filterAll: 'All', genre: 'Genre', allGenres: 'All genres', clearF: 'Clear filter', pTeen: 'Teen', pAdult: 'Adult', pMc: 'Minecraft', chars: 'Characters', dataBy: 'Data', onlyAdmin: 'Only the Admin can edit this area.', soonTg: 'Telegram: the Admin has not set the link yet.', saved: 'Saved', teamOff: 'No results for this filter.', hostBadge: 'Only the host controls', cdIn: 'Starting in' });
 
@@ -577,6 +579,33 @@ function badgesOf(i) {
   const c = S.cat.get(k); if (c && now - new Date(c.first_seen).getTime() < CONFIG.NEW_DAYS * 864e5) push('novo');
   if (d && d > now) push('breve'); else if (d && now - d < CONFIG.LAUNCH_DAYS * 864e5) push('lanc');
   return out.slice(0, 3);
+}
+/* ---- bloqueio de conteúdo +18 na tela inicial ---- */
+const AGEC = LS.get('kf_age', {});                       // chave -> idade mínima já conferida (BR/NC-17)
+const BAD18 = /\b(hentai|er[óo]tic[oa]s?|erotica|porn\w*|xxx|nudez|\+18|18\+)\b/i;
+const safeOn = () => !(S.safe && S.safe.home === false);
+const isAdult18 = i => !!(i.adult || AGEC[keyOf(i)] >= 18 || BAD18.test((i.title || '') + ' ' + (i.ov || '')));
+const homeOK = i => !safeOn() || !isAdult18(i);
+let _ageT; const saveAge = () => { clearTimeout(_ageT); _ageT = setTimeout(() => LS.set('kf_age', AGEC), 800); };
+async function rateOne(i) {
+  const k = keyOf(i);
+  try {
+    const d = await api(i.type === 'movie' ? `/movie/${i.id}/release_dates` : `/tv/${i.id}/content_ratings`), res = d.results || [];
+    const br = res.find(r => r.iso_3166_1 === 'BR'), us = res.find(r => r.iso_3166_1 === 'US');
+    const cert = x => !x ? '' : i.type === 'movie' ? ((x.release_dates || []).find(y => y.certification) || {}).certification : x.rating;
+    AGEC[k] = cert(br) === '18' || cert(us) === 'NC-17' ? 18 : 0;
+  } catch { return false; }
+  saveAge(); return AGEC[k] >= 18;
+}
+let _scan = false;
+async function rateScan() {
+  if (_scan || !hasTmdb()) return; _scan = true;
+  try {
+    const seen = new Set(), todo = [...S.movie, ...S.tv, ...S.anime, ...S.dorama, ...S.top, ...S.hero, ...S.news, ...S.soon].filter(i => i && !seen.has(keyOf(i)) && seen.add(keyOf(i)) && AGEC[keyOf(i)] === undefined).slice(0, 160);
+    let found = 0, n = 0;
+    await Promise.all(Array.from({ length: 5 }, async () => { while (n < todo.length) { if (await rateOne(todo[n++])) found++; } }));
+    if (found) { buildNews(); heroBuild(); repaint(); }
+  } finally { _scan = false; }
 }
 const kindLabel = i => i.anime ? t('anime') : i.type === 'movie' ? t('film') : t('serie');
 </script>
@@ -793,7 +822,7 @@ const ANI = { with_genres: 16, with_original_language: 'ja', sort_by: 'popularit
 const idle = f => (window.requestIdleCallback ? requestIdleCallback(f, { timeout: 2500 }) : setTimeout(f, 400));
 function applySettings(v) {
   S.hidden = new Set((v.hidden && v.hidden.keys) || []); S.edits = v.edits && typeof v.edits === 'object' ? v.edits : {};
-  S.partners = Array.isArray(v.partners) ? v.partners : null; S.servers = Array.isArray(v.servers) ? v.servers : []; S.apis = Array.isArray(v.apis) ? v.apis : null; S.reels = v.reels && typeof v.reels === 'object' ? v.reels : { mode: 'trailers' }; S.community = v.community || {};
+  S.partners = Array.isArray(v.partners) ? v.partners : null; S.servers = Array.isArray(v.servers) ? v.servers : []; S.apis = Array.isArray(v.apis) ? v.apis : null; S.safe = v.safe && typeof v.safe === 'object' ? v.safe : { home: true }; S.reels = v.reels && typeof v.reels === 'object' ? v.reels : { mode: 'trailers' }; S.community = v.community || {};
 }
 function purgeHidden() { S.hidden.forEach(k => removeFromPools(k)); }
 function repaint() { if (!S.user || !S.prof || !S.baseDone) return; if (S.tab === 'home') renderRows(true); else if (S.tab === 'news') go('news'); }
@@ -818,7 +847,7 @@ function loadBase() {
     S.anime = []; merge(S.anime, [...an.results.map(x => norm(x, 'tv')), ...an2.results.map(x => norm(x, 'movie'))].sort((a, b) => b.pop - a.pop));
     S.dorama = []; merge(S.dorama, dr.results.map(x => norm(x, 'tv')));
     S.soon = []; merge(S.soon, up.results.map(x => norm(x, 'movie')).filter(i => i.date > today));
-    S.baseDone = true;
+    S.baseDone = true; idle(rateScan);
     syncCatalog();                                   // sem await: o site aparece antes do catálogo terminar
     return true;
   })().catch(e => { S.baseP = null; throw e; });
@@ -876,6 +905,7 @@ async function refresh() {
     if (rows.length || nm.length || ns.length || na.length) { if (S.tab === 'home') renderRows(true); else if (S.tab === 'news') go('news'); }
     if (rows.length) toast(`${rows.length} ${t('news').toLowerCase()}`, 'flame');
     DB.catAdd(rows).catch(() => {});                                // grava sem travar a tela
+    idle(rateScan);
     if (S.cycle % 3 === 0) DB.hotLoad().then(h => { S.hot = h; }).catch(() => {});
     syncRemote();
   } catch (e) { console.warn('refresh', e); }
@@ -953,9 +983,9 @@ function renderRows(keep) {
   const list = getList().map(k => byKey(k.type + '-' + k.id) || k.snap).filter(i => i && !S.hidden.has(keyOf(i)));
   const ty = ptype(), f = HF();
   const okK = i => f.kind === 'all' || (f.kind === 'anime' ? i.anime : f.kind === 'movie' ? i.type === 'movie' && !i.anime : i.type === 'tv' && !i.anime);
-  const F = a => hfOn() ? a.filter(i => okK(i) && (!f.g || (i.gids || []).includes(f.g))) : a;
+  const F = a => (hfOn() ? a.filter(i => okK(i) && (!f.g || (i.gids || []).includes(f.g))) : a).filter(homeOK);
   let html = '';
-  if (ty === 'anime') html = rowHTML(t('cont'), cont, { cont: true }) + rowHTML(t('mylist'), list) + rowHTML(t('animes'), S.anime, { more: 'anime' }) + rowHTML(t('news'), S.news.filter(i => i.anime));
+  if (ty === 'anime') html = rowHTML(t('cont'), cont, { cont: true }) + rowHTML(t('mylist'), list) + rowHTML(t('animes'), S.anime.filter(homeOK), { more: 'anime' }) + rowHTML(t('news'), S.news.filter(i => i.anime && homeOK(i)));
   else if (ty === 'minecraft') html = rowHTML(t('cont'), cont, { cont: true }) + rowHTML(t('mylist'), list) + rowHTML(t('movies'), S.kidsM, { more: 'movie' }) + rowHTML(t('series'), S.kidsT, { more: 'tv' }) + rowHTML(t('news'), S.news.filter(mcMatch));
   else if (kids()) html = rowHTML(t('cont'), cont, { cont: true }) + rowHTML(t('mylist'), list) + rowHTML(t('movies'), S.kidsM, { more: 'movie' }) + rowHTML(t('series'), S.kidsT, { more: 'tv' }) + rowHTML(t('news'), S.news.filter(i => S.kidsM.concat(S.kidsT).some(k => keyOf(k) === keyOf(i))));
   else html = rowHTML(t('cont'), cont, { cont: true }) + rowHTML(t('top10'), F(S.top), { cls: 't10', top: true }) + rowHTML(t('news'), F(S.news), { more: 'news' }) + rowHTML(t('mylist'), F(list)) +
@@ -979,6 +1009,7 @@ function buildNav() {
   const ty = ptype(), tabs = [['home', 'home', t('home')]];
   if (ty === 'anime') tabs.push(['anime', 'sparkles', t('animes')]);
   else { tabs.push(['movie', 'clapperboard', t('movies')], ['tv', 'tv', t('series')]); if (ty === 'normal' || ty === 'adult') tabs.push(['anime', 'sparkles', t('animes')], ['dorama', 'heart', t('dorama')]); if (['normal', 'adult', 'teen'].includes(ty)) tabs.push(['mcarea', 'box', t('mcArea')]); }
+  if (ty === 'adult') tabs.push(['adult18', 'shield-alert', t('adultTab')]);
   if (ty !== 'kids') tabs.push(['reels', 'smartphone', t('reels')]);
   tabs.push(['news', 'flame', t('news')], ['community', 'message-circle', t('community')], ['partners', 'handshake', t('partners')]);
   if (!isKid()) tabs.push(['req', 'inbox', t('requests')]);
@@ -1000,7 +1031,7 @@ async function copyTxt(s) { try { await navigator.clipboard.writeText(s); toast(
 async function logout() { S.tok++; S.srcP = null; $('#pop').classList.remove('on'); try { sessionStorage.removeItem('kf_prof_' + S.user.id); } catch {} await DB.signOut(); S.user = null; S.prof = null; S.admin = false; location.hash = ''; $('#ov').classList.remove('on'); $('#scrProf').classList.remove('on'); $('#hd').style.display = 'none'; $('#home').style.display = 'none'; $('#view').style.display = 'none'; if (S.maint.on) { $('#scrAuth').classList.remove('on'); applyMaint(); } else showAuth(); }
 
 /* ---- HERO CAROUSEL ---- */
-function heroPool() { if (ptype() === 'anime') return S.anime.filter(i => i.back).slice(0, 7); return kids() || isMc() ? S.kidsM.concat(S.kidsT).filter(i => i.back).slice(0, 7) : S.hero; }
+function heroPool() { if (ptype() === 'anime') return S.anime.filter(i => i.back && homeOK(i)).slice(0, 7); return kids() || isMc() ? S.kidsM.concat(S.kidsT).filter(i => i.back).slice(0, 7) : S.hero.filter(homeOK); }
 function heroBuild() {
   const hp = heroPool(); S.hp = hp; if (!hp.length) { $('#hero').innerHTML = ''; return; }
   $('#hero').innerHTML = hp.map((h, n) => `<div class="sl" data-n="${n}"><div class="bg" style="background-image:url(${IMG}w1280${h.back})"></div><div class="tv"></div><div class="hc"></div></div>`).join('') +
@@ -1057,6 +1088,7 @@ async function go(tab) {
   home.style.display = 'none'; view.style.display = ''; clearTimeout(S.tvTimer); clearTimeout(S.heroTimer);
   const head = (icon, title) => `<h2>${ic(icon)}${esc(title)}</h2>`;
   if (S.rlo) { S.rlo.disconnect(); S.rlo = null; }
+  if (tab === 'adult18') return renderAdult(view);
   if (tab === 'reels') return renderReels(view);
   if (tab === 'mcarea') return renderMcArea(view);
   if (tab === 'community') return renderCommunity(view);
@@ -1064,10 +1096,10 @@ async function go(tab) {
   if (tab === 'req') return renderRequests(view);
   if (tab === 'admin') return renderAdmin(view);
   if (tab === 'list') { const l = getList().map(k => byKey(k.type + '-' + k.id) || k.snap).filter(Boolean); view.innerHTML = head('bookmark', t('mylist')) + (l.length ? `<div class="grid">${l.map(i => card(i)).join('')}</div>` : `<div class="empty">${ic('bookmark')}${t('nomore')}</div>`); return; }
-  if (tab === 'news') { const arr = ptype() === 'anime' ? S.news.filter(i => i.anime) : isMc() ? S.news.filter(mcMatch) : kids() ? S.news.filter(i => S.kidsM.concat(S.kidsT).some(k => keyOf(k) === keyOf(i))) : S.news; view.innerHTML = head('flame', t('news')) + (arr.length ? `<div class="grid">${arr.map(i => card(i)).join('')}</div>` : `<div class="empty">${ic('sparkles')}${t('nomore')}</div>`); return; }
+  if (tab === 'news') { const arr = ptype() === 'anime' ? S.news.filter(i => i.anime) : isMc() ? S.news.filter(mcMatch) : kids() ? S.news.filter(i => S.kidsM.concat(S.kidsT).some(k => keyOf(k) === keyOf(i))) : S.news; view.innerHTML = head('flame', t('news')) + (arr.filter(homeOK).length ? `<div class="grid">${arr.filter(homeOK).map(i => card(i)).join('')}</div>` : `<div class="empty">${ic('sparkles')}${t('nomore')}</div>`); return; }
   const names = { movie: ['clapperboard', t('movies')], tv: ['tv', t('series')], anime: ['sparkles', t('animes')], dorama: ['heart', t('dorama')] };
   const arr = kids() || isMc() ? (tab === 'movie' ? S.kidsM : S.kidsT) : S[tab];
-  view.innerHTML = head(...names[tab]) + `<div class="grid" id="gg">${arr.map(i => card(i)).join('')}</div><div style="text-align:center;padding:24px"><button class="btn s" onclick="more('${tab}')">${ic('plus')}${t('loadMore')}</button></div>`;
+  view.innerHTML = head(...names[tab]) + `<div class="grid" id="gg">${arr.filter(homeOK).map(i => card(i)).join('')}</div><div style="text-align:center;padding:24px"><button class="btn s" onclick="more('${tab}')">${ic('plus')}${t('loadMore')}</button></div>`;
 }
 async function more(tab) {
   if (isMc()) return; const p = pageN[tab]++; let r;
@@ -1079,7 +1111,7 @@ async function more(tab) {
     else r = (await api('/discover/tv', { ...ANI, page: p })).results.map(x => norm(x, 'tv'));
   } catch { return; }
   const f = merge(kids() ? (tab === 'movie' ? S.kidsM : S.kidsT) : S[tab], r);
-  $('#gg').insertAdjacentHTML('beforeend', f.map(i => card(i)).join(''));
+  $('#gg').insertAdjacentHTML('beforeend', f.filter(homeOK).map(i => card(i)).join(''));
 }
 /* ---- busca ---- */
 let _qt;
@@ -1598,6 +1630,21 @@ function renderPartners(view) {
     if (!p.name || !p.url) return toast(t('pName') + ' / ' + t('pUrl'), 'alert-triangle'); if (list.length >= 30) return; save([...list, p]);
   };
 }
+async function renderAdult(view) {
+  if (ptype() !== 'adult') { view.innerHTML = `<div class="empty">${ic('shield-alert')}${t('blocked')}</div>`; return; }
+  let okAge = false; try { okAge = sessionStorage.getItem('kf_18') === '1'; } catch {}
+  if (!okAge) {
+    view.innerHTML = `<div class="wrap"><div class="box" style="text-align:center;margin-top:30px">${ic('shield-alert', 'style="width:42px;height:42px;color:var(--a)"')}<h3 style="font-family:Outfit;margin:10px 0">${t('adultWarn')}</h3><p class="sub" style="color:var(--mut);margin-bottom:14px">${t('adultAsk')}</p><button class="btn p" id="y18">${ic('check')}${t('adultYes')}</button> <button class="btn s" onclick="go('home')">${t('cancel')}</button></div></div>`;
+    $('#y18').onclick = () => { try { sessionStorage.setItem('kf_18', '1'); } catch {} renderAdult(view); }; return;
+  }
+  view.innerHTML = `<h2>${ic('shield-alert')}${t('adultTab')}</h2><div class="grid"><div class="sk skc"></div><div class="sk skc"></div><div class="sk skc"></div></div>`;
+  let list = [];
+  try { const r = await api('/discover/movie', { certification_country: 'BR', certification: '18', sort_by: 'popularity.desc', include_adult: false }); list = r.results.map(x => norm(x, 'movie')).filter(i => i.poster); list.forEach(i => { AGEC[keyOf(i)] = 18; }); saveAge(); } catch {}
+  const seen = new Set(list.map(keyOf)), known = [...S.movie, ...S.tv, ...S.anime, ...S.dorama, ...S.news, ...S.top].filter(i => i.poster && isAdult18(i) && !seen.has(keyOf(i)) && seen.add(keyOf(i)));
+  list = [...known, ...list]; S.extra.push(...list);
+  if (S.tab !== 'adult18') return;
+  view.innerHTML = `<h2>${ic('shield-alert')}${t('adultTab')}</h2>` + (list.length ? `<div class="grid">${list.map(i => card(i)).join('')}</div>` : `<div class="empty">${ic('shield-alert')}${t('nomore')}</div>`);
+}
 /* ---------- Minecraft (área dedicada), Reels, Surpreenda-me ---------- */
 async function renderMcArea(view) {
   view.innerHTML = `<h2>${ic('box')}${t('mcArea')}</h2><div class="mcb">${ic('box')}<span>${esc(t('mcBan'))}</span></div><div class="grid"><div class="sk skc"></div><div class="sk skc"></div><div class="sk skc"></div></div>`;
@@ -1632,7 +1679,7 @@ async function renderReels(view) {
   if (cfg.mode === 'api' && cfg.feed) { try { items = await reelFeed(cfg.feed); } catch { items = []; } }
   else {
     const seen = new Set(), src = isMc() ? S.kidsM.concat(S.kidsT) : kids() ? [] : [...S.top, ...S.hero, ...S.movie.slice(0, 12), ...S.tv.slice(0, 8), ...S.anime.slice(0, 8), ...S.dorama.slice(0, 6)];
-    items = src.filter(i => i.poster && !S.hidden.has(keyOf(i)) && !seen.has(keyOf(i)) && seen.add(keyOf(i))).slice(0, 24).map(i => ({ k: keyOf(i), title: titleOf(i), ov: i.ov, back: i.back ? IMG + 'w780' + i.back : IMG + 'w500' + i.poster, tmdb: true, type: i.type, id: i.id }));
+    items = src.filter(i => i.poster && homeOK(i) && !S.hidden.has(keyOf(i)) && !seen.has(keyOf(i)) && seen.add(keyOf(i))).slice(0, 24).map(i => ({ k: keyOf(i), title: titleOf(i), ov: i.ov, back: i.back ? IMG + 'w780' + i.back : IMG + 'w500' + i.poster, tmdb: true, type: i.type, id: i.id }));
   }
   if (S.tab !== 'reels') return;
   const likes = new Set(LS.get(pkey('likes'), []));
@@ -1865,8 +1912,10 @@ function adminMaint() {
   el.innerHTML = `<div class="box"><div class="tg"><span>${ic('construction')} <b>${t('maintOn')}</b><br><small style="color:var(--mut)">${t('maintH')}</small></span><input type="checkbox" id="mon" ${m.on ? 'checked' : ''}></div>
     <div class="f"><label>${t('maintMsg')}</label><textarea class="inp" id="mmsg" rows="3" maxlength="200" placeholder="${esc(t('maintM'))}">${esc(m.msg)}</textarea></div>
     <button class="btn p" id="msv" style="width:100%">${ic('save')}${t('save')}</button></div>
+    <div class="box"><div class="tg"><span>${ic('shield-alert')} <b>${t('safeT')}</b><br><small style="color:var(--mut)">${t('safeH')}</small></span><input type="checkbox" id="sf18" ${safeOn() ? 'checked' : ''}></div></div>
     <div class="box"><div class="tg"><span>${ic('database')} <b>SQL de segurança (Admin por cargo + RLS)</b><br><small style="color:var(--mut)">Copie e cole no SQL Editor do Supabase e clique em RUN.</small></span><button class="btn s sm" id="msq">${ic('copy')}${t('copy')}</button></div></div>`;
   $('#msq').onclick = () => copyTxt(MIGRATION_SQL);
+  $('#sf18').onchange = async e => { const v = { home: e.target.checked }; try { await saveSocial('safe', v); S.safe = v; if (v.home) rateScan(); buildNews(); heroBuild(); repaint(); toast(t('saved'), 'check'); } catch (er) { toast(er.message || 'Erro', 'alert-triangle'); e.target.checked = !e.target.checked; } };
   $('#msv').onclick = async () => {
     const v = { on: $('#mon').checked, msg: $('#mmsg').value.trim().slice(0, 200) };
     try { await DB.setSetting('maint', v); S.maint = v; buildNav(); applyMaint(); toast(v.on ? t('maintAct') : t('maint') + ' OFF', 'construction'); } catch (e) { toast(e.message || 'Erro', 'alert-triangle'); }
