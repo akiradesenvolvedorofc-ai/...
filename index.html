@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0a0b14">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src * data: blob:; media-src * blob:; frame-src *; connect-src 'self' https://api.themoviedb.org https://api.jikan.moe https://taizen.moe https://*.supabase.co wss://*.supabase.co; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src * data: blob:; media-src * blob:; frame-src *; connect-src 'self' https: https://api.themoviedb.org https://api.jikan.moe https://taizen.moe https://*.supabase.co wss://*.supabase.co; base-uri 'none'; object-src 'none'">
 <title>KiraFlix</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -354,6 +354,11 @@ a.ib,a.btn,.cc,.pcard a{text-decoration:none}#bDc{color:#8ea1ff}
 .soc a{position:relative;display:flex;gap:10px;align-items:center;padding:14px;border-radius:16px;background:var(--bg2);border:1px solid var(--line);color:var(--tx);font-weight:600;font-size:14px;transition:.25s}
 .soc a:hover{transform:translateY(-3px);border-color:var(--a)}
 .soc a button{margin-left:auto;color:var(--mut)}
+.rlv iframe.emb,.rlv video{transform:none;pointer-events:auto;object-fit:cover;width:100%;height:100%;background:#000}
+.apir{display:grid;gap:8px;padding:12px;margin-bottom:10px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.swt{flex:none;position:relative;width:46px;height:26px}.swt input{opacity:0;width:100%;height:100%;position:absolute;inset:0;z-index:2;cursor:pointer;margin:0}
+.swt span{position:absolute;inset:0;border-radius:99px;background:var(--line);transition:.2s}.swt span:before{content:"";position:absolute;width:20px;height:20px;left:3px;top:3px;border-radius:50%;background:#fff;transition:.2s}
+.swt input:checked+span{background:var(--a)}.swt input:checked+span:before{transform:translateX(20px)}
 </style>
 </head>
 
@@ -460,7 +465,7 @@ const t = k => (T[S.L] && T[S.L][k]) ?? T.en[k] ?? T.pt[k] ?? k;
 Object.assign(T.pt, { google: 'Continuar com Google', discord: 'Continuar com Discord', or: 'ou', ptype: 'Tipo de perfil', pNormal: 'Normal', pKids: 'Infantil', pAnime: 'Anime', pDocs: 'Documentários', pRating: 'Classificação', maxAge: 'Classificação máxima', maintT: 'Estamos em manutenção', maintM: 'Estamos melhorando o KiraFlix. Voltamos em breve!', staff: 'Acesso da equipe', maint: 'Manutenção', maintOn: 'Modo manutenção', maintH: 'Bloqueia o site para os visitantes. Só o e-mail do Admin consegue entrar.', maintMsg: 'Mensagem exibida', maintAct: 'MANUTENÇÃO ATIVA', catalog: 'Catálogo', hide: 'Excluir', restore: 'Restaurar', hiddenL: 'Excluídos', delAsk: 'Excluir este título do KiraFlix?', setupT: 'Configure o Supabase', blocked: 'Classificação acima do permitido neste perfil' });
 Object.assign(T.en, { google: 'Continue with Google', discord: 'Continue with Discord', or: 'or', ptype: 'Profile type', pNormal: 'Standard', pKids: 'Kids', pAnime: 'Anime', pDocs: 'Documentaries', pRating: 'Rating', maxAge: 'Maximum rating', maintT: 'Under maintenance', maintM: "We're improving KiraFlix. Back soon!", staff: 'Staff access', maint: 'Maintenance', maintOn: 'Maintenance mode', maintH: 'Blocks the site for visitors. Only the Admin email can get in.', maintMsg: 'Message shown', maintAct: 'MAINTENANCE ON', catalog: 'Catalog', hide: 'Delete', restore: 'Restore', hiddenL: 'Deleted', delAsk: 'Delete this title from KiraFlix?', setupT: 'Set up Supabase', blocked: 'Rating above what this profile allows' });
 S.maint = { on: false, msg: '' }; S.hidden = new Set(); S.alt = { M: null, T: null };
-S.dorama = []; S.servers = []; S.edits = {}; S.pools = {}; S.poolP = {}; S.tok = 0; S.baseP = null; S.baseDone = false; S.baseL = null; S.fresh = new Set(); S.partners = null; S.community = {}; S.chars = {}; S.srcP = null; S.mcx = [];
+S.dorama = []; S.servers = []; S.apis = null; S.reels = { mode: 'trailers' }; S.edits = {}; S.pools = {}; S.poolP = {}; S.tok = 0; S.baseP = null; S.baseDone = false; S.baseL = null; S.fresh = new Set(); S.partners = null; S.community = {}; S.chars = {}; S.srcP = null; S.mcx = [];
 Object.assign(T.pt, { community: 'Comunidade', partners: 'Parcerias', joinDc: 'Entrar no Discord', joinTg: 'Entrar no Telegram', dcDesc: 'Converse, tire dúvidas, peça títulos e fique por dentro das novidades.', tgDesc: 'Avisos de lançamentos e novidades direto no seu Telegram.', visit: 'Visitar', addPartner: 'Adicionar parceria', pName: 'Nome', pUrl: 'Link (https://...)', pDesc: 'Descrição curta', pLogo: 'Logo (link da imagem, opcional)', editT: 'Editar', editH: 'Renomeie títulos e coloque selos. Quem pesquisar pelo novo nome encontra o título.', newName: 'Nome no KiraFlix', badges: 'Selos', customBadge: 'Selo personalizado', badgeTxt: 'Texto do selo', add: 'Adicionar', mcTag: 'Mostrar no perfil Minecraft', clearEdit: 'Limpar edições', edited: 'Editados', filterAll: 'Tudo', genre: 'Gênero', allGenres: 'Todos os gêneros', clearF: 'Limpar filtro', pTeen: 'Adolescente', pAdult: 'Adulto', pMc: 'Minecraft', chars: 'Personagens', dataBy: 'Dados', onlyAdmin: 'Somente o Admin edita esta área.', soonTg: 'Telegram: o Admin ainda não configurou o link.', saved: 'Salvo', teamOff: 'Sem resultados para este filtro.', hostBadge: 'Só o anfitrião controla', cdIn: 'Começando em' });
 Object.assign(T.pt, { dorama: 'Doramas', reels: 'Reels', mcArea: 'Minecraft', apisT: 'APIs', socials: 'Redes sociais', surprise: 'Surpreenda-me', srvName: 'Nome do servidor', srvMovie: 'URL do filme (use {id})', srvTv: 'URL da série (use {id} {s} {e})', srvHint: 'Cada API vira um servidor no player de todos os títulos. Exemplo: https://site.com/embed/{id} e https://site.com/embed/{id}/{s}/{e}', mcBan: 'Tudo de Minecraft em um lugar: filmes, séries e documentários.', noTrailer: 'Sem trailer' });
 Object.assign(T.en, { dorama: 'K-Dramas', reels: 'Reels', mcArea: 'Minecraft', apisT: 'APIs', socials: 'Social networks', surprise: 'Surprise me', srvName: 'Server name', srvMovie: 'Movie URL (use {id})', srvTv: 'Series URL (use {id} {s} {e})', srvHint: 'Each API becomes a server in the player of every title. Example: https://site.com/embed/{id} and https://site.com/embed/{id}/{s}/{e}', mcBan: 'All Minecraft in one place: movies, series and documentaries.', noTrailer: 'No trailer' });
@@ -788,7 +793,7 @@ const ANI = { with_genres: 16, with_original_language: 'ja', sort_by: 'popularit
 const idle = f => (window.requestIdleCallback ? requestIdleCallback(f, { timeout: 2500 }) : setTimeout(f, 400));
 function applySettings(v) {
   S.hidden = new Set((v.hidden && v.hidden.keys) || []); S.edits = v.edits && typeof v.edits === 'object' ? v.edits : {};
-  S.partners = Array.isArray(v.partners) ? v.partners : null; S.servers = Array.isArray(v.servers) ? v.servers : []; S.community = v.community || {};
+  S.partners = Array.isArray(v.partners) ? v.partners : null; S.servers = Array.isArray(v.servers) ? v.servers : []; S.apis = Array.isArray(v.apis) ? v.apis : null; S.reels = v.reels && typeof v.reels === 'object' ? v.reels : { mode: 'trailers' }; S.community = v.community || {};
 }
 function purgeHidden() { S.hidden.forEach(k => removeFromPools(k)); }
 function repaint() { if (!S.user || !S.prof || !S.baseDone) return; if (S.tab === 'home') renderRows(true); else if (S.tab === 'news') go('news'); }
@@ -1229,10 +1234,13 @@ function watchChoice(o) {
 
 /* ---- PLAYER ---- */
 const isFile = u => /\.(mp4|webm|m3u8|mov)(\?|$)/i.test(u);
+const DEF_APIS = PLAYERS.map(p => ({ name: p.name, movie: p.movie('{id}'), tv: p.tv('{id}', '{s}', '{e}') }));
+const allApis = () => S.apis || [...DEF_APIS, ...(S.servers || [])];
 function sourcesFor(o) {
-  const list = PLAYERS.map(p => ({ name: p.name, url: o.type === 'movie' ? p.movie(o.id) : p.tv(o.id, o.s, o.e) }));
   const fill = tpl => String(tpl || '').replace(/\{(id|tmdb_id)\}/g, o.id).replace(/\{(s|season|season_number)\}/g, o.s).replace(/\{(e|episode|episode_number)\}/g, o.e);
-  (S.servers || []).forEach(sv => { const u = fill(o.type === 'movie' ? sv.movie : sv.tv); if (/^https:\/\//i.test(u)) list.push({ name: sv.name || `${t('server')} ${list.length + 1}`, url: u }); });
+  const list = [];
+  allApis().forEach(sv => { if (sv.off) return; const u = fill(o.type === 'movie' ? sv.movie : sv.tv); if (/^https:\/\//i.test(u)) list.push({ name: sv.name || `${t('server')} ${list.length + 1}`, url: u }); });
+  if (!list.length) PLAYERS.forEach(p => list.push({ name: p.name, url: o.type === 'movie' ? p.movie(o.id) : p.tv(o.id, o.s, o.e) }));
   (S.srcs[srcKey(o.type, o.id, o.s, o.e)] || []).forEach((u, i) => list.push({ name: `${t('server')} ${list.length + 1}`, url: u }));
   return list;
 }
@@ -1254,16 +1262,13 @@ function drawPlayer() {
   $('#player').innerHTML = `<div class="ph"><button class="pill" onclick="closePlayer()">${ic('chevron-left')}</button><div class="ttl">${esc(title || '')}</div>${party ? `<span class="chip" style="background:var(--a)">${ic('users')}${esc(party.name)}</span>` : ''}
     <div class="srv">${srcs.map((s, n) => `<button class="${n === idx ? 'on' : ''}" ${guest ? 'disabled' : ''} onclick="plSrc(${n})">${esc(s.name)}</button>`).join('')}</div></div>
     <div class="pb" id="pb">${isFile(cur.url) ? `<video id="pv" src="${esc(cur.url)}" controls autoplay playsinline></video>` : `<iframe id="pf" src="${esc(cur.url)}" title="player" allow="autoplay *; encrypted-media *; fullscreen *; picture-in-picture *; clipboard-write; accelerometer; gyroscope" allowfullscreen referrerpolicy="origin" loading="eager" fetchpriority="high"></iframe>`}</div>
-    ${guest ? `<div class="gbadge">${ic('lock')}${t('hostBadge')}</div>` : ''}
-    ${o.type === 'tv' && !guest ? `<div class="pnav" id="pnav"><button class="btn g sm" onclick="plEp(-1)">${ic('skip-back')}${t('prev')}</button><button class="btn p sm" onclick="plEp(1)">${t('next')}${ic('skip-forward')}</button></div>` : ''}`;
+    ${guest ? `<div class="gbadge">${ic('lock')}${t('hostBadge')}</div>` : ''}`;
   const v = $('#pv'); if (v && party) { if (party.host) ['play', 'pause', 'seeked'].forEach(ev => v.addEventListener(ev, () => party.send({ t: 'ctl', a: ev, time: v.currentTime }))); else v.controls = false; }
-  const pb = $('#pb'); if (pb) { pb.addEventListener('touchstart', pnavShow, { passive: true }); pb.addEventListener('mousemove', pnavShow); }
 }
-/* Anterior/Próximo só aparecem ao clicar na tela (clique dentro do player = a janela perde o foco) */
-function pnavShow() { const n = $('#pnav'); if (!n || !PL) return; n.classList.add('on'); clearTimeout(PL.nt); PL.nt = setTimeout(() => n.classList.remove('on'), 4500); }
-addEventListener('blur', () => { if (PL && document.activeElement && document.activeElement.id === 'pf') { pnavShow(); setTimeout(() => { try { window.focus(); } catch {} }, 80); } });
-addEventListener('keydown', () => { if (PL) pnavShow(); });
-$('#player').addEventListener('click', e => { if (PL && !e.target.closest('.pnav,.ph')) pnavShow(); });
+function pnavShow() {}
+
+
+
 const _pc = new Set();
 function preconn(urls) { urls.forEach(u => { try { const o = new URL(u).origin; if (_pc.has(o)) return; _pc.add(o); const l = document.createElement('link'); l.rel = 'preconnect'; l.href = o; l.crossOrigin = ''; document.head.appendChild(l); } catch {} }); }
 function plSrc(n) { PL.idx = n; drawPlayer(); if (PL.party?.host) PL.party.send({ t: 'src', idx: n }); }
@@ -1607,27 +1612,48 @@ function surprise() {
   if (!l.length) return; openDetail(keyOf(l[Math.floor(Math.random() * l.length)]));
 }
 /* Reels: trailers em tela cheia, role para o próximo (só o slide visível toca) */
-function renderReels(view) {
-  const seen = new Set(), src = isMc() ? S.kidsM.concat(S.kidsT) : kids() ? [] : [...S.top, ...S.hero, ...S.movie.slice(0, 12), ...S.tv.slice(0, 8), ...S.anime.slice(0, 8), ...S.dorama.slice(0, 6)];
-  const items = src.filter(i => i.poster && !S.hidden.has(keyOf(i)) && !seen.has(keyOf(i)) && seen.add(keyOf(i))).slice(0, 24);
+const REEL_CACHE = { t: 0, v: null, u: '' };
+async function reelFeed(url) {
+  if (REEL_CACHE.u === url && Date.now() - REEL_CACHE.t < 3e5) return REEL_CACHE.v;
+  const c = new AbortController(), tm = setTimeout(() => c.abort(), 8000);
+  try {
+    const r = await fetch(url, { signal: c.signal }); if (!r.ok) throw new Error(r.status); const j = await r.json();
+    const pick = (o, ks) => { for (const k of ks) { const v = k.split('.').reduce((a, b) => a && a[b], o); if (v && typeof v === 'string') return v; } return ''; };
+    const list = (Array.isArray(j) ? j : j.results || j.data || j.videos || j.items || j.reels || []).map((x, n) => ({
+      k: 'api-' + n, api: true, title: pick(x, ['title', 'name', 'caption', 'description']), ov: pick(x, ['description', 'overview', 'caption']),
+      back: pick(x, ['thumbnail', 'thumb', 'poster', 'cover', 'image', 'poster_url', 'thumbnail_url']), src: pick(x, ['video', 'video_url', 'videoUrl', 'url', 'src', 'mp4', 'embed', 'embed_url', 'link', 'play_url', 'stream'])
+    })).filter(x => /^https:\/\//i.test(x.src)).slice(0, 40);
+    REEL_CACHE.u = url; REEL_CACHE.t = Date.now(); return REEL_CACHE.v = list;
+  } finally { clearTimeout(tm); }
+}
+async function renderReels(view) {
+  const cfg = S.reels || { mode: 'trailers' }; let items = [];
+  view.innerHTML = `<div class="reels"><div class="rls"><div class="sk" style="position:absolute;inset:0"></div></div></div>`;
+  if (cfg.mode === 'api' && cfg.feed) { try { items = await reelFeed(cfg.feed); } catch { items = []; } }
+  else {
+    const seen = new Set(), src = isMc() ? S.kidsM.concat(S.kidsT) : kids() ? [] : [...S.top, ...S.hero, ...S.movie.slice(0, 12), ...S.tv.slice(0, 8), ...S.anime.slice(0, 8), ...S.dorama.slice(0, 6)];
+    items = src.filter(i => i.poster && !S.hidden.has(keyOf(i)) && !seen.has(keyOf(i)) && seen.add(keyOf(i))).slice(0, 24).map(i => ({ k: keyOf(i), title: titleOf(i), ov: i.ov, back: i.back ? IMG + 'w780' + i.back : IMG + 'w500' + i.poster, tmdb: true, type: i.type, id: i.id }));
+  }
+  if (S.tab !== 'reels') return;
   const likes = new Set(LS.get(pkey('likes'), []));
-  view.innerHTML = `<div class="reels" id="rl">${items.map((it, n) => `<section class="rls" data-k="${keyOf(it)}"><div class="rlbg" style="background-image:url(${IMG}w780${it.back || it.poster})"></div><div class="rlv"></div>
-    <div class="rli"><b>${esc(titleOf(it))}</b><p>${esc((it.ov || '').slice(0, 120))}${(it.ov || '').length > 120 ? '…' : ''}</p><div class="row2"><button class="btn p sm" data-w>${ic('play')}${t('watchNow')}</button><button class="btn g sm ${likes.has(keyOf(it)) ? 'liked' : ''}" data-l>${ic('heart')}</button><button class="btn g sm" data-m>${ic(S.rmute === false ? 'volume-2' : 'volume-x')}</button></div></div></section>`).join('') || `<div class="empty">${ic('smartphone')}${t('nomore')}</div>`}</div>`;
-  const rl = $('#rl'); if (!rl) return;
+  view.innerHTML = `<div class="reels" id="rl">${items.map(it => `<section class="rls" data-k="${esc(it.k)}"><div class="rlbg" style="background-image:url('${esc(it.back || '')}')"></div><div class="rlv"></div>
+    <div class="rli"><b>${esc(it.title || '')}</b><p>${esc((it.ov || '').slice(0, 120))}${(it.ov || '').length > 120 ? '…' : ''}</p><div class="row2">${it.tmdb ? `<button class="btn p sm" data-w>${ic('play')}${t('watchNow')}</button>` : ''}<button class="btn g sm ${likes.has(it.k) ? 'liked' : ''}" data-l>${ic('heart')}</button><button class="btn g sm" data-m>${ic(S.rmute === false ? 'volume-2' : 'volume-x')}</button></div></div></section>`).join('') || `<div class="empty">${ic('smartphone')}${t('nomore')}</div>`}</div>`;
+  const rl = $('#rl'); if (!rl) return; const byK = Object.fromEntries(items.map(i => [i.k, i]));
   const play = async sec => {
     $$('#rl .rlv').forEach(v => { if (v.parentElement !== sec) v.innerHTML = ''; });
-    const v = sec.querySelector('.rlv'), k = sec.dataset.k, [ty, id] = k.split('-'); let key = sec._tk;
-    if (key === undefined) { try { key = sec._tk = trailerOf(await details(ty, id)) || ''; } catch { key = ''; } }
-    if (!sec.classList.contains('act')) return;
-    v.innerHTML = key ? `<iframe allow="autoplay;encrypted-media;picture-in-picture" src="https://www.youtube.com/embed/${key}?autoplay=1&mute=${S.rmute === false ? 0 : 1}&loop=1&playlist=${key}&controls=0&playsinline=1&rel=0&modestbranding=1"></iframe>` : `<span class="notr">${ic('video-off')}${t('noTrailer')}</span>`;
+    const v = sec.querySelector('.rlv'), it = byK[sec.dataset.k], mute = S.rmute === false ? 0 : 1; let html = '';
+    if (it.api) html = isFile(it.src) ? `<video src="${esc(it.src)}" ${mute ? 'muted' : ''} autoplay loop playsinline></video>` : `<iframe class="emb" allow="autoplay;encrypted-media;fullscreen;picture-in-picture" allowfullscreen src="${esc(it.src)}"></iframe>`;
+    else if (cfg.mode === 'player') { const u = sourcesFor(it.type === 'movie' ? { type: 'movie', id: it.id } : { type: 'tv', id: it.id, s: 1, e: 1 })[0]; html = u ? (isFile(u.url) ? `<video src="${esc(u.url)}" ${mute ? 'muted' : ''} autoplay loop playsinline></video>` : `<iframe class="emb" allow="autoplay *;encrypted-media *;fullscreen *;picture-in-picture *" allowfullscreen src="${esc(u.url)}"></iframe>`) : ''; }
+    else { let key = sec._tk; if (key === undefined) { try { key = sec._tk = trailerOf(await details(it.type, it.id)) || ''; } catch { key = ''; } } html = key ? `<iframe allow="autoplay;encrypted-media;picture-in-picture" src="https://www.youtube.com/embed/${key}?autoplay=1&mute=${mute}&loop=1&playlist=${key}&controls=0&playsinline=1&rel=0&modestbranding=1"></iframe>` : `<span class="notr">${ic('video-off')}${t('noTrailer')}</span>`; }
+    if (sec.classList.contains('act')) v.innerHTML = html;
   };
-  S.rlo = new IntersectionObserver(es => es.forEach(e => { e.target.classList.toggle('act', e.isIntersecting); if (e.isIntersecting) { play(e.target); const nx = e.target.nextElementSibling; if (nx) { const [ty, id] = nx.dataset.k.split('-'); details(ty, id).catch(() => {}); } } }), { root: rl, threshold: 0.65 });
+  S.rlo = new IntersectionObserver(es => es.forEach(e => { e.target.classList.toggle('act', e.isIntersecting); if (e.isIntersecting) play(e.target); else e.target.querySelector('.rlv').innerHTML = ''; }), { root: rl, threshold: 0.65 });
   rl.querySelectorAll('.rls').forEach(s => S.rlo.observe(s));
   rl.onclick = e => {
     const sec = e.target.closest('.rls'); if (!sec) return; const k = sec.dataset.k;
     if (e.target.closest('[data-w]')) return openDetail(k, true, true);
     if (e.target.closest('[data-l]')) { const l = new Set(LS.get(pkey('likes'), [])); l.has(k) ? l.delete(k) : l.add(k); LS.set(pkey('likes'), [...l]); e.target.closest('[data-l]').classList.toggle('liked', l.has(k)); return; }
-    if (e.target.closest('[data-m]')) { S.rmute = S.rmute === false ? true : false; rl.querySelectorAll('[data-m]').forEach(b => b.innerHTML = ic(S.rmute === false ? 'volume-2' : 'volume-x')); sec._tk !== undefined && play(sec); }
+    if (e.target.closest('[data-m]')) { S.rmute = S.rmute === false ? true : false; rl.querySelectorAll('[data-m]').forEach(b => b.innerHTML = ic(S.rmute === false ? 'volume-2' : 'volume-x')); if (sec.classList.contains('act')) play(sec); }
   };
 }
 /* ---------- painel admin ---------- */
@@ -1640,21 +1666,35 @@ async function renderAdmin(view) {
 }
 /* ---------- admin: editar título (nome + selos + Minecraft) ---------- */
 function adminApis() {
-  const el = $('#abody2'), list = S.servers || [];
-  el.innerHTML = `<div class="box"><p class="sub" style="color:var(--mut);font-size:13px;margin-bottom:10px">${esc(t('srvHint'))}</p>
-    <div class="f"><label>${t('srvName')}</label><input class="inp" id="sn" maxlength="24"></div><div class="f"><label>${t('srvMovie')}</label><input class="inp" id="sm" placeholder="https://site.com/embed/{id}"></div><div class="f"><label>${t('srvTv')}</label><input class="inp" id="st" placeholder="https://site.com/embed/{id}/{s}/{e}"></div>
-    <button class="btn p" id="sa" style="width:100%">${ic('plus')}${t('add')}</button></div>
-    <h3 style="font-family:Outfit;margin:14px 0 10px">${t('apisT')}</h3>
-    <div class="rq"><div class="t"><b>${esc(PLAYERS[0].name)}</b><span>kiraflix.qd.je (padrão)</span></div></div><div class="rq"><div class="t"><b>${esc(PLAYERS[1].name)}</b><span>mgeb.lat</span></div></div>
-    ${list.map((s, n) => `<div class="rq"><div class="t"><b>${esc(s.name)}</b><span style="word-break:break-all">${esc(s.movie || '')}<br>${esc(s.tv || '')}</span></div><button class="btn d sm" data-sd="${n}">${ic('trash-2')}</button></div>`).join('')}`;
-  const save = async arr => { try { await saveSocial('servers', arr); S.servers = arr; toast(t('saved'), 'check'); adminApis(); } catch (e) { toast(e.message || 'Erro', 'alert-triangle'); } };
-  $('#sa').onclick = () => {
-    const v = { name: $('#sn').value.trim().slice(0, 24), movie: $('#sm').value.trim(), tv: $('#st').value.trim() };
-    if (!v.name || !/^https:\/\/\S+$/i.test(v.movie) || !/\{(id|tmdb_id)\}/.test(v.movie)) return toast(t('srvMovie'), 'alert-triangle');
-    if (v.tv && !(/^https:\/\/\S+$/i.test(v.tv) && /\{(id|tmdb_id)\}/.test(v.tv))) return toast(t('srvTv'), 'alert-triangle');
-    if (list.length < 15) save([...list, v]);
+  const el = $('#abody2'); let arr = allApis().map(x => ({ ...x })), rc = { mode: 'trailers', feed: '', ...S.reels };
+  const draw = () => {
+    el.innerHTML = `<div class="box"><p class="sub" style="color:var(--mut);font-size:13px;margin-bottom:10px">${esc(t('srvHint'))}</p>
+      ${arr.map((a, n) => `<div class="apir" data-n="${n}"><div class="row2"><input class="inp" data-f="name" maxlength="24" placeholder="${esc(t('srvName'))}" value="${esc(a.name || '')}"><label class="swt"><input type="checkbox" data-f="on" ${a.off ? '' : 'checked'}><span></span></label></div>
+        <input class="inp" data-f="movie" placeholder="${esc(t('srvMovie'))}" value="${esc(a.movie || '')}"><input class="inp" data-f="tv" placeholder="${esc(t('srvTv'))}" value="${esc(a.tv || '')}">
+        <div class="row2"><button class="btn s sm" data-a="up">${ic('arrow-up')}</button><button class="btn s sm" data-a="dn">${ic('arrow-down')}</button><button class="btn d sm" data-a="del">${ic('trash-2')}</button></div></div>`).join('')}
+      <div class="row2" style="margin-top:10px"><button class="btn s" id="aap">${ic('plus')}${t('add')}</button><button class="btn s" id="arp">${ic('rotate-ccw')}Padrão</button><button class="btn p" id="asv">${ic('save')}${t('save')}</button></div></div>
+    <h3 style="font-family:Outfit;margin:16px 0 10px">${ic('smartphone')} ${t('reels')}</h3>
+    <div class="box"><div class="f"><label>Origem dos Reels</label><select class="sel" id="rmd"><option value="trailers" ${rc.mode === 'trailers' ? 'selected' : ''}>Trailers (YouTube)</option><option value="player" ${rc.mode === 'player' ? 'selected' : ''}>Títulos no próprio player (usa as APIs acima)</option><option value="api" ${rc.mode === 'api' ? 'selected' : ''}>API de Reels (feed JSON)</option></select></div>
+      <div class="f"><label>URL do feed JSON (https) — lista com vídeo (mp4/m3u8/embed), título e capa</label><input class="inp" id="rfd" placeholder="https://sua-api.com/reels" value="${esc(rc.feed || '')}"></div>
+      <button class="btn p" id="rsv" style="width:100%">${ic('save')}${t('save')}</button></div>`;
   };
-  el.querySelectorAll('[data-sd]').forEach(b => b.onclick = () => save(list.filter((_, n) => n !== +b.dataset.sd)));
+  const sync = () => el.querySelectorAll('.apir').forEach(r => { const a = arr[+r.dataset.n]; r.querySelectorAll('[data-f]').forEach(i => { const f = i.dataset.f; if (f === 'on') a.off = !i.checked; else a[f] = i.value.trim(); }); });
+  const save = async () => {
+    sync(); const bad = arr.find(a => !a.name || !/^https:\/\/\S+$/i.test(a.movie || '') || !/\{(id|tmdb_id)\}/.test(a.movie) || (a.tv && !(/^https:\/\/\S+$/i.test(a.tv) && /\{(id|tmdb_id)\}/.test(a.tv))));
+    if (bad) return toast(t('srvMovie'), 'alert-triangle');
+    try { const clean = arr.map(a => ({ name: a.name.slice(0, 24), movie: a.movie, tv: a.tv || '', off: !!a.off })); await saveSocial('apis', clean); S.apis = clean; toast(t('saved'), 'check'); } catch (e) { toast(e.message || 'Erro', 'alert-triangle'); }
+  };
+  el.onclick = e => {
+    const b = e.target.closest('button'); if (!b) return; sync(); const r = b.closest('.apir'), n = r ? +r.dataset.n : -1;
+    if (b.id === 'aap') { if (arr.length < 20) arr.push({ name: '', movie: '', tv: '', off: false }); draw(); }
+    else if (b.id === 'arp') { if (confirm(t('delAsk'))) { arr = DEF_APIS.map(x => ({ ...x })); draw(); } }
+    else if (b.id === 'asv') save();
+    else if (b.id === 'rsv') { const v = { mode: $('#rmd').value, feed: /^https:\/\/\S+$/i.test($('#rfd').value.trim()) ? $('#rfd').value.trim() : '' }; if (v.mode === 'api' && !v.feed) return toast('https://...', 'alert-triangle'); saveSocial('reels', v).then(() => { S.reels = v; rc = { ...v }; toast(t('saved'), 'check'); }).catch(er => toast(er.message || 'Erro', 'alert-triangle')); }
+    else if (b.dataset.a === 'del') { arr.splice(n, 1); draw(); }
+    else if (b.dataset.a === 'up' && n > 0) { [arr[n - 1], arr[n]] = [arr[n], arr[n - 1]]; draw(); }
+    else if (b.dataset.a === 'dn' && n < arr.length - 1) { [arr[n + 1], arr[n]] = [arr[n], arr[n + 1]]; draw(); }
+  };
+  draw();
 }
 function adminEdit() {
   const el = $('#abody2'); let found = [], cur = null;
