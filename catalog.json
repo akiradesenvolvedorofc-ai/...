@@ -321,6 +321,23 @@
       "ageRating": "12",
       "source": "https://wandering-lake-8698.desantosinouea.workers.dev/?action=mp4&proxy=1&x=.m3u8&url=https://peliculaplay.com/pt/detail/movie/dOEl2MKNrru1B0iZWOSlb-The-Matrix"
     },
+    "604": {
+      "title": "Matrix Reloaded",
+      "overview": "Após derrotar as máquinas em seu combate inicial, Neo ainda vive na Nabucodonosor ao lado de Morpheus, Trinity e Link, o novo tripulante da nave. As máquinas estão realizando uma grande ofensiva contra Zion, onde 250 mil delas escavam rumo à cidade e podem alcançá-la em poucos dias. A Nabucodonosor é convocada para retornar a Zion e participar da reunião que definirá o contra-ataque para salvar a humanidade da extinção. Entretanto, um recado enviado pelo Oráculo faz com que Neo retorne à Matrix.",
+      "poster": "https://image.tmdb.org/t/p/w500/ayZkaN2f3ASjWW8ooCfuJT3T8Va.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/original/ihOJcrorpDQtHTzIOrobbOhpJsj.jpg",
+      "year": "2003",
+      "rating": 7.087,
+      "genres": [
+        "Ação",
+        "Thriller",
+        "Ficção científica"
+      ],
+      "ageRating": "12",
+      "source": "https://wandering-lake-8698.desantosinouea.workers.dev/?action=mp4&proxy=1&x=.m3u8&url=https://peliculaplay.com/pt/detail/movie/Fq9pm64tpEsJGkhQb6xnb-The-Matrix-Reloaded/0",
+      "subtitles": {},
+      "addedAt": 1795999729866
+    },
     "646": {
       "title": "007 Contra o Satânico Dr. No",
       "overview": "James Bond investiga o desaparecimento de um agente britânico. Em meio às suas investigações ele descobre o esconderijo do Dr. No, um gênio louco que pretende desviar o rumo dos foguetes americanos.",
