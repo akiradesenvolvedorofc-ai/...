@@ -83416,6 +83416,84 @@
       "addedAt": 1794963066913,
       "isAnime": true
     },
+    "224030": {
+      "title": "O Retorno de um Gangster no Ensino Médio",
+      "overview": "O espírito de um ex-gangster que abandonou a escola secundária acidentalmente possui o corpo de um jovem de 18 anos que se suicidou, volta para o ensino médio para se vingar dos valentões com suas habilidades de gangster e encontra um relacionamento inesperado.",
+      "poster": "https://image.tmdb.org/t/p/w500/guuoyXHXgc6iTn1qPBCi9L15kht.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/original/d5XO4xMMYukfDgcuAe4IBQ7MBmY.jpg",
+      "year": "2024",
+      "rating": 8.5,
+      "genres": [
+        "Sci-Fi & Fantasy",
+        "Drama"
+      ],
+      "ageRating": "",
+      "seasons": [
+        {
+          "number": 1,
+          "label": "Temporada 1",
+          "episodes": [
+            {
+              "number": 1,
+              "label": "Episódio 1",
+              "title": "Episódio 1",
+              "source": "",
+              "subtitles": {}
+            },
+            {
+              "number": 2,
+              "label": "Episódio 2",
+              "title": "Episódio 2",
+              "source": "",
+              "subtitles": {}
+            },
+            {
+              "number": 3,
+              "label": "Episódio 3",
+              "title": "Episódio 3",
+              "source": "",
+              "subtitles": {}
+            },
+            {
+              "number": 4,
+              "label": "Episódio 4",
+              "title": "Episódio 4",
+              "source": "",
+              "subtitles": {}
+            },
+            {
+              "number": 5,
+              "label": "Episódio 5",
+              "title": "Episódio 5",
+              "source": "",
+              "subtitles": {}
+            },
+            {
+              "number": 6,
+              "label": "Episódio 6",
+              "title": "Episódio 6",
+              "source": "",
+              "subtitles": {}
+            },
+            {
+              "number": 7,
+              "label": "Episódio 7",
+              "title": "Episódio 7",
+              "source": "",
+              "subtitles": {}
+            },
+            {
+              "number": 8,
+              "label": "Episódio 8",
+              "title": "Episódio 8",
+              "source": "",
+              "subtitles": {}
+            }
+          ]
+        }
+      ],
+      "addedAt": 1796007830221
+    },
     "229544": {
       "title": "Among Us",
       "overview": "Os excêntricos tripulantes de uma nave que transporta sucata pela galáxia precisam descobrir quem é o impostor entre eles antes de serem vítimas dos planos maliciosos dele. Baseada no fenômeno mundial dos videogames da Innersloth, de mesmo nome.",
