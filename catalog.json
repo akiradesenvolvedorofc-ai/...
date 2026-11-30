@@ -84610,6 +84610,86 @@
       ],
       "isAnime": true
     },
+    "259837": {
+      "title": "Os SUPERtontos",
+      "overview": "Nesta comédia de ação apocalíptica, um grupo de pessoas sem noção recebe superpoderes e começa a lutar contra o mal em meio ao pânico cada vez maior.",
+      "poster": "https://image.tmdb.org/t/p/w500/6M6XU0q3ICvu3lBUI37OLqgUebi.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/original/y2u7d8evmnTivi3LaVql01Sfea4.jpg",
+      "year": "2026",
+      "rating": 8.707,
+      "genres": [
+        "Action & Adventure",
+        "Comédia",
+        "Sci-Fi & Fantasy",
+        "Drama"
+      ],
+      "ageRating": "16",
+      "seasons": [
+        {
+          "number": 1,
+          "label": "Minissérie",
+          "episodes": [
+            {
+              "number": 1,
+              "label": "Episódio 1",
+              "title": "Toda Vida Tem Uma Reviravolta Surpresa",
+              "source": "",
+              "subtitles": {}
+            },
+            {
+              "number": 2,
+              "label": "Episódio 2",
+              "title": "Segredos Devem Ser Guardados",
+              "source": "",
+              "subtitles": {}
+            },
+            {
+              "number": 3,
+              "label": "Episódio 3",
+              "title": "Brutos e Azar Chegam em Bando",
+              "source": "",
+              "subtitles": {}
+            },
+            {
+              "number": 4,
+              "label": "Episódio 4",
+              "title": "Supertontos vs. Wunderkinder",
+              "source": "",
+              "subtitles": {}
+            },
+            {
+              "number": 5,
+              "label": "Episódio 5",
+              "title": "Precisamos Só de Você",
+              "source": "",
+              "subtitles": {}
+            },
+            {
+              "number": 6,
+              "label": "Episódio 6",
+              "title": "Episódio 6",
+              "source": "",
+              "subtitles": {}
+            },
+            {
+              "number": 7,
+              "label": "Episódio 7",
+              "title": "Episódio 7",
+              "source": "",
+              "subtitles": {}
+            },
+            {
+              "number": 8,
+              "label": "Episódio 8",
+              "title": "Episódio 8",
+              "source": "",
+              "subtitles": {}
+            }
+          ]
+        }
+      ],
+      "addedAt": 1796004630868
+    },
     "259909": {
       "title": "Dexter: Ressurreição",
       "overview": "Dexter Morgan acorda do coma e vai para Nova Iorque, determinado a encontrar Harrison e consertar as coisas, mas quando Angel Batista da Miami Metro chega com perguntas, Dexter percebe que seu passado está mais próximo do que nunca.",
