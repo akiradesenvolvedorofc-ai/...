@@ -124317,6 +124317,33 @@
       ],
       "isAnime": true
     },
+    "331780": {
+      "title": "The Seven Deadly Sins",
+      "overview": "",
+      "poster": "https://image.tmdb.org/t/p/w500/iEu8Jf9s3ah05q4umLx7Ju1ctF4.jpg",
+      "backdrop": "",
+      "year": "2021",
+      "rating": 0,
+      "genres": [],
+      "ageRating": "",
+      "seasons": [
+        {
+          "number": 1,
+          "label": "Temporada 1",
+          "episodes": [
+            {
+              "number": 1,
+              "label": "Episódio 1",
+              "title": "Episódio 1",
+              "source": "",
+              "subtitles": {}
+            }
+          ]
+        }
+      ],
+      "addedAt": 1796091578001,
+      "isAnime": true
+    },
     "341822": {
       "title": "Unstable SMP",
       "overview": "Unstable SMP é uma série cinematográfica de Minecraft que acompanha diferentes criadores em um mundo repleto de alianças, conflitos, rivalidades e acontecimentos inesperados. A história é apresentada por diferentes perspectivas, permitindo acompanhar os eventos pelos pontos de vista de cada protagonista.",
