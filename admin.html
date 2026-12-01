@@ -223,6 +223,7 @@ textarea{resize:vertical;min-height:120px}
 .log{font-family:ui-monospace,Menlo,monospace;font-size:.76rem;line-height:1.65;max-height:300px;overflow-y:auto;background:#0b0d14;border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:12px;display:none;color:var(--mut)}
 .log.show{display:block}
 .log .s{color:#34d399;font-weight:600}.log .e{color:#f87171;font-weight:600}.log .w{color:#fbbf24;font-weight:600}.log .i{color:#60a5fa}.log .t{color:#f87171;font-weight:800;text-transform:uppercase;margin-top:6px;border-top:1px dashed var(--line);padding-top:5px}
+.log .f{display:block;color:#34d399;font-weight:800;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.35);border-radius:10px;padding:10px 12px;margin-top:10px}
 .sugg{display:flex;flex-direction:column;gap:4px;margin-top:6px}
 .sugg button{display:flex;justify-content:space-between;gap:10px;text-align:left;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer;font-size:.86rem}
 .sugg button:hover{border-color:var(--line2)}
@@ -1562,7 +1563,7 @@ async function aFlattenSeasons() {
 // ---- ALL Seekee (varredura)
 function logTo(id, msg, type) {
   const log = $(id); if (!log) return; log.classList.add("show");
-  const d = document.createElement("div"); d.className = { success: "s", error: "e", warn: "w", info: "i", title: "t" }[type] || "";
+  const d = document.createElement("div"); d.className = { success: "s", error: "e", warn: "w", info: "i", title: "t", final: "f" }[type] || "";
   d.textContent = `[${new Date().toLocaleTimeString()}] ${msg}`; log.appendChild(d);
   while (log.children.length > 400) log.firstChild.remove(); log.scrollTop = log.scrollHeight;
 }
@@ -1701,23 +1702,25 @@ function seasonLooksDuplicate(parsed, found) {
   }
   return null;
 }
-async function apiFetchSeasons() {
+async function apiFetchSeasons(quiet) {
+  const log = (m, t) => { if (!quiet || t === "error" || t === "dupe") apiLog(m, t === "dupe" ? "warn" : t); };
   const link = rawOf((($("apiLink").value || "").match(/https?:\/\/[^\s"'`<>]+/i) || [""])[0]);
-  $("apiLog").innerHTML = ""; apiData = null; renderApiPreview();
+  if (!quiet) $("apiLog").innerHTML = "";
+  apiData = null; renderApiPreview();
   if (!autoSel) return apiFail(apiErr("link", "Escolha a série/anime no passo 1 antes de buscar temporadas."));
   if (!/^https?:\/\/[^\s]+$/i.test(link)) return apiFail(apiErr("link", "Link inválido. Cole o endereço completo (https://...) de um episódio da série."));
-  apiSetStatus("Buscando…");
+  apiSetStatus(quiet ? "Em andamento" : "Buscando…");
   const m = link.match(/(Season|Temporada)-(\d+)/i);
-  const btn = $("btnApiGo"), old = btn.innerHTML; btn.disabled = true; btn.innerHTML = '<span class="spin"></span> Buscando'; apiProgress(4);
-  apiLog("Consultando a API: " + shortLink(link, 90), "title");
-  apiLog("URL chamada: " + getApiBase() + encodeURIComponent(link), "info");
+  const btn = $("btnApiGo"), old = btn.innerHTML; if (!quiet) { btn.disabled = true; btn.innerHTML = '<span class="spin"></span> Buscando'; } apiProgress(4);
+  log("Consultando a API: " + shortLink(link, 90), "title");
+  log("URL chamada: " + getApiBase() + encodeURIComponent(link), "info");
   try {
     let found = [];
-    const r = await apiCallSafe(link); apiLog(`✔ Resposta recebida (${r.bytes} bytes)`, "success");
+    const r = await apiCallSafe(link); log(`✔ Resposta recebida (${r.bytes} bytes)`, "success");
     found = parseApiSeasons(r.json, m ? parseInt(m[2], 10) : 1);
     const d = r.json && r.json.data;
     if (d && typeof d === "object") {
-      if (d.title) apiLog("Título na fonte: " + d.title, "info");
+      if (d.title) log("Título na fonte: " + d.title, "info");
       if (Array.isArray(d.failed_pages) && d.failed_pages.length) apiLog(`⚠ ${d.failed_pages.length} página(s) falharam na API: ` + d.failed_pages.slice(0, 3).map(f => (f.error || "erro") + " — " + shortLink(f.url || "", 50)).join(" | "), "warn");
       if (d.complete === false) apiLog("⚠ A API marcou a busca como incompleta; confira as temporadas.", "warn");
       if (Array.isArray(d.warnings)) d.warnings.forEach(w => apiLog("⚠ " + w, "warn"));
@@ -1725,26 +1728,26 @@ async function apiFetchSeasons() {
     // A chamada só trouxe 1 temporada (a do link) e o link tem um número de temporada nele —
     // busca automaticamente as outras temporadas trocando esse número, sem precisar marcar nada.
     if (m && found.filter(x => x.eps.length).length < 2) {
-      apiLog("A API devolveu só 1 temporada nessa chamada — procurando as outras temporadas do link automaticamente…", "info");
+      log("A API devolveu só 1 temporada nessa chamada — procurando as outras temporadas do link automaticamente…", "info");
       let misses = 0;
       for (let n = 1; n <= 60 && misses < 3; n++) {
         if (found.some(x => x.number === n && x.eps.length)) { misses = 0; continue; }
         const l = link.replace(/(Season|Temporada)-\d+/i, `$1-${n}`); apiProgress(Math.min(90, 6 + n * 4));
-        apiLog(`→ Temporada ${n}: consultando…`, "info");
+        log(`→ Temporada ${n}: consultando…`, "info");
         try {
           const r2 = await apiCallSafe(l), parsed = parseApiSeasons(r2.json, n), cnt = parsed.reduce((a, x) => a + x.eps.length, 0);
-          if (!cnt) { misses++; apiLog(`Temporada ${n}: sem episódios`, "warn"); continue; }
+          if (!cnt) { misses++; log(`Temporada ${n}: sem episódios`, "warn"); continue; }
           // O link trocou só o "Season-N", mas se o site usa um hash próprio por temporada,
           // trocar o número sozinho pode não mudar nada de verdade — a API acaba devolvendo
           // de novo os mesmos episódios de uma temporada já encontrada. Detecta isso e descarta.
           const dupOf = seasonLooksDuplicate(parsed, found);
           if (dupOf !== null) { misses++; apiLog(`Temporada ${n}: os links vieram idênticos aos da Temporada ${dupOf} — esse site parece usar um código fixo por temporada, então essa não existe de verdade (ignorada).`, "warn"); continue; }
           misses = 0; if (parsed.length === 1) parsed[0].number = n; found.push(...parsed);
-          apiLog(`✔ Temporada ${n}: ${cnt} episódio(s)`, "success");
-          if (parsed.length > 1) { apiLog("Essa chamada já devolveu várias temporadas de uma vez — varredura encerrada.", "info"); break; }
+          log(`✔ Temporada ${n}: ${cnt} episódio(s)`, "success");
+          if (parsed.length > 1) { log("Essa chamada já devolveu várias temporadas de uma vez — varredura encerrada.", "info"); break; }
         } catch (e) {
           if (["cors", "timeout", "php", "json"].includes(e.kind)) throw e;
-          misses++; apiLog(`Temporada ${n}: ${e.message}`, "warn");
+          misses++; log(`Temporada ${n}: ${e.message}`, "warn");
         }
         await sleep(300);
       }
@@ -1756,10 +1759,10 @@ async function apiFetchSeasons() {
     good.sort((a, b) => a.number - b.number);
     apiData = good.map((x, i) => { const first = Math.min(...x.eps.map(e => e.n)); return { number: x.number, name: x.name, first, start: first, open: i === 0, eps: x.eps.map(e => ({ n: e.n, name: e.name, url: e.url, sel: true })) }; });
     await apiTrySeasonFit();
-    apiLog(`A fonte trouxe ${apiData.length} temporada(s) e ${apiData.reduce((a, x) => a + x.eps.length, 0)} episódio(s). Vão ser salvos exatamente assim, do jeito que o link trouxe.`, "info");
-    apiProgress(100); apiLog(`✅ ${apiData.length} temporada(s) e ${apiData.reduce((a, x) => a + x.eps.length, 0)} episódio(s) encontrados. Confira abaixo e clique em Importar.`, "success");
-    apiSetStatus("Concluído");
-    renderApiPreview(); setTimeout(() => apiProgress(null), 900);
+    log(`A fonte trouxe ${apiData.length} temporada(s) e ${apiData.reduce((a, x) => a + x.eps.length, 0)} episódio(s). Vão ser salvos exatamente assim, do jeito que o link trouxe.`, "info");
+    apiProgress(quiet ? 10 : 100); log(`✅ ${apiData.length} temporada(s) e ${apiData.reduce((a, x) => a + x.eps.length, 0)} episódio(s) encontrados. Confira abaixo e clique em Importar.`, "success");
+    if (!quiet) apiSetStatus("Concluído");
+    renderApiPreview(); if (!quiet) setTimeout(() => apiProgress(null), 900);
   } catch (e) { apiProgress(null); apiSetStatus("Erro"); apiFail(e); }
   finally { btn.disabled = false; btn.innerHTML = old; }
 }
@@ -1784,11 +1787,53 @@ function apiDownloadTxt() {
   downloadBlob(lines.join("\n"), "kiraflix-episodios.txt");
   toast(`📥 TXT gerado com ${lines.length} link(s)`);
 }
+function applyApiToItemOneSeason(item, x, mode) {
+  const c = { added: 0, updated: 0, replaced: 0, skipped: 0, seasonsNew: 0 }; item.seasons = item.seasons || [];
+  const picked = x.eps.filter(e => e.sel);
+  let so = item.seasons.find(y => y.number === x.number);
+  if (!so) { so = { number: x.number, label: x.name || `Temporada ${x.number}`, episodes: [] }; item.seasons.push(so); c.seasonsNew++; }
+  picked.forEach(e => {
+    const num = apiNum(x, e), url = apiFinal(e.url); let eo = so.episodes.find(z => z.number === num);
+    if (!eo) { so.episodes.push({ number: num, label: `Episódio ${num}`, title: e.name && !/^epis[oó]dio\s*\d+$/i.test(e.name) ? e.name : "", source: url, subtitles: {} }); c.added++; return; }
+    if (mode === "ignore" || (mode === "update" && eo.source)) { c.skipped++; return; }
+    if (eo.source) c.replaced++; else c.updated++; eo.source = url;
+  });
+  so.episodes.sort((a, b) => a.number - b.number); item.seasons.sort((a, b) => a.number - b.number);
+  return c;
+}
 async function apiAutomatizar() {
   if (!autoSel) return apiFail(apiErr("link", "Escolha a série/anime no passo 1 antes de automatizar."));
-  if (!apiData) await apiFetchSeasons();
-  if (!apiData) return;
-  await apiSave();
+  if (catalogReadOnly || !getGithubConfig()) return apiFail(apiErr("link", "Conecte o GitHub em Minha Conta para salvar."));
+  const btn = $("btnApiAuto"), old = btn.innerHTML; btn.disabled = true; btn.innerHTML = '<span class="spin"></span> Automatizando';
+  $("apiLog").innerHTML = ""; apiSetStatus("Em andamento"); apiProgress(4);
+  apiLog("Buscando todas as temporadas disponíveis...", "title");
+  try {
+    await apiFetchSeasons(true);
+    if (!apiData || !apiData.length) { apiSetStatus("Erro"); return; }
+    const picked = apiData.filter(x => x.eps.some(e => e.sel));
+    if (!picked.length) { apiLog("❌ Nenhum episódio selecionado para salvar.", "error"); apiSetStatus("Erro"); return; }
+    apiLog(`${picked.length} temporada(s) encontrada(s). Iniciando importação...`, "info");
+    const { kind, id } = autoSel, title = bucketOf(catalog, kind)[id]?.title || id, mode = $("apiMode").value;
+    let totalLinks = 0, seasonsOk = 0;
+    for (let i = 0; i < picked.length; i++) {
+      const x = picked[i];
+      apiProgress(10 + Math.round((i / picked.length) * 85));
+      apiLog(`→ Temporada ${x.number}: Buscando e salvando...`, "info");
+      try {
+        let c;
+        await commitCatalog(`API: ${title} T${x.number}`, cat => { const it = bucketOf(cat, kind)[id]; if (!it) throw new Error("A série escolhida não existe mais no catálogo."); c = applyApiToItemOneSeason(it, x, mode); });
+        const saved = c.added + c.updated + c.replaced;
+        totalLinks += saved; seasonsOk++;
+        apiLog(`✓ Temporada ${x.number}: ${saved} link(s) salvos — ${x.eps.filter(e => e.sel).length} episódio(s).`, "success");
+      } catch (e) { apiLog(`✗ Temporada ${x.number}: falhou — ${e.message}`, "error"); }
+    }
+    apiProgress(100); apiSetStatus(seasonsOk === picked.length ? "Concluído" : "Concluído com erros");
+    const totalEps = picked.reduce((a, x) => a + x.eps.filter(e => e.sel).length, 0);
+    apiLog(`✅ Automação concluída: ${totalLinks} link(s) salvos em ${seasonsOk}/${picked.length} temporada(s) — ${totalEps} episódios no total.`, "final");
+    toast(`✔ Automatizado: ${totalLinks} link(s) salvos`); autoAnnounce(kind, id, "source"); renderApiPreview();
+    setTimeout(() => apiProgress(null), 900);
+  } catch (e) { apiProgress(null); apiSetStatus("Erro"); apiFail(e); }
+  finally { btn.disabled = false; btn.innerHTML = old; }
 }
 const apiFinal = raw => { const p = $("apiPfx") ? $("apiPfx").value : ""; return p ? buildFinalUrl(raw, p) : String(raw).trim(); };
 const apiNum = (s, e) => s.start + (e.n - s.first);
