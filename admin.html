@@ -1487,24 +1487,26 @@ function renderAutomate() {
     <div class="ph"><div style="display:flex;gap:16px;align-items:center"><span class="icobox" style="width:56px;height:56px;border-radius:16px">${ic("spark", 28)}</span><div><h1>Automação de Episódios</h1><p>Gere os links de todas as temporadas de uma série/anime e salve direto nos episódios.</p></div></div></div>
     <div class="row nofl" style="margin:-8px 0 22px"><button class="btn ghost" onclick="go('series')">${ic("tv", 17)} Ver Séries</button><button class="btn ghost" onclick="go('animes')">${ic("anime", 17)} Ver Animes</button><button class="btn ghost" onclick="go('reels')">${ic("reels", 17)} Ver Reels</button></div>
 
-    <div class="card"><div class="cardhead"><span class="num">1</span><h2>Selecionar Série / Anime</h2><span class="muted" style="margin-left:auto;font-size:.78rem;text-align:right">Opcional — pode deixar em branco</span></div>
+    <div class="card"><div class="cardhead"><span class="num">1</span><h2>Selecionar Série / Anime</h2><span class="muted" style="margin-left:auto;font-size:.78rem;text-align:right">Busca por Nome ou ID TMDB</span></div>
       <div class="search">${ic("search", 18)}<input id="aSearch" placeholder="Digite o Nome da série/anime ou ID TMDB" autocomplete="off" oninput="aSuggest()"></div>
-      <div class="sugg" id="aSugg"></div><div id="aSel"></div>
-      <div class="hint" style="margin-top:8px">Se não escolher nada aqui, o painel detecta a série sozinho pelo link do passo 2 — procura o nome no TMDB, conecta com o ID e adiciona no catálogo automaticamente (igual ao sistema de Partes de Filme).</div></div>
+      <div class="sugg" id="aSugg"></div><div id="aSel"></div></div>
 
-    <div class="card" id="apiCard"><div class="cardhead"><span class="num">2</span><h2>Configuração dos Episódios e URL Fonte</h2></div>
+    <div class="card" id="apiCard"><div class="cardhead"><span class="num">2</span><h2>Configuração dos Episódios e URL Fonte</h2><span class="muted" style="margin-left:auto;font-size:.78rem" id="apiAutoStatus">Aguardando</span></div>
       <div class="field"><label>Link do episódio / série</label><input id="apiLink" placeholder="https://www3.dramasfree.com/pt/detail/drama/ID-Nome-Season-1/1" autocomplete="off"></div>
       <div class="row"><div><label>Prefixo dos links</label><select id="apiPfx" onchange="renderApiPreview()">${pfxOptions()}</select></div><div><label>Se o episódio já existir</label><select id="apiMode"><option value="update">Só preencher os sem link</option><option value="ignore">Ignorar os que já existem</option><option value="replace">Substituir os links existentes</option></select></div></div>
       <div class="hint" style="margin-top:8px">O painel sempre usa exatamente a quantidade de temporadas e episódios que o link trouxe — nunca a do TMDB (ex: One Piece numa fonte só com 1 temporada enorme continua 1 temporada enorme). A única exceção: se tudo vier numa temporada só e a soma das temporadas reais do TMDB bater certinho com o total de episódios, o painel divide sozinho — se não bater, mantém como a fonte trouxe.</div>
-      <details style="margin-top:12px"><summary>Endereço da API</summary><div class="row nofl mt"><input style="flex:1;min-width:0" id="apiBase" value="${esc(getApiBase())}"><button class="btn ghost" onclick="saveApiBase()">Salvar</button></div></details>
-      <div class="row nofl mt"><button class="btn green" id="btnApiGo" onclick="apiFetchSeasons()">${ic("search", 16)} Buscar temporadas</button><button class="btn ghost" id="btnApiTest" onclick="apiTest()">Testar API</button></div>
+      <div class="card" style="border-color:rgba(16,185,129,.35);display:flex;gap:12px;align-items:center;margin:14px 0;padding:14px 18px"><span style="color:#10b981">${ic("checkc", 22)}</span><div><b>Resolver Seekee/DramasFree ativo</b> <span class="muted" style="font-size:.78rem;word-break:break-all">(${esc(getApiBase())})</span></div></div>
+      <div class="inspector" id="apiInspector"></div>
+      <details style="margin-top:12px"><summary>Endereço da API</summary><div class="row nofl mt"><input style="flex:1;min-width:0" id="apiBase" value="${esc(getApiBase())}"><button class="btn ghost" onclick="saveApiBase()">Salvar</button></div><div class="row nofl mt"><button class="btn ghost sm" id="btnApiTest" onclick="apiTest()">Testar API</button></div></details>
+      <div class="row nofl mt"><button class="btn ghost" id="btnApiGo" onclick="apiFetchSeasons()">${ic("eye", 16)} Gerar Prévia na Tela</button><button class="btn ghost" id="btnApiTxt" onclick="apiDownloadTxt()">${ic("download", 16)} Testar / Baixar TXT</button><button class="btn green" id="btnApiAuto" onclick="apiAutomatizar()">${ic("spark", 16)} Automatizar</button></div>
       <div class="progress hidden" id="apiProg"><b id="apiBar"></b></div>
       <div id="apiPrev" class="mt"></div>
+      <div class="cardhead" style="margin-top:14px"><span class="icobox">${ic("refresh", 18)}</span><h2 style="font-size:.9rem">Automação de Temporadas</h2></div>
       <div class="log" id="apiLog"></div>
       <details><summary>Ver resposta bruta da última consulta</summary><div class="previewbox" id="apiRawBox" style="color:var(--mut)">—</div></details></div>
 
     <div class="card"><div class="cardhead" style="margin-bottom:12px"><span style="color:#ef4444">${ic("bulb", 22)}</span><h2 style="text-transform:uppercase;font-size:.95rem">Como funciona</h2></div>
-      <p class="hint" style="margin:0;line-height:1.8">1) Se quiser, escolha a série/anime que já está no catálogo (ou deixe em branco). 2) Cole o link de qualquer episódio/temporada. 3) “Buscar temporadas” consulta a API e traz as temporadas e episódios exatamente como a fonte tem — se não escolheu série no passo 1, o painel acha e adiciona sozinho pelo nome/TMDB; se a API só devolver 1 temporada por vez, o painel já varre as outras sozinho; se tudo vier numa temporada só e bater certinho com as temporadas reais do TMDB, ele divide sozinho. 4) Confira a prévia e clique em “Importar e salvar no catálogo”.</p></div>
+      <p class="hint" style="margin:0;line-height:1.8">1) Escolha a série/anime que já está no catálogo. 2) Cole o link de qualquer episódio/temporada. 3) “Gerar Prévia na Tela” consulta a API e traz as temporadas e episódios exatamente como a fonte tem — se a API só devolver 1 por vez, o painel já varre as outras sozinho; se tudo vier numa temporada só e bater certinho com as temporadas reais do TMDB, ele divide sozinho. 4) Confira a prévia, ou clique direto em “Automatizar” pra buscar e já salvar tudo de uma vez.</p></div>
 
     <div class="card" style="border-color:rgba(220,38,38,.35)"><div class="cardhead"><span class="icobox">${ic("film", 22)}</span><div style="flex:1"><h2>Adicionar Partes de Filme (Continuações)</h2><div class="muted" style="font-size:.8rem">Cole o link de UM filme com partes/continuações. O painel busca cada parte na sua API, procura o nome no TMDB e adiciona cada filme já com o link da página — sozinho. Filme que já estiver no catálogo é ignorado automaticamente.</div></div></div>
       <div class="field"><label>Link do filme</label><input id="apPartsLink" placeholder="https://ver.123pelicula.com/pt/detail/movie/ID-Nome/0" autocomplete="off"></div>
@@ -1514,6 +1516,7 @@ function renderAutomate() {
       <div id="apPartsOut" class="mt"></div>
       <div class="log" id="apPartsLog"></div></div>`;
   $("aSugg").addEventListener("click", e => { const b = e.target.closest("button[data-k]"); if (b) aPick(b.dataset.k, b.dataset.i); });
+  renderApiInspector();
 }
 function aSuggest() {
   const q = $("aSearch").value.trim().toLowerCase(), box = $("aSugg");
@@ -1653,15 +1656,6 @@ async function apiTest() {
   } catch (e) { apiFail(apiErr("cors", "Não consegui ler nem o endpoint de configuração (Failed to fetch). Verifique CORS para https://kiraflix.qd.je, HTTPS e se o api.php está no ar.")); }
   finally { b.disabled = false; b.innerHTML = old; }
 }
-// ---- Detecta a série sozinho pelo link (igual ao de Partes de Filme) quando nada foi escolhido no passo 1
-function guessTitleFromLink(link) {
-  try {
-    const path = decodeURIComponent(new URL(link).pathname);
-    let seg = path.split("/").filter(Boolean).pop() || "";
-    seg = seg.replace(/^[A-Za-z0-9]{6,}-/, "").replace(/-(Season|Temporada)-\d+.*$/i, "").replace(/-\d+$/, "");
-    return seg.replace(/[-_]+/g, " ").trim();
-  } catch (e) { return ""; }
-}
 async function buildTvBaseOnly(id) {
   const data = await tmdb(`/tv/${id}?language=${LANG}`);
   let ageRating = "";
@@ -1669,32 +1663,6 @@ async function buildTvBaseOnly(id) {
   const isAnime = ((data.origin_country || []).includes("JP") || data.original_language === "ja") && (data.genres || []).some(g => g.id === 16);
   const base = { title: data.name || "", overview: data.overview || "", poster: data.poster_path ? `https://image.tmdb.org/t/p/w500${data.poster_path}` : "", backdrop: data.backdrop_path ? `https://image.tmdb.org/t/p/original${data.backdrop_path}` : "", year: (data.first_air_date || "").slice(0, 4), rating: data.vote_average || 0, genres: (data.genres || []).map(g => g.name), ageRating };
   return { base, isAnime, tmdbSeasons: (data.seasons || []).filter(s => s.season_number > 0).map(s => ({ number: s.season_number, count: s.episode_count || 0 })) };
-}
-async function apiAutoDetectSeries(link, sourceTitle) {
-  const q = (sourceTitle || guessTitleFromLink(link) || "").trim();
-  if (!q) { apiLog("❗ Nenhuma série selecionada no passo 1 e não deu pra adivinhar o nome pelo link — escolha manualmente.", "warn"); return null; }
-  apiLog(`Nenhuma série selecionada no passo 1 — procurando “${q}” no TMDB automaticamente…`, "info");
-  try {
-    const sr = await tmdb(`/search/tv?query=${encodeURIComponent(q)}&language=${LANG}&include_adult=false`);
-    const hit = (sr.results || [])[0];
-    if (!hit) { apiLog(`❗ “${q}” não encontrado no TMDB — escolha a série manualmente no passo 1.`, "warn"); return null; }
-    const tmdbId = String(hit.id);
-    const isAnimeHint = ((hit.origin_country || []).includes("JP") || hit.original_language === "ja") && (hit.genre_ids || []).includes(16);
-    let kind = isAnimeHint ? "anime" : "series";
-    if (bucketOf(catalog, "series")[tmdbId]) kind = bucketOf(catalog, "series")[tmdbId].isAnime ? "anime" : "series";
-    apiLog(`✔ TMDB: ${hit.name || hit.original_name} (${(hit.first_air_date || "").slice(0, 4)}) #${tmdbId}`, "success");
-    if (!bucketOf(catalog, kind)[tmdbId]) {
-      apiLog("Ainda não está no catálogo — adicionando antes de importar os episódios…", "info");
-      const built = await buildTvBaseOnly(tmdbId);
-      await commitCatalog(`Add ${built.base.title}`, cat => { const bkt = bucketOf(cat, kind); if (!bkt[tmdbId]) bkt[tmdbId] = { ...built.base, seasons: [], addedAt: Date.now(), ...(kind === "anime" ? { isAnime: true } : {}) }; });
-      autoAnnounce(kind, tmdbId, "save");
-      apiLog(`✔ “${built.base.title}” adicionado ao catálogo (dashboard)`, "success");
-    }
-    autoSel = { kind, id: tmdbId };
-    if ($("aSearch")) $("aSearch").value = bucketOf(catalog, kind)[tmdbId].title || tmdbId;
-    renderASel();
-    return autoSel;
-  } catch (e) { apiLog("❗ Falha ao detectar a série automaticamente: " + e.message, "warn"); return null; }
 }
 // ---- Se a fonte devolveu tudo numa única temporada enorme, testa se os episódios cabem
 // certinho nas temporadas reais do TMDB (soma bate exatamente) — só aí divide sozinho.
@@ -1718,10 +1686,27 @@ async function apiTrySeasonFit() {
   });
   apiData = novo;
 }
+// Alguns sites usam um código/hash fixo por temporada no link (não um número solto), aí trocar
+// só o "Season-N" no texto continua apontando pro mesmo lugar e a API devolve de novo os
+// episódios da temporada já achada. Essa função detecta quando isso acontece (>=85% dos links
+// batendo com uma temporada já encontrada) pra não salvar a mesma temporada duas vezes com nomes diferentes.
+function seasonLooksDuplicate(parsed, found) {
+  const urls = new Set(parsed.flatMap(x => x.eps.map(e => String(e.url || "").trim())).filter(Boolean));
+  if (!urls.size) return null;
+  for (const f of found) {
+    if (!f.eps.length) continue;
+    const fUrls = new Set(f.eps.map(e => String(e.url || "").trim()).filter(Boolean));
+    let hits = 0; urls.forEach(u => { if (fUrls.has(u)) hits++; });
+    if (hits / Math.min(urls.size, fUrls.size) >= 0.85) return f.number;
+  }
+  return null;
+}
 async function apiFetchSeasons() {
   const link = rawOf((($("apiLink").value || "").match(/https?:\/\/[^\s"'`<>]+/i) || [""])[0]);
   $("apiLog").innerHTML = ""; apiData = null; renderApiPreview();
+  if (!autoSel) return apiFail(apiErr("link", "Escolha a série/anime no passo 1 antes de buscar temporadas."));
   if (!/^https?:\/\/[^\s]+$/i.test(link)) return apiFail(apiErr("link", "Link inválido. Cole o endereço completo (https://...) de um episódio da série."));
+  apiSetStatus("Buscando…");
   const m = link.match(/(Season|Temporada)-(\d+)/i);
   const btn = $("btnApiGo"), old = btn.innerHTML; btn.disabled = true; btn.innerHTML = '<span class="spin"></span> Buscando'; apiProgress(4);
   apiLog("Consultando a API: " + shortLink(link, 90), "title");
@@ -1737,7 +1722,6 @@ async function apiFetchSeasons() {
       if (d.complete === false) apiLog("⚠ A API marcou a busca como incompleta; confira as temporadas.", "warn");
       if (Array.isArray(d.warnings)) d.warnings.forEach(w => apiLog("⚠ " + w, "warn"));
     }
-    if (!autoSel) await apiAutoDetectSeries(link, d && d.title);
     // A chamada só trouxe 1 temporada (a do link) e o link tem um número de temporada nele —
     // busca automaticamente as outras temporadas trocando esse número, sem precisar marcar nada.
     if (m && found.filter(x => x.eps.length).length < 2) {
@@ -1750,6 +1734,11 @@ async function apiFetchSeasons() {
         try {
           const r2 = await apiCallSafe(l), parsed = parseApiSeasons(r2.json, n), cnt = parsed.reduce((a, x) => a + x.eps.length, 0);
           if (!cnt) { misses++; apiLog(`Temporada ${n}: sem episódios`, "warn"); continue; }
+          // O link trocou só o "Season-N", mas se o site usa um hash próprio por temporada,
+          // trocar o número sozinho pode não mudar nada de verdade — a API acaba devolvendo
+          // de novo os mesmos episódios de uma temporada já encontrada. Detecta isso e descarta.
+          const dupOf = seasonLooksDuplicate(parsed, found);
+          if (dupOf !== null) { misses++; apiLog(`Temporada ${n}: os links vieram idênticos aos da Temporada ${dupOf} — esse site parece usar um código fixo por temporada, então essa não existe de verdade (ignorada).`, "warn"); continue; }
           misses = 0; if (parsed.length === 1) parsed[0].number = n; found.push(...parsed);
           apiLog(`✔ Temporada ${n}: ${cnt} episódio(s)`, "success");
           if (parsed.length > 1) { apiLog("Essa chamada já devolveu várias temporadas de uma vez — varredura encerrada.", "info"); break; }
@@ -1769,13 +1758,42 @@ async function apiFetchSeasons() {
     await apiTrySeasonFit();
     apiLog(`A fonte trouxe ${apiData.length} temporada(s) e ${apiData.reduce((a, x) => a + x.eps.length, 0)} episódio(s). Vão ser salvos exatamente assim, do jeito que o link trouxe.`, "info");
     apiProgress(100); apiLog(`✅ ${apiData.length} temporada(s) e ${apiData.reduce((a, x) => a + x.eps.length, 0)} episódio(s) encontrados. Confira abaixo e clique em Importar.`, "success");
+    apiSetStatus("Concluído");
     renderApiPreview(); setTimeout(() => apiProgress(null), 900);
-  } catch (e) { apiProgress(null); apiFail(e); }
+  } catch (e) { apiProgress(null); apiSetStatus("Erro"); apiFail(e); }
   finally { btn.disabled = false; btn.innerHTML = old; }
+}
+function apiSetStatus(s) { const el = $("apiAutoStatus"); if (el) el.textContent = s; }
+function renderApiInspector() {
+  const box = $("apiInspector"); if (!box) return;
+  if (!apiData || !apiData.length) { box.innerHTML = `<div class="ih"><span>${ic("plug", 15)} INSPETOR DE PADRÃO EM TEMPO REAL</span><span class="bad">Aguardando</span></div><div class="muted" style="font-size:.78rem;padding:8px 2px">Escolha a série, cole o link e clique em “Gerar Prévia na Tela”.</div>`; return; }
+  const totalEps = apiData.reduce((a, x) => a + x.eps.length, 0);
+  const firstSeason = apiData[0], lastSeason = apiData[apiData.length - 1];
+  const firstEp = firstSeason.eps[0], lastEp = lastSeason.eps[lastSeason.eps.length - 1];
+  box.innerHTML = `<div class="ih"><span>${ic("plug", 15)} INSPETOR DE PADRÃO EM TEMPO REAL</span><span class="bad" style="color:#10b981">Válido</span></div>
+    <div class="k">- Temporadas encontradas: <span class="w">${apiData.length}</span></div>
+    <div class="k">- Total de episódios: <span class="w">${totalEps}</span></div>
+    <div class="k">- T${firstSeason.number} Ep ${apiNum(firstSeason, firstEp)} (URL Inicial): <span class="g" style="word-break:break-all">${esc(apiFinal(firstEp.url))}</span></div>
+    <div class="k">- T${lastSeason.number} Ep ${apiNum(lastSeason, lastEp)} (URL Final): <span class="g" style="word-break:break-all">${esc(apiFinal(lastEp.url))}</span></div>`;
+}
+function apiDownloadTxt() {
+  if (!apiData || !apiData.length) return toast("Clique em “Gerar Prévia na Tela” primeiro", true);
+  const lines = [];
+  apiData.forEach(x => x.eps.filter(e => e.sel).forEach(e => lines.push(`Temporada ${x.number} Ep ${apiNum(x, e)}: ${apiFinal(e.url)}`)));
+  if (!lines.length) return toast("Nenhum episódio selecionado", true);
+  downloadBlob(lines.join("\n"), "kiraflix-episodios.txt");
+  toast(`📥 TXT gerado com ${lines.length} link(s)`);
+}
+async function apiAutomatizar() {
+  if (!autoSel) return apiFail(apiErr("link", "Escolha a série/anime no passo 1 antes de automatizar."));
+  if (!apiData) await apiFetchSeasons();
+  if (!apiData) return;
+  await apiSave();
 }
 const apiFinal = raw => { const p = $("apiPfx") ? $("apiPfx").value : ""; return p ? buildFinalUrl(raw, p) : String(raw).trim(); };
 const apiNum = (s, e) => s.start + (e.n - s.first);
 function renderApiPreview() {
+  renderApiInspector();
   const box = $("apiPrev"); if (!box) return; if (!apiData) { box.innerHTML = ""; return; }
   const total = apiData.reduce((a, x) => a + x.eps.length, 0), sel = apiData.reduce((a, x) => a + x.eps.filter(e => e.sel).length, 0);
   const item = autoSel ? bucketOf(catalog, autoSel.kind)[autoSel.id] : null; let exist = 0;
@@ -1823,12 +1841,13 @@ async function apiSave() {
   }
   const { kind, id } = autoSel, title = bucketOf(catalog, kind)[id]?.title || id, mode = $("apiMode").value;
   const b = $("btnApiSave"), old = b.innerHTML; b.disabled = true; b.innerHTML = '<span class="spin"></span> Salvando';
-  apiLog(`Salvando em “${title}” (modo: ${mode})…`, "title"); let c;
+  apiLog(`Salvando em “${title}” (modo: ${mode})…`, "title"); apiSetStatus("Salvando…"); let c;
   try {
     await commitCatalog(`API: ${title}`, cat => { const it = bucketOf(cat, kind)[id]; if (!it) throw new Error("A série escolhida não existe mais no catálogo."); c = applyApiToItem(it, mode); });
     apiLog(`✅ Salvo: ${c.added} novo(s), ${c.updated} preenchido(s), ${c.replaced} substituído(s), ${c.skipped} ignorado(s)${c.seasonsNew ? `, ${c.seasonsNew} temporada(s) criada(s)` : ""}.`, "success");
+    apiSetStatus("Concluído");
     toast(`✔ Importado: ${c.added + c.updated + c.replaced} episódio(s) salvos`); autoAnnounce(kind, id, "source"); renderApiPreview();
-  } catch (e) { apiLog("❌ Falha ao salvar no catálogo: " + e.message, "error"); toast("Falha ao salvar no catálogo: " + e.message, true); }
+  } catch (e) { apiLog("❌ Falha ao salvar no catálogo: " + e.message, "error"); apiSetStatus("Erro"); toast("Falha ao salvar no catálogo: " + e.message, true); }
   finally { const bb = $("btnApiSave"); if (bb) { bb.disabled = false; bb.innerHTML = old; } }
 }
 
