@@ -103065,6 +103065,204 @@
         }
       ]
     },
+    "69295": {
+      "title": "Masamune-kun's Revenge",
+      "overview": "Masamune Makabe, um garoto fraco e gorducho, sofreu uma dura rejeição nas mãos da bela Aki Adagaki. Oito anos depois, após perder bastante peso, ele troca de nome e retorna como um belo rapaz... Tudo para fazer com que Aki, a Princesa Brutal, se apaixone por ele e lhe permita rejeitá-la da maneira cruel como foi rejeitado.",
+      "poster": "https://image.tmdb.org/t/p/w500/oWbkaF8oZ8AqNbm61e3uXR35qxg.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/original/sU6DrTHuB298q0eyq4fotlLYS3a.jpg",
+      "year": "2017",
+      "rating": 7.635,
+      "genres": [
+        "Animação",
+        "Comédia",
+        "Drama"
+      ],
+      "ageRating": "16",
+      "seasons": [
+        {
+          "number": 1,
+          "label": "Temporada 1",
+          "episodes": [
+            {
+              "number": 1,
+              "label": "Episódio 1",
+              "title": "O Garoto que era chamado de Pé de Porco",
+              "source": "",
+              "subtitles": {}
+            },
+            {
+              "number": 2,
+              "label": "Episódio 2",
+              "title": "Cinderela Não Sorri",
+              "source": "",
+              "subtitles": {}
+            },
+            {
+              "number": 3,
+              "label": "Episódio 3",
+              "title": "Show de Mágica da Yoshino",
+              "source": "",
+              "subtitles": {}
+            },
+            {
+              "number": 4,
+              "label": "Episódio 4",
+              "title": "Perigo Real e Imediato",
+              "source": "",
+              "subtitles": {}
+            },
+            {
+              "number": 5,
+              "label": "Episódio 5",
+              "title": "Gata Misteriosa",
+              "source": "",
+              "subtitles": {}
+            },
+            {
+              "number": 6,
+              "label": "Episódio 6",
+              "title": "Ataque! Batalha das Visitas em Casa",
+              "source": "",
+              "subtitles": {}
+            },
+            {
+              "number": 7,
+              "label": "Episódio 7",
+              "title": "O Incidente na Ilha Tsunade",
+              "source": "",
+              "subtitles": {}
+            },
+            {
+              "number": 8,
+              "label": "Episódio 8",
+              "title": "Não é Você",
+              "source": "",
+              "subtitles": {}
+            },
+            {
+              "number": 9,
+              "label": "Episódio 9",
+              "title": "É o que chamamos de Amor e Afeição",
+              "source": "",
+              "subtitles": {}
+            },
+            {
+              "number": 10,
+              "label": "Episódio 10",
+              "title": "Novo Semestre Escolar Repleto de Dúvidas",
+              "source": "",
+              "subtitles": {}
+            },
+            {
+              "number": 11,
+              "label": "Episódio 11",
+              "title": "Branca de Neve do Festival do Yasaka",
+              "source": "",
+              "subtitles": {}
+            },
+            {
+              "number": 12,
+              "label": "Episódio 12",
+              "title": "Não Solte o Microfone, Nem Morrendo",
+              "source": "",
+              "subtitles": {}
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "label": "Temporada 2",
+          "episodes": [
+            {
+              "number": 1,
+              "label": "Episódio 1",
+              "title": "A Pequena Mademoiselle de Paris",
+              "source": "",
+              "subtitles": {}
+            },
+            {
+              "number": 2,
+              "label": "Episódio 2",
+              "title": "A Confissão da Princesa",
+              "source": "",
+              "subtitles": {}
+            },
+            {
+              "number": 3,
+              "label": "Episódio 3",
+              "title": "Eles Aparecem Quando Você Menos Espera",
+              "source": "",
+              "subtitles": {}
+            },
+            {
+              "number": 4,
+              "label": "Episódio 4",
+              "title": "Eu Não Vou Me Apaixonar Por Você, Pé de Porco",
+              "source": "",
+              "subtitles": {}
+            },
+            {
+              "number": 5,
+              "label": "Episódio 5",
+              "title": "Então Nos Tornamos Namorados",
+              "source": "",
+              "subtitles": {}
+            },
+            {
+              "number": 6,
+              "label": "Episódio 6",
+              "title": "Nosso Segundo Encontro",
+              "source": "",
+              "subtitles": {}
+            },
+            {
+              "number": 7,
+              "label": "Episódio 7",
+              "title": "Uma Declaração Sem Sentido",
+              "source": "",
+              "subtitles": {}
+            },
+            {
+              "number": 8,
+              "label": "Episódio 8",
+              "title": "Tem Coisas Que Você Não Devia Perceber",
+              "source": "",
+              "subtitles": {}
+            },
+            {
+              "number": 9,
+              "label": "Episódio 9",
+              "title": "São Valentim Está de Olho",
+              "source": "",
+              "subtitles": {}
+            },
+            {
+              "number": 10,
+              "label": "Episódio 10",
+              "title": "Branqueamento",
+              "source": "",
+              "subtitles": {}
+            },
+            {
+              "number": 11,
+              "label": "Episódio 11",
+              "title": "Encare os Seus Sentimentos",
+              "source": "",
+              "subtitles": {}
+            },
+            {
+              "number": 12,
+              "label": "Episódio 12",
+              "title": "Dead or Love?",
+              "source": "",
+              "subtitles": {}
+            }
+          ]
+        }
+      ],
+      "addedAt": 1796293719144,
+      "isAnime": true
+    },
     "70637": {
       "title": "Akashic Records of Bastard Magic Instructor",
       "overview": "A Academia Imperial de Magia de Alzano está localizada no sul do Império Alzano, um dos maiores reinos mágicos, e é considerada uma das mais prestigiadas academias do mundo, onde estudantes podem aprender as formas mais elevadas de magia. Todos que desejam aprender magia sonham em estudar nessa academia, e tanto seus estudantes quanto seus professores têm orgulho de integrar sua história de 400 anos. Glenn Radars é um novo instrutor que foi escolhido para dar aulas em meio-período nessa respeitada academia. As aulas nunca antes vistas desse vagabundo imprestável estão prestes a começar!",
