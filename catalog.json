@@ -42664,6 +42664,121 @@
       "addedAt": 1794960027620,
       "isAnime": true
     },
+    "16830": {
+      "title": "Hellsing",
+      "overview": "A agência Hellsing é um grupo dos guerreiros que protege a Inglaterra e a igreja Anglicana de vampiros. Guiados por Integra Hellsing, a líder da lendária família Hellsing, a agência combate vampiros junto com Arucard, um vampiro renegado que luta pela humanidade. Arucard não é um vampiro ordinário, e também não é um amante dos humanos, ele possui seus próprios motivos para lutar ao lado dos humanos.",
+      "poster": "https://image.tmdb.org/t/p/w500/xA3wsLJzj6XnvuryerPBPwoQodH.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/original/jy74GLS8QA1O8JRwXj72uCKtV1B.jpg",
+      "year": "2001",
+      "rating": 7.9,
+      "genres": [
+        "Action & Adventure",
+        "Animação",
+        "Sci-Fi & Fantasy"
+      ],
+      "ageRating": "18",
+      "seasons": [
+        {
+          "number": 1,
+          "label": "Temporada 1",
+          "episodes": [
+            {
+              "number": 1,
+              "label": "Episódio 1",
+              "title": "O Morto Vivo",
+              "source": "",
+              "subtitles": {}
+            },
+            {
+              "number": 2,
+              "label": "Episódio 2",
+              "title": "Clube M",
+              "source": "",
+              "subtitles": {}
+            },
+            {
+              "number": 3,
+              "label": "Episódio 3",
+              "title": "O Dançarino da Espada",
+              "source": "",
+              "subtitles": {}
+            },
+            {
+              "number": 4,
+              "label": "Episódio 4",
+              "title": "Inocente Como um Humano",
+              "source": "",
+              "subtitles": {}
+            },
+            {
+              "number": 5,
+              "label": "Episódio 5",
+              "title": "Irmandade",
+              "source": "",
+              "subtitles": {}
+            },
+            {
+              "number": 6,
+              "label": "Episódio 6",
+              "title": "Zona dos Mortos",
+              "source": "",
+              "subtitles": {}
+            },
+            {
+              "number": 7,
+              "label": "Episódio 7",
+              "title": "Duelo",
+              "source": "",
+              "subtitles": {}
+            },
+            {
+              "number": 8,
+              "label": "Episódio 8",
+              "title": "Casa da Morte",
+              "source": "",
+              "subtitles": {}
+            },
+            {
+              "number": 9,
+              "label": "Episódio 9",
+              "title": "A Vertigem do Rosa Vermelha",
+              "source": "",
+              "subtitles": {}
+            },
+            {
+              "number": 10,
+              "label": "Episódio 10",
+              "title": "Mestre do Monstro",
+              "source": "",
+              "subtitles": {}
+            },
+            {
+              "number": 11,
+              "label": "Episódio 11",
+              "title": "Força Transcendente",
+              "source": "",
+              "subtitles": {}
+            },
+            {
+              "number": 12,
+              "label": "Episódio 12",
+              "title": "Destruição Total",
+              "source": "",
+              "subtitles": {}
+            },
+            {
+              "number": 13,
+              "label": "Episódio 13",
+              "title": "Fogo do Inferno",
+              "source": "",
+              "subtitles": {}
+            }
+          ]
+        }
+      ],
+      "addedAt": 1797243884368,
+      "isAnime": true
+    },
     "18165": {
       "title": "Diários de um Vampiro",
       "overview": "Elena tenta sobreviver entre os seres sobrenaturais que vivem em segredo. Ela se apaixona pelo misterioso Stefan, mas o retorno do seu irmão, Damon, ameaça essa paixão.",
