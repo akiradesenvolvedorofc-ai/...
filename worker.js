@@ -591,7 +591,7 @@ async function callApi(target, cookie) {
 }
 
 /* ================= AO VIVO (canais) ================= */
-const CHANNELS_URL = "https://kiraflix.qd.je/Canais.json";   // sua lista de canais
+const CHANNELS_URL = "https://kiraflix-api.site.je/canais.php";   // lista centralizada no PHP
 
 function privateHost(h) {
   h = String(h || "").toLowerCase().replace(/^\[|\]$/g, "");
@@ -623,7 +623,7 @@ async function loadChannels(ctx, nocache) {
   const key = new Request("https://kf-cache.local/channels");
   if (!nocache) { const hit = await caches.default.match(key); if (hit) { try { return await hit.json(); } catch (e) {} } }
   const r = await fetch(CHANNELS_URL + (CHANNELS_URL.includes("?") ? "&" : "?") + "t=" + Date.now(), { headers: { "User-Agent": UA }, cf: { cacheTtl: 0 } });
-  if (!r.ok) throw new Error("Canais.json respondeu HTTP " + r.status);
+  if (!r.ok) throw new Error("canais.php respondeu HTTP " + r.status);
   const list = normChannels(await r.json());
   ctx.waitUntil(caches.default.put(key, new Response(JSON.stringify(list), { headers: { "Cache-Control": "max-age=300" } })));
   return list;
@@ -882,7 +882,7 @@ export default {
         const cats = {}; all.forEach(c => { cats[c.category] = (cats[c.category] || 0) + 1; });
         list = list.map(c => ({ ...c, play: self.origin + "/?action=live&c=" + encodeURIComponent(c.id) + "&x=.m3u8" }));
         return json({ success: true, data: { total: list.length, categories: Object.entries(cats).map(([name, count]) => ({ name, count })), channels: list }, error: null }, 200, { "Cache-Control": "public, max-age=60" });
-      } catch (e) { return fail("Não consegui ler Canais.json: " + e.message); }
+      } catch (e) { return fail("Não consegui ler canais.php: " + e.message); }
     }
     // /?action=live&url=<link .m3u8>  ou  /?action=live&c=<id do canal>  -> proxy do canal (playlist + segmentos)
     if (action === "live") return liveProxy(request, url, cors, fail, ctx);
