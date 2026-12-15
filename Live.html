@@ -672,8 +672,8 @@ video::-moz-media-controls { display: none !important; }
    - Sem TMDB
    ============================================================ */
 const CONFIG = {
-  CANAIS_API: 'https://wandering-lake-8698.desantosinouea.workers.dev/?action=channels',  // API de canais do Worker (busca no canais.php)
-  CANAIS_URL: '',  // canais carregados exclusivamente pelo Worker
+  CANAIS_API: 'https://wandering-lake-8698.desantosinouea.workers.dev/?action=channels',  // API de canais do Worker (lê o seu Canais.json)
+  CANAIS_URL: 'https://kiraflix.qd.je/Canais.json',  // plano B: arquivo direto no seu domínio
   PROXY: 'https://wandering-lake-8698.desantosinouea.workers.dev/?action=live&url=',   // proxy ao vivo (playlist + segmentos)
   USAR_PROXY: true,
   MODO: 'auto',                         // auto | video | embed
@@ -744,8 +744,13 @@ resize();
 
 /* ---------- Canais.json ---------- */
 async function loadCanais(){
-  // A lista vem exclusivamente do Worker; o Worker consulta canais.php.
-  const urls = [CONFIG.CANAIS_API];
+  const urls = [
+    CONFIG.CANAIS_API,
+    CONFIG.CANAIS_URL,
+    './canais.json',
+    'Canais.json',
+    'canais.json'
+  ];
   let data = null, lastErr = null;
   for(const u of urls){
     try{
@@ -758,7 +763,7 @@ async function loadCanais(){
     }catch(e){ lastErr = e; }
   }
   if(!data){
-    console.warn('[Live] Não foi possível carregar os canais pelo Worker', lastErr);
+    console.warn('[Live] Canais.json não encontrado, usando fallback', lastErr);
     data = [
       { name: 'Cartoon Network', url: 'http://138.204.86.4:8080/CARTOON_HD/index.m3u8', category: 'Infantil' },
       { name: 'Cartoonito', url: '', category: 'Infantil' }
