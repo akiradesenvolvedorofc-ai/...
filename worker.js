@@ -1,13 +1,13 @@
-// KiraFlix Worker v4.5 (aceita /mp4.php?mode=json&url=, igual ao PHP) - tracks/mp4/play/seg/sub/live + UQLOAD + STREAMTAPE + YOUTUBE (via youtube.php); demais acoes vao para o PHP
+// KiraFlix Worker v4.4 (aceita /mp4.php?mode=json&url=, igual ao PHP) - tracks/mp4/play/seg/sub/live + UQLOAD + STREAMTAPE + YOUTUBE (via youtube.php); demais acoes vao para o PHP
 const API = "https://kiraflix-api.site.je/api.php";
 const ALLOWED = ["https://kiraflix.qd.je", "https://www.kiraflix.qd.je"];
 const UA = "Mozilla/5.0 (Linux; Android 11) AppleWebKit/537.36 Chrome/130.0 Mobile Safari/537.36";
 
 const HOSTS = [
   "www3.dramasfree.com","peliculaplay.com","latino.solo-latino.com","es.cuevana4br.com","flixlat.com",
-  "video.playspelis.com","ww1.123flmsfree.com","ver.123pelicula.com","play.cuevana19.com","ww20.321moviesfree.com", "uqload.vc",
+  "video.playspelis.com","ww1.123flmsfree.com","ver.123pelicula.com","play.cuevana19.com","ww20.321moviesfree.com",
 ];
-const SUB_HOST_RE = /(^|\.)(dramasfree|peliculaplay|solo-latino|cuevana4br|cuevana19|flixlat|playspelis|123flmsfree|123pelicula|321moviesfree|uqload.vc)\.com$/i;
+const SUB_HOST_RE = /(^|\.)(dramasfree|peliculaplay|solo-latino|cuevana4br|cuevana19|flixlat|playspelis|123flmsfree|123pelicula|321moviesfree)\.com$/i;
 
 const LANG = {
   "pt-br":"pt","pt_br":"pt","por":"pt","pt":"pt","en-us":"en","en_us":"en","eng":"en","en":"en",
@@ -247,7 +247,6 @@ const UQ_HOST_RE = /(^|\.)uqload\.[a-z]{2,}$/i;
 const UQ_DOMAINS = ["uqload.vc"];                                  // se o site mudar de domínio, adicione os espelhos aqui
 const UQ_API = "https://kiraflix-api.site.je/uqload.php";           // PHP de reserva (se o Worker não conseguir ler a página)
 const UQ_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36";
-const uqTrusted = h => UQ_DOMAINS.some(d => h === d || h.endsWith("." + d));
 const isUq = u => { try { return UQ_HOST_RE.test(new URL(u).hostname); } catch (e) { return false; } };
 function uqCode(u) {
   let p = ""; try { p = new URL(u).pathname; } catch (e) { p = "/" + u; }
@@ -287,26 +286,12 @@ function unpackJs(src) {
   return out;
 }
 
-// abre packer dentro de packer, \x / \u00 e atob (nunca executa o JS do site)
-function uqDecode(html) {
-  let all = html, cur = html;
-  for (let i = 0; i < 3; i++) {
-    let out = unpackJs(cur);
-    const plain = cur.replace(/\\(?:x([0-9a-f]{2})|u00([0-9a-f]{2}))/gi, (_, a, b) => String.fromCharCode(parseInt(a || b, 16)));
-    if (plain !== cur) out += "\n" + plain;
-    for (const m of cur.matchAll(/atob\(\s*["']([A-Za-z0-9+/=]{16,})["']\s*\)/g)) { try { out += '\n"' + atob(m[1]) + '"'; } catch (e) {} }
-    if (!out.trim()) break;
-    all = out + "\n" + all; cur = out;
-  }
-  return all.replace(/\\\//g, "/").replace(/&amp;/g, "&");
-}
-
 function uqExtract(html, pageUrl) {
-  const all = uqDecode(html);
-  const find = res => { for (const re of res) { const m = all.match(re); if (m) return m[1]; } return null; };
-  const master = find([/(?:file|src|source|hls|url)["']?\s*[:=]\s*["'](https?:\/\/[^"'\s<>]+?\.m3u8[^"'\s<>]*)["']/i, /(https?:\/\/[^\s"'<>\\]+\.m3u8[^\s"'<>\\]*)/i, /sources\s*:\s*\[\s*\{\s*(?:file|src)\s*:\s*["'](https?:\/\/(?![^"']*\.mp4)[^"']+)["']/i]);
-  const mp4 = find([/(?:file|src)["']?\s*[:=]\s*["'](https?:\/\/[^"'\s<>]+?\.mp4[^"'\s<>]*)["']/i]);
-  let m;
+  const all = (unpackJs(html) + "\n" + html).replace(/\\\//g, "/").replace(/&amp;/g, "&");
+  let m = all.match(/file\s*:\s*["'](https?:\/\/[^"']+?\.m3u8[^"']*)["']/i) || all.match(/(https?:\/\/[^\s"'<>\\]+\.m3u8[^\s"'<>\\]*)/i);
+  const master = m ? m[1] : null;
+  m = all.match(/file\s*:\s*["'](https?:\/\/[^"']+?\.mp4[^"']*)["']/i);
+  const mp4 = m ? m[1] : null;
   if (!master && !mp4) return null;
   const src = master || mp4;
   let exp = 0;
@@ -388,7 +373,6 @@ async function uqInfo(target, ctx, nocache) {
   try { raw = await uqScrape(code, uqHost(target)); }
   catch (e) { try { raw = await uqViaPhp(target); } catch (e2) { throw new Error(e.message); } }
   const src = raw.master || raw.mp4;
-  if (/\/taunt\//i.test(src)) throw new Error("o Uqload bloqueou a extração e mandou um vídeo isca; use o embed oficial");
   const info = {
     code, title: raw.title, poster: raw.poster, duration: raw.duration, page: raw.page, master: raw.master, mp4: raw.mp4, download: raw.download,
     qualities: [{ label: raw.quality, height: raw.height, url: src }],
@@ -414,29 +398,6 @@ function absUq(text, base, viaSeg) {
     return fix(t);
   }).join("\n");
 }
-// lê as qualidades que existem dentro do master.m3u8
-function uqVariants(txt) {
-  return [...txt.matchAll(/#EXT-X-STREAM-INF:([^\r\n]*)/g)].map(m => {
-    const r = m[1].match(/RESOLUTION=\d+x(\d+)/), bw = m[1].match(/[:,]?BANDWIDTH=(\d+)/);
-    return { height: r ? +r[1] : 0, bandwidth: bw ? +bw[1] : 0 };
-  });
-}
-// &q=720: deixa só essa qualidade (ou a mais próxima abaixo), mantendo as linhas de áudio/legenda
-function uqOnly(txt, q) {
-  const list = uqVariants(txt).sort((a, b) => b.height - a.height || b.bandwidth - a.bandwidth);
-  if (!q || list.length < 2) return txt;
-  const pick = list.find(v => v.height <= q) || list[list.length - 1];
-  const out = []; let i = 0, skip = false, done = false;
-  const all = uqVariants(txt);
-  for (const line of txt.split("\n")) {
-    if (line.startsWith("#EXT-X-STREAM-INF:")) {
-      const v = all[i++]; skip = done || v.height !== pick.height || v.bandwidth !== pick.bandwidth;
-      if (!skip) { done = true; out.push(line); }
-    } else if (skip && line.trim() && !line.startsWith("#")) skip = false;
-    else if (!line.startsWith("#EXT-X-I-FRAME-STREAM-INF:")) out.push(line);
-  }
-  return out.join("\n");
-}
 const uqReferer = () => "https://" + UQ_DOMAINS[0] + "/";
 async function uqFetchPlaylist(u, referer) {
   return fetch(u, { headers: { "User-Agent": UQ_UA, Referer: referer, Origin: referer.replace(/\/$/, ""), Accept: "*/*" } });
@@ -451,17 +412,8 @@ async function uqMp4(request, url, target, cors, json, fail, ctx) {
   const common = "&url=" + encodeURIComponent(target) + (proxy ? "&proxy=1" : "");
   const q = info.qualities[0];
   if (mode === "json") {
-    let qualities = info.qualities;
-    if (info.master) {
-      try {
-        const rm = await uqFetchPlaylist(info.master, info.page || uqReferer());
-        const vs = rm.ok ? uqVariants(await rm.text()) : [];
-        if (vs.length) qualities = vs.sort((a, b) => b.height - a.height).map(v => ({ label: v.height ? v.height + "p" : "Auto", height: v.height,
-          url: self.origin + "/?action=mp4&proxy=1&q=" + v.height + "&url=" + encodeURIComponent(target) + "&x=.m3u8" }));
-      } catch (e) {}
-    }
     return json({ success: true, data: { url: q.url, quality: q.label, height: q.height, title: info.title, poster: info.poster, duration: info.duration,
-      qualities, audios: [], subtitles: info.subtitles, parts: [], download: info.download, mp4: info.mp4,
+      qualities: info.qualities, audios: [], subtitles: info.subtitles, parts: [], download: info.download, mp4: info.mp4,
       expires: info.expires, expires_in: info.expires ? Math.max(0, info.expires - Math.floor(Date.now() / 1000)) : null, fetched_at: info.fetched_at,
       master: self.origin + "/?action=mp4&mode=master" + common + "&x=.m3u8" }, error: null }, 200, { "Cache-Control": "no-store" });
   }
@@ -475,7 +427,7 @@ async function uqMp4(request, url, target, cors, json, fail, ctx) {
   }
   if (!r.ok || !txt.includes("#EXTM3U")) return fail("O servidor do vídeo respondeu HTTP " + r.status + " mesmo com token novo.", 502);
   const viaSeg = proxy ? self.origin + "/?action=seg&url=" : "";
-  return new Response(absUq(uqOnly(txt, parseInt(url.searchParams.get("q")) || 0), r.url || info.master, viaSeg), { status: 200, headers: { ...cors, "Content-Type": "application/vnd.apple.mpegurl", "Cache-Control": "no-store",
+  return new Response(absUq(txt, r.url || info.master, viaSeg), { status: 200, headers: { ...cors, "Content-Type": "application/vnd.apple.mpegurl", "Cache-Control": "no-store",
     "X-Quality": q.label, "X-Expires": String(info.expires || 0), "Access-Control-Expose-Headers": "X-Quality, X-Expires" } });
 }
 
@@ -811,10 +763,6 @@ export default {
         const src = base + "?action=mp4&proxy=1&x=.m3u8&url=" + encodeURIComponent(pt);
         return new Response('<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KiraFlix</title><style>html,body{margin:0;height:100%;background:#000;overflow:hidden}video{width:100%;height:100%;background:#000;outline:0}</style></head><body><video controls autoplay playsinline preload="auto" src="' + src.replace(/&/g, "&amp;") + '"></video></body></html>', { status: 200, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
       } }
-      { const u = cleanTarget(url.searchParams.get("url") || ""); if (isUq(u) && uqCode(u)) {
-        const src = "https://" + UQ_DOMAINS[0] + "/e/" + uqCode(u);
-        return new Response('<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KiraFlix</title><style>html,body{margin:0;height:100%;background:#000}iframe{width:100%;height:100%;border:0}</style></head><body><iframe src="' + src + '" allowfullscreen></iframe></body></html>', { status: 200, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
-      } }
       const html = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KiraFlix</title>'
         + '<script src="https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.8/hls.min.js"></script>'
         + '<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}video{width:100%;height:100%;background:#000;outline:0}</style></head><body>'
@@ -889,7 +837,7 @@ export default {
     // playlists/segmentos via Worker (so se o CDN do site bloquear CORS: use &proxy=1)
     if (action === "seg") {
       const u = url.searchParams.get("url") || ""; let host = ""; try { host = new URL(u).hostname; } catch (e) {}
-      const uq = uqTrusted(host);
+      const uq = UQ_HOST_RE.test(host);
       if (!u || !(SUB_HOST_RE.test(host) || uq)) return fail("Domínio não autorizado.", 403);
       const h = uq ? { "User-Agent": UQ_UA, Referer: uqReferer(), Origin: uqReferer().replace(/\/$/, ""), Accept: "*/*" } : { "User-Agent": UA, Referer: new URL(u).origin + "/" };
       const rg = request.headers.get("Range"); if (rg) h.Range = rg;
@@ -913,7 +861,7 @@ export default {
       { const u0 = url.searchParams.get("url") || ""; if (/[?&]action=ytsub(&|$)/.test(u0)) { try { return ytProxy(request, new URL(u0), cors, fail); } catch (e) {} } }
       const u = cleanTarget(url.searchParams.get("url") || "");
       let host = ""; try { host = new URL(u).hostname; } catch (e) {}
-      if (!u || !(SUB_HOST_RE.test(host) || uqTrusted(host))) return fail("Legenda de domínio não autorizado.", 403);
+      if (!u || !(SUB_HOST_RE.test(host) || UQ_HOST_RE.test(host))) return fail("Legenda de domínio não autorizado.", 403);
       try {
         const r = await fetch(u, { headers: { "User-Agent": UA } });
         if (!r.ok) return fail("HTTP " + r.status, 502);
