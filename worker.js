@@ -388,6 +388,7 @@ async function uqInfo(target, ctx, nocache) {
   try { raw = await uqScrape(code, uqHost(target)); }
   catch (e) { try { raw = await uqViaPhp(target); } catch (e2) { throw new Error(e.message); } }
   const src = raw.master || raw.mp4;
+  if (/\/taunt\//i.test(src)) throw new Error("o Uqload bloqueou a extração e mandou um vídeo isca; use o embed oficial");
   const info = {
     code, title: raw.title, poster: raw.poster, duration: raw.duration, page: raw.page, master: raw.master, mp4: raw.mp4, download: raw.download,
     qualities: [{ label: raw.quality, height: raw.height, url: src }],
@@ -809,6 +810,10 @@ export default {
       { const pt = cleanTarget(url.searchParams.get("url") || ""); if (isSt(pt)) {
         const src = base + "?action=mp4&proxy=1&x=.m3u8&url=" + encodeURIComponent(pt);
         return new Response('<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KiraFlix</title><style>html,body{margin:0;height:100%;background:#000;overflow:hidden}video{width:100%;height:100%;background:#000;outline:0}</style></head><body><video controls autoplay playsinline preload="auto" src="' + src.replace(/&/g, "&amp;") + '"></video></body></html>', { status: 200, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
+      } }
+      { const u = cleanTarget(url.searchParams.get("url") || ""); if (isUq(u) && uqCode(u)) {
+        const src = "https://" + UQ_DOMAINS[0] + "/e/" + uqCode(u);
+        return new Response('<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KiraFlix</title><style>html,body{margin:0;height:100%;background:#000}iframe{width:100%;height:100%;border:0}</style></head><body><iframe src="' + src + '" allowfullscreen></iframe></body></html>', { status: 200, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
       } }
       const html = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KiraFlix</title>'
         + '<script src="https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.8/hls.min.js"></script>'
