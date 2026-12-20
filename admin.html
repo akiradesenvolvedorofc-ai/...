@@ -2,6 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src https: data: blob:; font-src 'self' data:; connect-src 'self' https://ahtuhrzizlwcvrgbzivx.supabase.co https://kiraflix-api.site.je https://*.workers.dev; frame-src about: blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0a0a0f">
 <title>Admin — KiraFlix</title>
@@ -314,29 +316,16 @@ details summary{cursor:pointer;color:var(--mut);font-size:.8rem;padding:8px 4px}
 </head>
 <body>
 
-<!-- LOGIN / CADASTRO LOCAL (contas salvas só neste navegador, sem Supabase) -->
-<div class="login hidden" id="login">
+<!-- LOGIN (Supabase Auth). Não existe cadastro público: contas de admin são criadas por você no Supabase. -->
+<div class="login" id="login">
   <div class="card" style="max-width:380px">
     <div class="brand center">KIRA<span>FLIX</span></div>
     <div class="muted center" style="letter-spacing:.14em;font-size:.72rem;font-weight:700;margin:-8px 0 14px">PAINEL ADMINISTRATIVO</div>
-    <div class="row nofl" style="background:var(--card2);border-radius:12px;padding:4px;margin-bottom:16px">
-      <button class="btn ghost sm" id="tabEntrar" style="flex:1" onclick="authTab('entrar')">Entrar</button>
-      <button class="btn ghost sm" id="tabCadastrar" style="flex:1" onclick="authTab('cadastrar')">Cadastrar</button>
-    </div>
-    <div id="formEntrar">
-      <div class="field"><label>Usuário (Telegram) ou E-mail</label><input id="lgUser" autocomplete="username"></div>
-      <div class="field fld-eye"><label>Senha</label><input id="lgPass" type="password" autocomplete="current-password"><button type="button" class="btn ghost sm" onclick="const i=document.getElementById('lgPass');i.type=i.type==='password'?'text':'password'">👁</button></div>
-      <label style="display:flex;gap:8px;align-items:center;font-size:.82rem;margin:4px 0 12px"><input type="checkbox" id="lgRemember" style="width:auto" checked> Lembrar de mim</label>
-      <button class="btn block" onclick="doLogin()">Entrar no Painel</button>
-      <p class="hint center" style="cursor:pointer;margin-top:10px" onclick="forgotPw()">Esqueci minha senha</p>
-    </div>
-    <div id="formCadastrar" class="hidden">
-      <div class="field"><label>Nome Completo</label><input id="rgName" autocomplete="name"></div>
-      <div class="field"><label>Usuário do Telegram</label><input id="rgTel" placeholder="@seu_usuario" autocomplete="off"></div>
-      <div class="field"><label>E-mail</label><input id="rgMail" type="email" autocomplete="email"></div>
-      <div class="row"><div class="fld-eye"><label>Senha</label><input id="rgPw1" type="password" autocomplete="new-password"><button type="button" class="btn ghost sm" onclick="const i=document.getElementById('rgPw1');i.type=i.type==='password'?'text':'password'">👁</button></div><div class="fld-eye"><label>Repita</label><input id="rgPw2" type="password" autocomplete="new-password"><button type="button" class="btn ghost sm" onclick="const i=document.getElementById('rgPw2');i.type=i.type==='password'?'text':'password'">👁</button></div></div>
-      <button class="btn block mt" onclick="doRegister()">Criar Conta</button>
-    </div>
+    <div class="field"><label>E-mail</label><input id="lgUser" type="email" autocomplete="username"></div>
+    <div class="field fld-eye"><label>Senha</label><input id="lgPass" type="password" autocomplete="current-password"><button type="button" class="btn ghost sm" onclick="const i=document.getElementById('lgPass');i.type=i.type==='password'?'text':'password'">👁</button></div>
+    <label style="display:flex;gap:8px;align-items:center;font-size:.82rem;margin:4px 0 12px"><input type="checkbox" id="lgRemember" style="width:auto"> Lembrar de mim neste aparelho</label>
+    <button class="btn block" id="btnLogin" onclick="doLogin()">Entrar no Painel</button>
+    <p class="hint center" style="cursor:pointer;margin-top:10px" onclick="forgotPw()">Esqueci minha senha</p>
   </div>
 </div>
 
@@ -386,42 +375,11 @@ details summary{cursor:pointer;color:var(--mut);font-size:.8rem;padding:8px 4px}
 // ⚙️ CONFIG — mexa SÓ AQUI pra configurar o painel inteiro
 // ============================================================
 const CONFIG = {
-  // Emails com cargo "Dono" (acesso total: apagar, mexer no GitHub, gerenciar usuários).
-  DONO_EMAILS: ["akiradosantos1@gmail.com"],
-  // Emails com cargo "Moderador". Quem não tiver email em nenhuma das duas listas vira "Suporte".
-  MODERADOR_EMAILS: [/* "moderador@email.com" */],
-
-  // GitHub: onde o catalog.json e as legendas são salvos.
-  // "owner" já vem preenchido. Preencha "repo" (nome do repositório) e "token"
-  // (um Personal Access Token com permissão de repo) pra já salvar funcionando
-  // sem precisar configurar pela aba Arquivos.
-  GITHUB: {
-    owner: "akiradesenvolvedorofc-ai",
-    repo: "", // <<< coloque aqui o nome exato do repositório (ex: "kiraflix")
-    token: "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"
-  },
-
-  // Supabase: usado na aba Usuários (gerenciar contas do site).
-  SUPABASE: {
-    url: "https://ahtuhrzizlwcvrgbzivx.supabase.co",
-    anon: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFodHVocnppemx3Y3ZyZ2J6aXZ4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTE1MDY4NzMsImV4cCI6MjEwNzA4Mjg3M30.Wy2EfRP8UicZBi-ViUOVd_K6E19Peq1PIPVlVuEV7wI",
-    fn: "admin-users",
-    adminKey: atob("QWtpcmF6ZzIyMzQ1QA==")
-  },
-
-  // Discord: webhook que recebe o aviso automático de "conteúdo adicionado".
-  DISCORD: {
-    webhook: "https://discord.com/api/webhooks/1572395457353617504/DCe17WSavLhog6xOxGrEBiEeH8OSYY7zUKuPOltTTuUO_nLewI39J4dt8tXMUUDtJGSn",
-    username: "KiraFlix",
-    avatar: "https://i.ibb.co/Ljk2cdc/Gemini-Generated-Image-jcex9ajcex9ajcex.jpg",
-    autoAnnounce: true
-  },
-
-  // API KiraFlix (scraper/automação de episódios) usada na aba Automatizar.
+  // NADA SECRETO AQUI. A anon key do Supabase é pública por natureza; a segurança vem do login + da Edge Function.
+  SUPABASE: { url: "https://ahtuhrzizlwcvrgbzivx.supabase.co", anon: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFodHVocnppemx3Y3ZyZ2J6aXZ4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTE1MDY4NzMsImV4cCI6MjEwNzA4Mjg3M30.Wy2EfRP8UicZBi-ViUOVd_K6E19Peq1PIPVlVuEV7wI", fn: "admin-api" },
+  DISCORD: { username: "KiraFlix", avatar: "https://i.ibb.co/Ljk2cdc/Gemini-Generated-Image-jcex9ajcex9ajcex.jpg", autoAnnounce: true },
   API_BASE: "https://kiraflix-api.site.je/api.php?url="
 };
-
-const DEFAULT_TMDB_TOKEN = "eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI2ZWUwZDBjYTNlNGE3MzRhMzZmMTVkODgwMmE1Y2M0YiIsIm5iZiI6MTc5MTIzODAxOS4xMDMwMDAyLCJzdWIiOiI2YWM0MWY4M2ZhMGZiZGI1NGY5NWM0NDEiLCJzY29wZXMiOlsiYXBpX3JlYWQiXSwidmVyc2lvbiI6MX0.djnlUPS5uJBMtKK_IIZC16YEzAQMDqLGcYj7P6VMdCM";
 const LANG = "pt-BR";
 const DEFAULT_PREFIX = "https://mgeb.space/mp4.php?url=";
 let _pfxCache = null;
@@ -593,16 +551,7 @@ function downloadBlob(text, name, type) {
 // ============================================================
 // TMDB
 // ============================================================
-const getTmdbToken = () => { try { return localStorage.getItem("kiraflix_tmdb") || DEFAULT_TMDB_TOKEN; } catch (e) { return DEFAULT_TMDB_TOKEN; } };
-async function tmdb(path) {
-  const tk = getTmdbToken();
-  const isKey = tk.length < 60;
-  const url = "https://api.themoviedb.org/3" + path + (isKey ? (path.includes("?") ? "&" : "?") + "api_key=" + encodeURIComponent(tk) : "");
-  const r = await fetch(url, { headers: isKey ? { accept: "application/json" } : { Authorization: "Bearer " + tk, accept: "application/json" } });
-  if (r.status === 401) throw new Error("Token do TMDB inválido (veja em Importar Mídia)");
-  if (!r.ok) throw new Error("TMDB respondeu " + r.status);
-  return r.json();
-}
+async function tmdb(path) { const j = await fnCall("tmdb", { path }); return j.data; }
 async function buildFromTmdb(kind, id, onProg) {
   const ep = KINDS[kind].tmdb;
   const data = await tmdb(`/${ep}/${id}?language=${LANG}`);
@@ -665,35 +614,7 @@ function mergeSeasons(tm, existing) {
 // ============================================================
 const bucketOf = (cat, kind) => cat[KINDS[kind].bucket] || (cat[KINDS[kind].bucket] = {});
 function countEntries(c) { return ["movies", "series"].reduce((n, b) => n + Object.keys((c && c[b]) || {}).length, 0); }
-function getGithubConfig() {
-  try { const c = JSON.parse(localStorage.getItem("kiraflix_gh") || "null"); if (c && c.owner && c.repo && c.token) return c; } catch (e) {}
-  const d = CONFIG.GITHUB; return d && d.owner && d.repo && d.token ? d : null;
-}
-function saveGithubConfig() {
-  const cfg = { owner: $("ghOwner").value.trim(), repo: $("ghRepo").value.trim(), token: $("ghToken").value.trim() };
-  if (!cfg.owner || !cfg.repo || !cfg.token) return toast("Preencha os 3 campos", true);
-  try { localStorage.setItem("kiraflix_gh", JSON.stringify(cfg)); } catch (e) { return toast("Não consegui salvar neste navegador", true); }
-  toast("✔ GitHub configurado"); reloadCatalog(false);
-}
-async function testGithubConnection() {
-  const cfg = getGithubConfig(); if (!cfg) return toast("Salve a configuração primeiro.", true);
-  const b = $("btnTest"); b.innerHTML = '<span class="spin"></span> Testando';
-  try {
-    const h = { Authorization: `token ${cfg.token}`, Accept: "application/vnd.github.v3+json" };
-    const res = await fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}`, { headers: h });
-    if (res.status === 401) throw new Error("Token inválido (401)");
-    if (res.status === 404) throw new Error("Repositório não encontrado (404)");
-    if (!res.ok) throw new Error("Erro " + res.status);
-    const c = await fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/catalog.json`, { headers: h });
-    if (c.status === 404) toast("✔ Repo ok! O catalog.json será criado.", "info"); else if (!c.ok) throw new Error("Erro lendo catalog.json: " + c.status); else toast("✔ Conexão funcionando.");
-  } catch (e) { toast("❌ " + e.message, true); }
-  finally { b.innerHTML = ic("check") + " Testar conexão"; }
-}
-function saveTmdbToken() {
-  const v = $("tmdbTok").value.trim();
-  try { if (v) localStorage.setItem("kiraflix_tmdb", v); else localStorage.removeItem("kiraflix_tmdb"); } catch (e) { return toast("Não consegui salvar", true); }
-  toast(v ? "✔ Token do TMDB salvo" : "Token padrão restaurado");
-}
+function getGithubConfig() { const g = ME && ME.gh; return g && g.owner && g.repo ? g : null; }
 function updateConn(s, t) { connState = { s, t }; const p = $("connPill"); if (p) { p.className = "pill " + s; p.textContent = t; } }
 
 function srcCount(it) { let n = 0; ((it && it.seasons) || []).forEach(se => (se.episodes || []).forEach(e => { if (e.source) n++; })); return n; }
@@ -713,17 +634,14 @@ function normalizeCatalog(data) {
   return moved;
 }
 async function readCatalogFromGithub(cfg) {
-  const url = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/catalog.json`;
-  const h = { Authorization: `token ${cfg.token}` };
-  const meta = await fetch(url, { headers: { ...h, Accept: "application/vnd.github.v3+json" }, cache: "no-store" });
+  const meta = await ghReq("/contents/catalog.json", { headers: { Accept: "application/vnd.github.v3+json" } });
   if (meta.status === 404) return { data: { movies: {}, series: {}, reels: {} }, sha: null, moved: 0 };
-  if (meta.status === 401) throw new Error("Token do GitHub inválido (401)");
-  if (!meta.ok) throw new Error("HTTP " + meta.status);
+  if (!meta.ok) { let m = ""; try { m = (await meta.json()).message || ""; } catch (e) {} throw new Error("HTTP " + meta.status + (m ? ": " + m : "")); }
   const file = await meta.json();
   let text = "";
   if (file.content && file.encoding === "base64") text = decodeURIComponent(escape(atob(file.content.replace(/\n/g, ""))));
   else {
-    const raw = await fetch(url, { headers: { ...h, Accept: "application/vnd.github.raw" }, cache: "no-store" });
+    const raw = await ghReq("/contents/catalog.json", { headers: { Accept: "application/vnd.github.raw" } });
     if (!raw.ok) throw new Error("HTTP " + raw.status + " ao baixar catalog.json");
     text = await raw.text();
   }
@@ -779,7 +697,7 @@ async function commitCatalog(message, mutate, opts = {}) {
     JSON.parse(jsonStr);
     const body = { message, content: btoa(unescape(encodeURIComponent(jsonStr))) };
     if (fresh.sha) body.sha = fresh.sha;
-    const put = await fetch(url, { method: "PUT", headers: { Authorization: `token ${cfg.token}`, Accept: "application/vnd.github.v3+json", "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    const put = await ghReq("/contents/catalog.json", { method: "PUT", body: JSON.stringify(body) });
     if ((put.status === 409 || put.status === 422) && attempt < 2) { await sleep(600); continue; }
     if (!put.ok) { let m = ""; try { m = (await put.json()).message || ""; } catch (e) {} throw new Error(`GitHub ${put.status}${m ? ": " + m : ""}`); }
     let ns = null; try { ns = (await put.json()).content.sha; } catch (e) {}
@@ -1363,9 +1281,7 @@ function renderImport() {
       <div class="seg2 c3 field"><button id="ik-movie" class="${importKind === "movie" ? "on" : ""}" onclick="setImportKind('movie')">${ic("film", 17)} Filmes</button><button id="ik-series" class="${importKind === "series" ? "on" : ""}" onclick="setImportKind('series')">${ic("tv", 17)} Séries</button><button id="ik-anime" class="${importKind === "anime" ? "on" : ""}" onclick="setImportKind('anime')">${ic("anime", 17)} Animes</button></div>
       <button class="btn block" id="btnImp" onclick="impSearch()">Buscar</button>
     </div>
-    <div id="impOut"><div class="bigempty"><div class="bi">${ic("spark", 40)}</div><h3>Busque algo novo</h3><p>Digite o nome de um filme, série ou anime acima para começar.</p></div></div>
-    <div class="card mt2"><div class="cardhead"><span class="icobox">${ic("key", 22)}</span><div><h2>Token do TMDB</h2><div class="muted" style="font-size:.8rem">Cole seu token de leitura (Bearer) ou a chave v3 da API. Deixe vazio para usar o token padrão do painel.</div></div></div>
-      <div class="row nofl"><input style="flex:1;min-width:0" id="tmdbTok" type="password" placeholder="Token do TMDB" value="${esc(tk)}"><button class="btn ghost" onclick="const i=$('tmdbTok');i.type=i.type==='password'?'text':'password'">${ic("eye", 18)}</button><button class="btn" onclick="saveTmdbToken()">Salvar</button></div></div>`;
+    <div id="impOut"><div class="bigempty"><div class="bi">${ic("spark", 40)}</div><h3>Busque algo novo</h3><p>Digite o nome de um filme, série ou anime acima para começar.</p></div></div>`;
 }
 function setImportKind(k) { importKind = k; ["movie", "series", "anime"].forEach(x => { const b = $("ik-" + x); if (b) b.classList.toggle("on", x === k); }); }
 async function impSearch() {
@@ -1903,7 +1819,7 @@ function renderReels() {
   const reels = Object.entries(catalog.reels || {}).sort((a, b) => (b[1].addedAt || 0) - (a[1].addedAt || 0));
   $("p-reels").innerHTML = `<div class="ph"><div><h1>Reels</h1><p>Vídeos curtos do catálogo.</p></div></div>
     <div class="card"><div class="row"><div style="flex:1"><label>Título</label><input id="rlTitle" placeholder="Título do reel"></div><div style="flex:2"><label>URL do vídeo</label><input id="rlUrl" placeholder="https://..."></div><div style="flex:1"><label>Capa (opcional)</label><input id="rlPoster" placeholder="https://..."></div></div><button class="btn mt" onclick="addReel()">${ic("plus", 18)} Adicionar reel</button></div>
-    <div class="tblwrap"><div class="tbl-scroll"><table><thead><tr><th>Capa</th><th>Informações</th><th>Adicionado</th><th>Ação</th></tr></thead><tbody>${reels.length ? reels.map(([id, r]) => `<tr><td>${thumbImg(r.poster)}</td><td><div class="tt">${esc(r.title || "(sem título)")}</div><div class="tm" style="word-break:break-all">${esc(shortLink(r.url, 60))}</div></td><td style="color:var(--mut)">${ago(r.addedAt)}</td><td><div class="acts"><button class="ib" onclick="openSrc('${esc(r.url)}')">${ic("play", 15)}</button><button class="ib dng" onclick="delReel('${esc(id)}')">${ic("trash", 16)}</button></div></td></tr>`).join("") : `<tr><td colspan="4"><div class="empty"><div class="big">🎬</div>Nenhum reel ainda.</div></td></tr>`}</tbody></table></div></div>`;
+    <div class="tblwrap"><div class="tbl-scroll"><table><thead><tr><th>Capa</th><th>Informações</th><th>Adicionado</th><th>Ação</th></tr></thead><tbody>${reels.length ? reels.map(([id, r]) => `<tr><td>${thumbImg(r.poster)}</td><td><div class="tt">${esc(r.title || "(sem título)")}</div><div class="tm" style="word-break:break-all">${esc(shortLink(r.url, 60))}</div></td><td style="color:var(--mut)">${ago(r.addedAt)}</td><td><div class="acts"><button class="ib" data-u="${esc(r.url)}" onclick="openSrc(this.dataset.u)">${ic("play", 15)}</button><button class="ib dng" onclick="delReel('${esc(id)}')">${ic("trash", 16)}</button></div></td></tr>`).join("") : `<tr><td colspan="4"><div class="empty"><div class="big">🎬</div>Nenhum reel ainda.</div></td></tr>`}</tbody></table></div></div>`;
 }
 async function addReel() {
   const t = $("rlTitle").value.trim(), u = $("rlUrl").value.trim(), p = $("rlPoster").value.trim();
@@ -2081,10 +1997,6 @@ const fs = { dir: "", items: null, hist: [], histPath: "catalog.json", histPage:
 const encPath = p => String(p).split("/").map(encodeURIComponent).join("/");
 const PREV_EXT = /\.(html?|svg|md|markdown|json)$/i, IMG_EXT = /\.(png|jpe?g|gif|webp|avif|ico|bmp)$/i;
 const TEXT_EXT = /\.(json|txt|md|html?|css|js|mjs|xml|ya?ml|csv|php|svg|m3u8?|toml|ini|cfg|env|gitignore|htaccess|sql)$/i;
-function ghReq(path, opts = {}) {
-  const c = getGithubConfig(); if (!c) throw new Error("Conecte o GitHub em Minha Conta");
-  return fetch(`https://api.github.com/repos/${c.owner}/${c.repo}${path}`, { cache: "no-store", ...opts, headers: { Authorization: `token ${c.token}`, Accept: "application/vnd.github.v3+json", ...(opts.headers || {}) } });
-}
 async function ghJson(path, opts) {
   const r = await ghReq(path, opts);
   if (!r.ok) { let m = ""; try { m = (await r.json()).message || ""; } catch (e) {} throw new Error(`GitHub ${r.status}${m ? ": " + m : ""}`); }
@@ -2123,18 +2035,13 @@ function subListHtml(subs, onRemoveClick) {
 }
 
 function ghCard() {
-  const gh = getGithubConfig() || {};
-  if (!isOwner()) return `<div class="card"><div class="cardhead"><span class="icobox">${ic("git", 22)}</span><div style="flex:1"><h2>GitHub (salvar catálogo)</h2><div class="muted" style="font-size:.8rem">Só o Dono pode ver/alterar o token e mexer nos arquivos do repositório.</div></div><span class="pill ${gh.token ? "ok" : "warn"}" style="margin-left:auto">${gh.token ? "Configurado" : "Pendente"}</span></div></div>`;
-  return `<div class="card"><div class="cardhead"><span class="icobox">${ic("git", 22)}</span><div style="flex:1"><h2>GitHub (salvar catálogo)</h2><div class="muted" style="font-size:.8rem">O painel salva o catalog.json direto no seu repositório. A configuração fica só neste navegador.</div></div><span class="pill ${gh.token ? "ok" : "warn"}" style="margin-left:auto">${gh.token ? "Configurado" : "Pendente"}</span></div>
-    <div class="row"><div><label>Usuário/Org</label><input id="ghOwner" placeholder="ex: joaosilva" value="${esc(gh.owner || CONFIG.GITHUB.owner)}" autocomplete="off"></div><div><label>Repositório</label><input id="ghRepo" placeholder="ex: kiraflix" value="${esc(gh.repo || CONFIG.GITHUB.repo)}" autocomplete="off"></div></div>
-    <div class="field mt fld-eye"><label>Personal Access Token (repo)</label><input id="ghToken" type="password" placeholder="ghp_..." value="${esc(gh.token || CONFIG.GITHUB.token)}" autocomplete="off"><button class="btn ghost sm" onclick="const i=$('ghToken');i.type=i.type==='password'?'text':'password'">${ic("eye", 16)}</button></div>
-    <div class="hint">Dica: preenchendo <code>CONFIG.GITHUB.repo</code> e <code>CONFIG.GITHUB.token</code> no código (bem no topo do arquivo), o GitHub já fica salvo automaticamente sem precisar clicar em “Salvar configuração”.</div>
-    <div class="row nofl mt"><button class="btn" onclick="saveGithubConfig()">💾 Salvar configuração</button><button class="btn ghost" id="btnTest" onclick="testGithubConnection()">${ic("check", 16)} Testar conexão</button></div>
-    <div class="hint">✔ Antes de salvar, o painel relê o catálogo do GitHub e só altera o item mexido. ✔ Se o salvamento fosse apagar itens, ele cancela. ✔ Backup local antes de cada salvamento.</div></div>`;
+  const gh = getGithubConfig();
+  return `<div class="card"><div class="cardhead"><span class="icobox">${ic("git", 22)}</span><div style="flex:1"><h2>GitHub (salvar catálogo)</h2><div class="muted" style="font-size:.8rem">O token do GitHub fica guardado no servidor (Supabase) e não aparece mais no painel.${isOwner() ? "" : " Só o Dono mexe nos arquivos do repositório."}</div></div><span class="pill ${gh ? "ok" : "warn"}" style="margin-left:auto">${gh ? "Conectado" : "Pendente"}</span></div></div>`;
 }
 function renderFiles() {
   const sec = $("p-files"), cfg = getGithubConfig();
   const head = `<div class="ph"><div><h1>Arquivos</h1><p>Baixe, edite e restaure os arquivos do seu repositório no GitHub.</p></div></div>`;
+  if (!isOwner()) { sec.innerHTML = head + ghCard(); return; }
   if (!cfg) { sec.innerHTML = head + ghCard() + (isOwner() ? "" : `<div class="card center" style="padding:34px 20px"><div class="icobox" style="margin:0 auto 14px">${ic("git", 22)}</div><h2>GitHub não conectado</h2><p class="sub">Peça ao Dono para configurar.</p></div>`); return; }
   sec.innerHTML = head + ghCard() +
     (!isOwner() ? `<div class="card"><p class="muted">Seu cargo pode ver os arquivos abaixo, mas editar, restaurar versão, enviar ou apagar arquivos é só para o Dono.</p></div>` : "") +
@@ -2323,59 +2230,16 @@ async function saveFileEdit(path) {
 // ============================================================
 // USUÁRIOS (Supabase Auth via Edge Function)
 // ============================================================
-const SB_DEF = { url: CONFIG.SUPABASE.url, anon: CONFIG.SUPABASE.anon, fn: CONFIG.SUPABASE.fn, key: CONFIG.SUPABASE.adminKey };
-const getSb = () => { try { return { ...SB_DEF, ...(JSON.parse(localStorage.getItem("kiraflix_supabase") || "{}")) }; } catch (e) { return { ...SB_DEF }; } };
-const sbOk = () => { const c = getSb(); return !!(c.url && c.anon && c.fn && c.key); };
-function saveSb() {
-  const c = { url: $("sbUrl").value.trim().replace(/\/+$/, ""), anon: $("sbAnon").value.trim(), fn: $("sbFn").value.trim().replace(/^\/+|\/+$/g, "") || "admin-users", key: $("sbKey").value.trim() };
-  if (c.url && !/^https:\/\/[a-z0-9-]+\.supabase\.(co|in)$/i.test(c.url) && !/^https:\/\/[\w.-]+$/i.test(c.url)) return toast("O link do Supabase deve ser tipo https://xxxx.supabase.co (sem /rest/v1)", true);
-  try { localStorage.setItem("kiraflix_supabase", JSON.stringify(c)); } catch (e) { return toast("Não consegui salvar neste navegador", true); }
-  toast("✔ Supabase salvo"); sbUsers = null; renderAccount();
-}
-async function sbCall(action, payload) {
-  const c = getSb(); if (!(c.url && c.anon && c.fn && c.key)) throw new Error("Configure o Supabase em Minha Conta.");
-  let r;
-  try { r = await fetch(`${c.url}/functions/v1/${c.fn}`, { method: "POST", headers: { "Content-Type": "application/json", apikey: c.anon, Authorization: "Bearer " + c.anon, "x-admin-key": c.key }, body: JSON.stringify({ action, ...(payload || {}) }) }); }
-  catch (e) { throw new Error("Não consegui falar com a função (Failed to fetch). Ela já foi criada/publicada com esse nome? A origem https://kiraflix.qd.je está na lista da função? O link do Supabase está certo?"); }
-  let j = null; try { j = await r.json(); } catch (e) {}
-  if (r.status === 404) throw new Error("Função “" + c.fn + "” não encontrada no Supabase (HTTP 404). Confira o nome e se ela foi publicada.");
-  if (r.status === 401 && !(j && j.error)) throw new Error("O Supabase recusou a chave pública (HTTP 401). Confira a anon key.");
-  if (!r.ok || !j || j.ok === false) throw new Error((j && (j.error || j.msg || j.message)) || ("Erro HTTP " + r.status));
-  return j;
-}
-async function testSb() {
-  saveSbQuiet(); const b = $("btnSbTest"), old = b.innerHTML; b.disabled = true; b.innerHTML = '<span class="spin"></span> Testando';
-  try { const j = await sbCall("list", { page: 1, perPage: 1 }); toast("✔ Conectado ao Supabase" + (j.total != null ? ` · ${j.total} usuário(s)` : "")); }
-  catch (e) { toast(e.message, true); }
-  finally { b.disabled = false; b.innerHTML = old; }
-}
-function saveSbQuiet() { const c = { url: $("sbUrl").value.trim().replace(/\/+$/, ""), anon: $("sbAnon").value.trim(), fn: $("sbFn").value.trim() || "admin-users", key: $("sbKey").value.trim() }; try { localStorage.setItem("kiraflix_supabase", JSON.stringify(c)); } catch (e) {} }
-
-const EDGE_CODE = "import { createClient } from \"https://esm.sh/@supabase/supabase-js@2\";\n\nconst ALLOWED = [\"https://kiraflix.qd.je\", \"https://www.kiraflix.qd.je\"];\n\nfunction corsHeaders(origin: string) {\n  return {\n    \"Access-Control-Allow-Origin\": ALLOWED.includes(origin) ? origin : ALLOWED[0],\n    \"Vary\": \"Origin\",\n    \"Access-Control-Allow-Headers\": \"authorization, apikey, content-type, x-client-info, x-admin-key\",\n    \"Access-Control-Allow-Methods\": \"POST, OPTIONS\",\n  };\n}\nfunction reply(body: unknown, status: number, h: Record<string, string>) {\n  return new Response(JSON.stringify(body), { status, headers: { ...h, \"Content-Type\": \"application/json\" } });\n}\nfunction same(a: string, b: string) {\n  if (a.length !== b.length) return false;\n  let r = 0;\n  for (let i = 0; i < a.length; i++) r |= a.charCodeAt(i) ^ b.charCodeAt(i);\n  return r === 0;\n}\nfunction slim(u: any) {\n  const m = u.user_metadata || {};\n  return {\n    id: u.id, email: u.email || \"\", phone: u.phone || \"\",\n    name: m.full_name || m.name || m.user_name || \"\",\n    avatar: m.avatar_url || m.picture || \"\",\n    providers: (u.app_metadata && u.app_metadata.providers) || [],\n    created_at: u.created_at, last_sign_in_at: u.last_sign_in_at,\n    confirmed: !!(u.email_confirmed_at || u.confirmed_at),\n    banned_until: u.banned_until || null,\n  };\n}\n\nDeno.serve(async (req) => {\n  const origin = req.headers.get(\"origin\") || \"\";\n  const h = corsHeaders(origin);\n  if (req.method === \"OPTIONS\") return new Response(null, { status: 204, headers: h });\n  if (!ALLOWED.includes(origin)) return reply({ ok: false, error: \"Origem não permitida\" }, 403, h);\n\n  const secret = Deno.env.get(\"ADMIN_PANEL_KEY\") || \"\";\n  if (!secret || !same(secret, req.headers.get(\"x-admin-key\") || \"\")) {\n    return reply({ ok: false, error: \"Chave do painel inválida\" }, 401, h);\n  }\n\n  const sb = createClient(Deno.env.get(\"SUPABASE_URL\")!, Deno.env.get(\"SUPABASE_SERVICE_ROLE_KEY\")!, {\n    auth: { autoRefreshToken: false, persistSession: false },\n  });\n\n  try {\n    const b = await req.json();\n    switch (b.action) {\n      case \"list\": {\n        const { data, error } = await sb.auth.admin.listUsers({ page: b.page || 1, perPage: b.perPage || 200 });\n        if (error) throw error;\n        return reply({ ok: true, users: data.users.map(slim), nextPage: (data as any).nextPage || null, total: (data as any).total ?? null }, 200, h);\n      }\n      case \"reset_email\": {\n        const { error } = await sb.auth.resetPasswordForEmail(b.email, { redirectTo: b.redirectTo || undefined });\n        if (error) throw error;\n        return reply({ ok: true }, 200, h);\n      }\n      case \"reset_link\": {\n        const { data, error } = await sb.auth.admin.generateLink({ type: \"recovery\", email: b.email, options: { redirectTo: b.redirectTo || undefined } });\n        if (error) throw error;\n        return reply({ ok: true, link: data.properties.action_link }, 200, h);\n      }\n      case \"set_password\": {\n        if (!b.password || String(b.password).length < 6) throw new Error(\"A senha precisa ter ao menos 6 caracteres\");\n        const { error } = await sb.auth.admin.updateUserById(b.id, { password: b.password });\n        if (error) throw error;\n        return reply({ ok: true }, 200, h);\n      }\n      case \"set_email\": {\n        const { error } = await sb.auth.admin.updateUserById(b.id, { email: b.email, email_confirm: true });\n        if (error) throw error;\n        return reply({ ok: true }, 200, h);\n      }\n      case \"confirm\": {\n        const { error } = await sb.auth.admin.updateUserById(b.id, { email_confirm: true });\n        if (error) throw error;\n        return reply({ ok: true }, 200, h);\n      }\n      case \"ban\":\n      case \"unban\": {\n        const { error } = await sb.auth.admin.updateUserById(b.id, { ban_duration: b.action === \"ban\" ? \"876000h\" : \"none\" });\n        if (error) throw error;\n        return reply({ ok: true }, 200, h);\n      }\n      case \"delete\": {\n        const { error } = await sb.auth.admin.deleteUser(b.id);\n        if (error) throw error;\n        return reply({ ok: true }, 200, h);\n      }\n      case \"create\": {\n        if (!b.password || String(b.password).length < 6) throw new Error(\"A senha precisa ter ao menos 6 caracteres\");\n        const { data, error } = await sb.auth.admin.createUser({ email: b.email, password: b.password, email_confirm: true });\n        if (error) throw error;\n        return reply({ ok: true, user: slim(data.user) }, 200, h);\n      }\n      default:\n        return reply({ ok: false, error: \"Ação desconhecida\" }, 400, h);\n    }\n  } catch (e) {\n    return reply({ ok: false, error: (e as Error).message || String(e) }, 400, h);\n  }\n});\n";
+async function sbCall(action, payload) { return fnCall("users", { op: action, ...(payload || {}) }); }
+const sbOk = () => true;
 let sbUsers = null, sbNext = 1, sbMore = false, sbQ = "", sbFilter = "all", sbBusy = false, sbTotal = null;
 const fmtDT = v => { if (!v) return "—"; const d = new Date(v); return isNaN(d) ? "—" : d.toLocaleDateString("pt-BR") + " " + d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }); };
 const sbBanned = u => !!(u.banned_until && new Date(u.banned_until) > new Date());
-function sbCard() {
-  const sb = getSb();
-  if (!isOwner()) return `<div class="card"><div class="cardhead"><span class="icobox">${ic("users", 22)}</span><div style="flex:1"><h2>Supabase (login do site)</h2><div class="muted" style="font-size:.8rem">Só o Dono pode ver/alterar essas chaves.</div></div><span class="pill ${sbOk() ? "ok" : "warn"}" style="margin-left:auto">${sbOk() ? "Configurado" : "Pendente"}</span></div></div>`;
-  return `<div class="card"><div class="cardhead"><span class="icobox">${ic("users", 22)}</span><div style="flex:1"><h2>Supabase (login do site)</h2><div class="muted" style="font-size:.8rem">Liga o painel aos usuários de Authentication do seu Supabase. A chave secreta (service_role) fica só no servidor, numa Edge Function; aqui entram apenas dados públicos e a chave do painel.</div></div><span class="pill ${sbOk() ? "ok" : "warn"}" style="margin-left:auto">${sbOk() ? "Configurado" : "Pendente"}</span></div>
-    <div class="field"><label>Link público do Supabase (Project URL)</label><input id="sbUrl" placeholder="https://xxxxxxxx.supabase.co" value="${esc(sb.url)}" autocomplete="off"></div>
-    <div class="field"><label>Chave pública (anon / publishable key)</label><input id="sbAnon" placeholder="eyJhbGciOi..." value="${esc(sb.anon)}" autocomplete="off"></div>
-    <div class="row"><div><label>Nome da função</label><input id="sbFn" placeholder="admin-users" value="${esc(sb.fn)}" autocomplete="off"></div><div class="fld-eye"><label>Chave do painel (ADMIN_PANEL_KEY)</label><input id="sbKey" type="password" placeholder="a senha que você criou na função" value="${esc(sb.key)}" autocomplete="off"><button class="btn ghost sm" onclick="const i=$('sbKey');i.type=i.type==='password'?'text':'password'">${ic("eye", 16)}</button></div></div>
-    <div class="row nofl mt"><button class="btn" onclick="saveSb()">💾 Salvar</button><button class="btn ghost" id="btnSbTest" onclick="testSb()">${ic("check", 16)} Testar conexão</button></div>
-    <div class="hint">Fica só neste navegador. Para criar a função e a chave do painel, veja “Como configurar” abaixo.</div></div>`;
-}
+function sbCard() { return ""; }
 function renderUsers() {
   const sec = $("p-users");
   const head = `<div class="ph"><div><h1>Usuários</h1><p>Quem criou conta no seu site (Authentication do Supabase)${isOwner() ? ". Resete senha, altere, bana ou exclua, tudo por aqui." : " — seu cargo só pode visualizar."}</p></div></div>`;
-  const guide = `<details class="card" ${sbOk() || !isOwner() ? "" : "open"}><summary style="cursor:pointer;font-weight:800">Como configurar (1 vez)</summary>
-    <div class="muted" style="font-size:.84rem;line-height:1.7;margin-top:10px">
-    <b>Por quê uma função?</b> Listar e mexer em usuários exige a chave secreta <code>service_role</code>. Ela <b>nunca</b> pode ficar num painel/HTML. A função abaixo guarda a chave no servidor do Supabase e só responde ao seu painel, com uma senha sua.<br><br>
-    1. No Supabase: <b>Edge Functions → Create a new function</b> com o nome <code>admin-users</code> e cole o código abaixo (ou use <code>supabase functions deploy admin-users</code>).<br>
-    2. Em <b>Edge Functions → Secrets</b>, crie <code>ADMIN_PANEL_KEY</code> com uma senha longa inventada por você. (<code>SUPABASE_URL</code> e <code>SUPABASE_SERVICE_ROLE_KEY</code> já existem lá.)<br>
-    3. Preencha o Project URL, a anon key, o nome da função e a mesma senha acima. Clique em Testar conexão.</div>
-    <div class="row nofl mt"><button class="btn ghost sm" onclick="copyText(EDGE_CODE,'Código da função copiado')">${ic("copy", 15)} Copiar código da função</button></div>
-    <div class="previewbox" style="max-height:260px;overflow:auto;font-size:.7rem;white-space:pre;margin-top:12px">${esc(EDGE_CODE)}</div></details>`;
+  const guide = "";
   if (!sbOk()) { sec.innerHTML = head + sbCard() + guide; return; }
   sec.innerHTML = head + sbCard() + `<div class="stats" id="sbStats"></div>
     <div class="card"><div class="row nofl" style="flex-wrap:wrap;gap:10px"><div style="flex:1;min-width:200px"><input id="sbSearch" placeholder="Buscar por e-mail, nome ou ID" value="${esc(sbQ)}" oninput="sbQ=this.value;renderUserList()"></div>
@@ -2468,14 +2332,14 @@ async function sbCreateGo() {
 // ============================================================
 // EMBED (webhook do Discord)
 // ============================================================
-const EMBED_DEF = { webhook: CONFIG.DISCORD.webhook, username: CONFIG.DISCORD.username, avatar: CONFIG.DISCORD.avatar, pingMode: "none", roles: "", msg: "{ping} 📢 **Conteúdo adicionado!** {tipo}: **{titulo}**", color: "#dc2626", footer: "", linkTpl: "{site}/{type}/{id}", showCast: true, showSeasons: true, showThumb: true, showBanner: true, showRating: true, showGenres: true, auto: CONFIG.DISCORD.autoAnnounce, autoMode: "save" };
-function getEmbedCfg() { try { return { ...EMBED_DEF, ...(JSON.parse(localStorage.getItem("kiraflix_embed") || "{}")) }; } catch (e) { return { ...EMBED_DEF }; } }
+const EMBED_DEF = { webhook: "server", username: CONFIG.DISCORD.username, avatar: CONFIG.DISCORD.avatar, pingMode: "none", roles: "", msg: "{ping} 📢 **Conteúdo adicionado!** {tipo}: **{titulo}**", color: "#dc2626", footer: "", linkTpl: "{site}/{type}/{id}", showCast: true, showSeasons: true, showThumb: true, showBanner: true, showRating: true, showGenres: true, auto: CONFIG.DISCORD.autoAnnounce, autoMode: "save" };
+function getEmbedCfg() { try { return { ...EMBED_DEF, ...(JSON.parse(localStorage.getItem("kiraflix_embed") || "{}")), webhook: "server" }; } catch (e) { return { ...EMBED_DEF }; } }
 function putEmbedCfg(c) { try { localStorage.setItem("kiraflix_embed", JSON.stringify(c)); return true; } catch (e) { return false; } }
 const getSent = () => { try { return JSON.parse(localStorage.getItem("kiraflix_embed_sent") || "[]"); } catch (e) { return []; } };
 function markSent(k) { const l = getSent(); if (!l.includes(k)) l.push(k); try { localStorage.setItem("kiraflix_embed_sent", JSON.stringify(l.slice(-3000))); } catch (e) {} }
 const getELog = () => { try { return JSON.parse(localStorage.getItem("kiraflix_embed_log") || "[]"); } catch (e) { return []; } };
 function pushELog(o) { const l = getELog(); l.unshift({ t: Date.now(), ...o }); try { localStorage.setItem("kiraflix_embed_log", JSON.stringify(l.slice(0, 30))); } catch (e) {} const b = $("emLog"); if (b) renderELog(); }
-const HOOK_RE = /^https:\/\/(?:(?:ptb|canary)\.)?discord(?:app)?\.com\/api\/webhooks\/\d+\/[\w-]+/i;
+const HOOK_RE = /^server$/;
 function siteCfg() { try { return JSON.parse(localStorage.getItem("kiraflix_site") || "{}"); } catch (e) { return {}; } }
 function siteBase() { let u = (siteCfg().url || "").trim().replace(/\/+$/, ""); if (u && !/^https?:\/\//i.test(u)) u = "https://" + u; return u; }
 const siteNameOf = () => siteCfg().name || "KiraFlix";
@@ -2535,13 +2399,10 @@ function buildEmbedPayload(info, c) {
   if (c.username) body.username = c.username.slice(0, 80); if (c.avatar) body.avatar_url = c.avatar;
   return body;
 }
-async function sendWebhook(url, payload) {
-  if (!HOOK_RE.test(url)) throw new Error("Webhook inválido");
+async function sendWebhook(_u, payload) {
   for (let i = 0; i < 3; i++) {
-    const r = await fetch(url + (url.includes("?") ? "&" : "?") + "wait=true", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
-    if (r.status === 429) { let ra = 1; try { ra = (await r.json()).retry_after || 1; } catch (e) {} await sleep(Math.min(ra, 10) * 1000 + 250); continue; }
-    if (!r.ok) { let m = ""; try { m = (await r.json()).message || ""; } catch (e) {} throw new Error(`Discord ${r.status}${m ? ": " + m : ""}`); }
-    return true;
+    try { await fnCall("discord", { payload }); return true; }
+    catch (e) { if (e.retry_after && i < 2) { await sleep(Math.min(e.retry_after, 10) * 1000 + 250); continue; } throw e; }
   }
   throw new Error("O Discord pediu para esperar (limite de envios). Tente de novo em instantes.");
 }
@@ -2565,7 +2426,7 @@ function dcPreview(pl) {
 }
 function readEmbedForm() {
   const c = getEmbedCfg(), v = id => $(id).value.trim(), k = id => $(id).checked;
-  Object.assign(c, { webhook: v("emHook"), username: v("emUser"), avatar: v("emAvatar"), pingMode: $("emPing").value, roles: v("emRoles"), msg: $("emMsg").value, color: $("emColor").value, footer: v("emFooter"), linkTpl: v("emLink") || EMBED_DEF.linkTpl, showCast: k("emCast"), showSeasons: k("emSeasons"), showThumb: k("emThumb"), showBanner: k("emBanner"), showRating: k("emRating"), showGenres: k("emGenres"), auto: k("emAuto"), autoMode: $("emAutoMode").value });
+  Object.assign(c, { webhook: "server", username: v("emUser"), avatar: v("emAvatar"), pingMode: $("emPing").value, roles: v("emRoles"), msg: $("emMsg").value, color: $("emColor").value, footer: v("emFooter"), linkTpl: v("emLink") || EMBED_DEF.linkTpl, showCast: k("emCast"), showSeasons: k("emSeasons"), showThumb: k("emThumb"), showBanner: k("emBanner"), showRating: k("emRating"), showGenres: k("emGenres"), auto: k("emAuto"), autoMode: $("emAutoMode").value });
   return c;
 }
 function saveEmbedForm(quiet) {
@@ -2581,8 +2442,8 @@ function renderEmbed() {
   $("p-embed").innerHTML = `
     <div class="ph"><div><h1>Embed</h1><p>Avise no Discord quando um filme, série ou anime for adicionado.</p></div><span class="pill ${c.webhook ? (c.auto ? "ok" : "load") : "warn"}" id="emPill">${c.webhook ? (c.auto ? "Automático ligado" : "Webhook salvo") : "Sem webhook"}</span></div>
 
-    <div class="card"><div class="cardhead"><span class="icobox">${ic("send", 22)}</span><div><h2>Webhook do Discord</h2><div class="muted" style="font-size:.8rem">Servidor → Configurações do canal → Integrações → Webhooks → Copiar URL. Fica salvo só neste navegador; não compartilhe.</div></div></div>
-      <div class="field fld-eye"><label>URL do webhook</label><input id="emHook" type="password" placeholder="https://discord.com/api/webhooks/..." value="${esc(c.webhook)}" autocomplete="off"><button class="btn ghost sm" onclick="const i=$('emHook');i.type=i.type==='password'?'text':'password'">${ic("eye", 16)}</button></div>
+    <div class="card"><div class="cardhead"><span class="icobox">${ic("send", 22)}</span><div><h2>Webhook do Discord</h2><div class="muted" style="font-size:.8rem">O webhook fica nos Secrets do Supabase (DISCORD_WEBHOOK). Aqui você só ajusta nome e avatar do bot.</div></div></div>
+      <div class="hint" style="margin:0 0 12px">🔒 O webhook fica guardado no servidor (Supabase) e nunca aparece aqui.</div>
       <div class="row"><div><label>Nome do bot (opcional)</label><input id="emUser" placeholder="${esc(siteNameOf())}" value="${esc(c.username)}"></div><div><label>Avatar do bot (URL, opcional)</label><input id="emAvatar" placeholder="https://..." value="${esc(c.avatar)}"></div></div>
       <div class="row nofl mt"><button class="btn" onclick="saveEmbedForm()">💾 Salvar configurações</button><button class="btn ghost" id="btnEmTest" onclick="embedTest()">${ic("check", 16)} Enviar teste</button></div></div>
 
@@ -2669,135 +2530,120 @@ async function embedBatch() {
 }
 
 // ============================================================
-// CONTAS LOCAIS + CARGOS (Dono / Moderador / Suporte) — sem Supabase, tudo em localStorage
+// ACESSO SEGURO (Supabase Auth + Edge Function). Nenhum segredo fica neste arquivo.
 // ============================================================
-// Coloque aqui o(s) e-mail(s) que devem ser DONO (acesso total: excluir, mexer no GitHub, gerenciar usuários, Xtream).
-// Quem não estiver em nenhuma lista abaixo entra como Suporte (só visualiza e usa automação, não apaga nada).
-const OWNER_EMAILS = CONFIG.DONO_EMAILS;
-const MOD_EMAILS = CONFIG.MODERADOR_EMAILS;
-
-async function hashPw(p) {
-  try { const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("kiraflix:" + p)); return Array.from(new Uint8Array(b)).map(x => x.toString(16).padStart(2, "0")).join(""); }
-  catch (e) { return "b64:" + btoa(unescape(encodeURIComponent("kiraflix:" + p))); }
-}
-const getAccounts = () => { try { return JSON.parse(localStorage.getItem("kiraflix_accounts") || "[]"); } catch (e) { return []; } };
-const putAccounts = arr => { try { localStorage.setItem("kiraflix_accounts", JSON.stringify(arr)); return true; } catch (e) { return false; } };
-const findAccount = email => getAccounts().find(a => a.email.toLowerCase() === String(email || "").toLowerCase() || (a.telegram || "").replace(/^@/, "").toLowerCase() === String(email || "").replace(/^@/, "").toLowerCase());
-function getSession() { try { return JSON.parse(localStorage.getItem("kiraflix_session") || sessionStorage.getItem("kiraflix_session") || "null"); } catch (e) { return null; } }
-function putSession(s, remember) {
+const SB = CONFIG.SUPABASE, AUTH_KEY = "kiraflix_auth";
+let ME = null; // { role, email, gh:{owner,repo} } — vem do servidor
+function getAuth() { try { return JSON.parse(localStorage.getItem(AUTH_KEY) || sessionStorage.getItem(AUTH_KEY) || "null"); } catch (e) { return null; } }
+function putAuth(a, remember) {
   try {
-    if (!s) { localStorage.removeItem("kiraflix_session"); sessionStorage.removeItem("kiraflix_session"); return; }
-    if (remember) { localStorage.setItem("kiraflix_session", JSON.stringify(s)); sessionStorage.removeItem("kiraflix_session"); }
-    else { sessionStorage.setItem("kiraflix_session", JSON.stringify(s)); localStorage.removeItem("kiraflix_session"); }
+    if (!a) { localStorage.removeItem(AUTH_KEY); sessionStorage.removeItem(AUTH_KEY); return; }
+    const keep = remember !== undefined ? remember : !!localStorage.getItem(AUTH_KEY);
+    const v = JSON.stringify({ access_token: a.access_token, refresh_token: a.refresh_token, expires_at: a.expires_at || (Math.floor(Date.now() / 1000) + (a.expires_in || 3600)) });
+    if (keep) { localStorage.setItem(AUTH_KEY, v); sessionStorage.removeItem(AUTH_KEY); } else { sessionStorage.setItem(AUTH_KEY, v); localStorage.removeItem(AUTH_KEY); }
   } catch (e) {}
 }
-function roleFor(email) {
-  const e = String(email || "").toLowerCase();
-  if (OWNER_EMAILS.map(x => x.toLowerCase()).includes(e)) return "dono";
-  if (MOD_EMAILS.map(x => x.toLowerCase()).includes(e)) return "moderador";
-  return "suporte";
+async function sbAuth(path, body, token, method) {
+  let r;
+  try { r = await fetch(`${SB.url}/auth/v1/${path}`, { method: method || "POST", headers: { apikey: SB.anon, "Content-Type": "application/json", ...(token ? { Authorization: "Bearer " + token } : {}) }, body: JSON.stringify(body || {}) }); }
+  catch (e) { throw new Error("Sem conexão com o Supabase."); }
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) { const m = j.error_description || j.msg || j.message || ("Erro " + r.status); throw new Error(/invalid login/i.test(m) ? "E-mail ou senha incorretos" : m); }
+  return j;
 }
-function currentRole() { const s = getSession(); return s ? roleFor(s.email) : "suporte"; }
-function roleLabel(r) { return { dono: "Dono", moderador: "Moderador", suporte: "Suporte" }[r] || "Suporte"; }
-function isOwner() { return currentRole() === "dono"; }
-function canDelete() { return isOwner(); }
-function canManageGithubFiles() { return isOwner(); }
-function canManageUsers() { return isOwner(); }
+let _refreshing = null;
+async function freshToken(force) {
+  const a = getAuth(); if (!a) throw new Error("Faça login.");
+  if (!force && a.expires_at - 60 > Date.now() / 1000) return a.access_token;
+  if (!_refreshing) _refreshing = sbAuth("token?grant_type=refresh_token", { refresh_token: a.refresh_token }).then(j => { putAuth(j); return j.access_token; }).finally(() => { _refreshing = null; });
+  return _refreshing;
+}
+function sessionExpired() { if (!getAuth()) return; putAuth(null); ME = null; toast("Sessão expirada. Entre de novo.", "warn"); setTimeout(() => location.reload(), 900); }
+async function fnFetch(payload) {
+  for (let i = 0; i < 2; i++) {
+    let tk; try { tk = await freshToken(i === 1); } catch (e) { sessionExpired(); throw e; }
+    let r;
+    try { r = await fetch(`${SB.url}/functions/v1/${SB.fn}`, { method: "POST", headers: { apikey: SB.anon, Authorization: "Bearer " + tk, "Content-Type": "application/json" }, body: JSON.stringify(payload) }); }
+    catch (e) { throw new Error("Não consegui falar com o servidor (Failed to fetch). A função “" + SB.fn + "” foi publicada? O endereço deste painel está em ALLOWED_ORIGINS?"); }
+    if (r.status === 401 && i === 0) continue;
+    if (r.status === 401) sessionExpired();
+    return r;
+  }
+}
+async function fnCall(action, payload) {
+  const r = await fnFetch({ action, ...(payload || {}) });
+  let j = null; try { j = await r.json(); } catch (e) {}
+  if (r.status === 404 && !(j && j.error)) throw new Error("Função “" + SB.fn + "” não encontrada no Supabase (HTTP 404). Publique a admin-api.");
+  if (!r.ok || !j || j.ok === false) { const e = new Error((j && (j.error || j.message)) || ("Erro HTTP " + r.status)); e.retry_after = j && j.retry_after; throw e; }
+  return j;
+}
+function ghReq(path, opts = {}) { const h = opts.headers || {}; return fnFetch({ action: "gh", method: opts.method || "GET", path, accept: h.Accept || "", body: opts.body || null }); }
+
+const roleLabel = r => ({ dono: "Dono", moderador: "Moderador", suporte: "Suporte" }[r] || "Suporte");
+const currentRole = () => (ME && ME.role) || "suporte";
+const isOwner = () => currentRole() === "dono";
+const canDelete = () => isOwner(), canManageGithubFiles = () => isOwner(), canManageUsers = () => isOwner();
+// Atenção: estas travas só escondem botões. Quem realmente bloqueia é a Edge Function no servidor.
 
 function applyUser() {
-  const s = getSession(), nm = s ? (s.name || s.email.split("@")[0]) : "Visitante";
+  const nm = ME ? (ME.email || "").split("@")[0] : "Visitante";
   $("userName").textContent = nm; $("userRole").textContent = roleLabel(currentRole());
   $("avSide").textContent = $("avTop").textContent = (nm[0] || "A").toUpperCase();
 }
-function authTab(which) {
-  $("tabEntrar").classList.toggle("sel", which === "entrar"); $("tabCadastrar").classList.toggle("sel", which === "cadastrar");
-  $("formEntrar").classList.toggle("hidden", which !== "entrar"); $("formCadastrar").classList.toggle("hidden", which !== "cadastrar");
-}
-async function doRegister() {
-  const name = $("rgName").value.trim(), tel = $("rgTel").value.trim(), mail = $("rgMail").value.trim(), p1 = $("rgPw1").value, p2 = $("rgPw2").value;
-  if (!name) return toast("Digite seu nome", true);
-  if (!/^\S+@\S+\.\S+$/.test(mail)) return toast("E-mail inválido", true);
-  if (p1.length < 6) return toast("A senha precisa ter ao menos 6 caracteres", true);
-  if (p1 !== p2) return toast("As senhas não conferem", true);
-  if (findAccount(mail)) return toast("Já existe uma conta com esse e-mail", true);
-  const accs = getAccounts();
-  accs.push({ name, telegram: tel, email: mail, hash: await hashPw(p1), createdAt: Date.now() });
-  if (!putAccounts(accs)) return toast("Não consegui salvar a conta neste navegador", true);
-  putSession({ email: mail, name }, true);
-  toast("✔ Conta criada"); $("login").classList.add("hidden"); afterLogin();
-}
-async function doLogin() {
-  const u = $("lgUser").value.trim(), pw = $("lgPass").value, remember = $("lgRemember").checked;
-  const a = findAccount(u);
-  if (!a || (await hashPw(pw)) !== a.hash) return toast("Usuário/e-mail ou senha incorretos", true);
-  putSession({ email: a.email, name: a.name }, remember);
-  $("login").classList.add("hidden"); afterLogin();
-}
-function doLogout() { putSession(null); location.reload(); }
-function forgotPw() {
-  alert("Esse login é só deste navegador (sem servidor de e-mail), então não dá pra recuperar a senha automaticamente.\n\nPeça para o Dono do painel criar uma conta nova pra você, ou apague o cadastro antigo nas configurações do navegador para se cadastrar de novo.");
-}
-function afterLogin() { applyUser(); buildNav(); go(curPage || "dashboard"); }
-function checkLogin() {
-  const s = getSession();
-  if (!s || !findAccount(s.email)) { $("login").classList.remove("hidden"); authTab("entrar"); }
-  else applyUser();
-  $("lgPass").addEventListener("keydown", e => { if (e.key === "Enter") doLogin(); });
-  $("rgPw2").addEventListener("keydown", e => { if (e.key === "Enter") doRegister(); });
-}
-function renderAccount() {
-  const s = getSession(), a = findAccount(s && s.email) || {};
-  $("p-account").innerHTML = `<div class="ph"><div><h1>Minha Conta</h1><p>Cargo atual: <b>${esc(roleLabel(currentRole()))}</b>. Gerencie seu e-mail, telegram e senha.</p></div></div>
-    <div class="card"><div class="cardhead"><span class="icobox">${ic("mail", 24)}</span><h2>Alterar E-mail</h2></div>
-      <div class="field"><label>E-mail Atual</label><input readonly value="${esc(a.email || "")}"></div>
-      <div class="field"><label>Novo E-mail</label><input id="acNewMail" type="email" placeholder="novo@email.com"></div>
-      <div class="field"><label>Sua Senha Atual (para confirmar)</label><input id="acPw1" type="password" placeholder="••••••••" autocomplete="current-password"></div>
-      <button class="btn block" onclick="accMail()">Atualizar E-mail</button></div>
-    <div class="card"><div class="cardhead"><span class="icobox">${ic("edit", 24)}</span><h2>Telegram</h2></div>
-      <div class="field"><label>Usuário do Telegram</label><input id="acTel" placeholder="@seu_usuario" value="${esc(a.telegram || "")}"></div>
-      <button class="btn block" onclick="accTel()">Salvar Telegram</button></div>
-    <div class="card"><div class="cardhead"><span class="icobox">${ic("lock", 24)}</span><h2>Alterar Senha</h2></div>
-      <div class="field"><label>Senha Atual</label><input id="acPw2" type="password" placeholder="••••••••" autocomplete="current-password"></div>
-      <div class="field"><label>Nova Senha</label><input id="acNew" type="password" placeholder="Min. 6 caracteres" autocomplete="new-password"></div>
-      <div class="field"><label>Confirmar Nova Senha</label><input id="acNew2" type="password" placeholder="Repita a nova senha" autocomplete="new-password"></div>
-      <button class="btn block" onclick="accPw()">Atualizar Senha</button></div>`;
-}
-function updateAcc(mutator) {
-  const s = getSession(); if (!s) return false;
-  const accs = getAccounts(), i = accs.findIndex(x => x.email.toLowerCase() === s.email.toLowerCase());
-  if (i < 0) return false;
-  mutator(accs[i]); if (!putAccounts(accs)) return false;
-  putSession({ email: accs[i].email, name: accs[i].name }, !!localStorage.getItem("kiraflix_session"));
+async function enterPanel() {
+  try { ME = await fnCall("me"); }
+  catch (e) { const m = e.message; putAuth(null); ME = null; $("login").classList.remove("hidden"); toast(m, true); return false; }
+  $("login").classList.add("hidden"); $("lgPass").value = "";
+  applyUser(); buildNav();
+  const h = (location.hash || "").replace("#", "");
+  go(RENDER[h] && h !== "edit" ? h : "dashboard");
+  reloadCatalog(false);
   return true;
 }
-async function accCheck(pw) { const s = getSession(); const a = findAccount(s && s.email); if (!a) return false; return (await hashPw(pw)) === a.hash; }
-async function accMail() {
-  const m = $("acNewMail").value.trim(); if (!/^\S+@\S+\.\S+$/.test(m)) return toast("E-mail inválido", true);
-  if (!await accCheck($("acPw1").value)) return toast("Senha atual incorreta", true);
-  if (findAccount(m)) return toast("Já existe uma conta com esse e-mail", true);
-  if (updateAcc(a => { a.email = m; })) { toast("✔ E-mail atualizado"); applyUser(); buildNav(); renderAccount(); } else toast("Não consegui salvar", true);
+async function doLogin() {
+  const email = $("lgUser").value.trim(), pw = $("lgPass").value, remember = $("lgRemember").checked;
+  if (!email || !pw) return toast("Digite e-mail e senha", true);
+  const b = $("btnLogin"); b.disabled = true;
+  try { putAuth(await sbAuth("token?grant_type=password", { email, password: pw }), remember); await enterPanel(); }
+  catch (e) { toast(e.message, true); }
+  finally { b.disabled = false; }
 }
-function accTel() {
-  const t = $("acTel").value.trim();
-  if (updateAcc(a => { a.telegram = t; })) toast("✔ Telegram salvo"); else toast("Não consegui salvar", true);
+function doLogout(all) {
+  const a = getAuth();
+  if (a) { try { fetch(`${SB.url}/auth/v1/logout?scope=${all ? "global" : "local"}`, { method: "POST", headers: { apikey: SB.anon, Authorization: "Bearer " + a.access_token }, keepalive: true }); } catch (e) {} }
+  putAuth(null); setTimeout(() => location.reload(), 250);
+}
+function forgotPw() { alert("Peça ao Dono do painel para redefinir sua senha (aba Usuários) ou use “Reset password” em Supabase → Authentication → Users."); }
+function renderAccount() {
+  $("p-account").innerHTML = `<div class="ph"><div><h1>Minha Conta</h1><p>Cargo atual: <b>${esc(roleLabel(currentRole()))}</b> · ${esc(ME ? ME.email : "")}</p></div></div>
+    <div class="card"><div class="cardhead"><span class="icobox">${ic("lock", 24)}</span><h2>Alterar Senha</h2></div>
+      <div class="field"><label>Nova Senha</label><input id="acNew" type="password" placeholder="Mínimo 10 caracteres" autocomplete="new-password"></div>
+      <div class="field"><label>Confirmar Nova Senha</label><input id="acNew2" type="password" placeholder="Repita a nova senha" autocomplete="new-password"></div>
+      <button class="btn block" onclick="accPw()">Atualizar Senha</button></div>
+    <div class="card"><div class="cardhead"><span class="icobox">${ic("shield", 24)}</span><h2>Segurança</h2></div>
+      <p class="sub" style="margin:0">Se suspeitar de algo, encerre todas as sessões abertas desta conta em todos os aparelhos.</p>
+      <button class="btn ghost block mt" onclick="doLogout(true)">Sair de todos os aparelhos</button></div>`;
 }
 async function accPw() {
   const n = $("acNew").value, n2 = $("acNew2").value;
-  if (n.length < 6) return toast("A nova senha precisa ter ao menos 6 caracteres", true);
+  if (n.length < 10) return toast("A senha precisa ter ao menos 10 caracteres", true);
   if (n !== n2) return toast("As senhas não conferem", true);
-  if (!await accCheck($("acPw2").value)) return toast("Senha atual incorreta", true);
-  const h = await hashPw(n);
-  if (updateAcc(a => { a.hash = h; })) { toast("✔ Senha atualizada"); renderAccount(); } else toast("Não consegui salvar", true);
+  try { await sbAuth("user", { password: n }, await freshToken(), "PUT"); toast("✔ Senha atualizada"); renderAccount(); }
+  catch (e) { toast(e.message, true); }
+}
+async function bootAuth() {
+  ["kiraflix_accounts", "kiraflix_session", "kiraflix_gh", "kiraflix_supabase", "kiraflix_tmdb"].forEach(k => { try { localStorage.removeItem(k); sessionStorage.removeItem(k); } catch (e) {} });
+  try { const e = JSON.parse(localStorage.getItem("kiraflix_embed") || "{}"); if (e.webhook) { delete e.webhook; localStorage.setItem("kiraflix_embed", JSON.stringify(e)); } } catch (e) {}
+  const go_ = e => { if (e.key === "Enter") doLogin(); };
+  $("lgPass").addEventListener("keydown", go_); $("lgUser").addEventListener("keydown", go_);
+  if (getAuth()) await enterPanel();
 }
 
 // ============================================================
 // INICIALIZAÇÃO
 // ============================================================
 document.addEventListener("DOMContentLoaded", () => {
-  buildNav(); applyUser(); checkLogin();
-  const h = (location.hash || "").replace("#", "");
-  go(RENDER[h] && h !== "edit" ? h : "dashboard");
-  reloadCatalog(false);
+  buildNav(); bootAuth();
   document.addEventListener("keydown", e => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s" && curPage === "edit" && ed) { e.preventDefault(); edSave(ed.tab === 1); }
     if (e.key === "Escape") { closeModal(); toggleMenu(false); }
